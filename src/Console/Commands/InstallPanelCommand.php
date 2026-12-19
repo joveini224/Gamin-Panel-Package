@@ -104,13 +104,19 @@ class InstallPanelCommand extends Command
 
         try {
             if ($userModel::query()->exists()) {
+                $this->line('Existing users found — skipping initial admin creation. (Use `php artisan panel:make-admin` anytime to create a super-admin.)');
+
                 return;
             }
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            $this->warn('Could not query users table: '.$e->getMessage());
+
             return;
         }
 
         if (! $this->input->isInteractive()) {
+            $this->warn('Non-interactive shell detected — run `php artisan panel:make-admin` to create your super-admin user.');
+
             return;
         }
 

@@ -1,33 +1,34 @@
 # Gamino Panel (`gamino/panel`)
 
-پکیج کامل پنل مدیریت ماژولار برای لاراول شامل `Core`، `Auth`، `Dashboard`، `Users`، `Media` و `Menus` همراه با موتور `DataTable`، `TabNav` (عمودی و افقی)، `ValueCodec`، `@validateRequest` و مولدهای ماژول و CRUD.
+پکیج پنل مدیریت ماژولار برای لاراول شامل `Core`، `Auth`، `Dashboard`، `Users`، `Media` و `Menus` همراه با `DataTable`، `TabNav` (عمودی و افقی)، `ValueCodec`، `@validateRequest` و مولدهای ماژول و CRUD.
 
-## نصب سریع
+## نصب گام‌به‌گام در پروژه لاراول جدید
 
-### ۱. افزودن مخزن محلی (برای تست محلی)
+### ۱. تنظیم `.env` و دیتابیس
+```dotenv
+APP_URL=http://127.0.0.1:8000
+DB_CONNECTION=mysql
+DB_DATABASE=my_panel
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-در `composer.json` پروژه لاراول:
-
+### ۲. نصب پکیج با Composer
+در `composer.json` پروژه میزبان اضافه کنید:
 ```json
 "repositories": [
     {
-        "type": "path",
-        "url": "D:/laragon/www/Gamino-Panel/packages/gamino/panel",
-        "options": {
-            "symlink": true
-        }
+        "type": "vcs",
+        "url": "https://github.com/joveini224/Gamin-Panel-Package.git"
     }
 ]
 ```
-
-### ۲. نصب پکیج و اتصال مدل `User`
-
+سپس اجرا کنید:
 ```bash
-composer require gamino/panel:@dev
+composer require gamino/panel:^1.0
 ```
 
-پیش از اجرای دستور نصب، در `app/Models/User.php` Trait زیر را اضافه کنید:
-
+### ۳. افزودن Trait به `app/Models/User.php` *(قبل از `panel:install`)*
 ```php
 use Gamino\Panel\Support\Concerns\InteractsWithPanel;
 
@@ -37,14 +38,24 @@ class User extends Authenticatable
 }
 ```
 
-### ۳. اجرای نصب پنل
-
-```bash
-php artisan panel:install
+### ۴. تنظیم ریدایرکت در `bootstrap/app.php`
+```php
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->redirectGuestsTo(fn () => route('login'));
+    $middleware->redirectUsersTo(fn () => route('dashboard.index'));
+})
 ```
 
-## انتشار انتخابی (`vendor:publish`)
+### ۵. نصب پنل و ساخت مدیر کل
+```bash
+php artisan panel:install
+php artisan panel:make-admin
+php artisan serve
+```
 
+ورود به پنل: `http://127.0.0.1:8000/admin/login` | مستندات داخلی: `http://127.0.0.1:8000/docs`
+
+## انتشار انتخابی (`vendor:publish`)
 - `php artisan vendor:publish --tag=panel-config`
 - `php artisan vendor:publish --tag=panel-assets --force`
 - `php artisan vendor:publish --tag=panel-migrations`
@@ -53,10 +64,7 @@ php artisan panel:install
 - `php artisan vendor:publish --tag=panel-stubs`
 
 ## ساخت ماژول و CRUD جدید
-
 ```bash
 php artisan panel:make-module Shop --icon=bi-bag
 php artisan panel:make-crud Shop Product --tabs
 ```
-
-مستندات کامل در پوشه `docs/` و همچنین در مسیر `/docs` داخل پنل در دسترس است.

@@ -106,7 +106,18 @@ php artisan panel:install
 | `--skip-seed` | عدم اجرای Seeder نقش‌ها و دسترسی‌های پیش‌فرض |
 | `--no-admin` | رد کردن پرسش ساخت کاربر `super-admin` اولیه |
 
-### ب) ساخت ماژول جدید (`panel:make-module`)
+### ب) ساخت کاربر مدیر (`panel:make-admin`)
+
+هر زمان (چه بعد از نصب و چه وقتی از قبل کاربری در دیتابیس وجود دارد) می‌توانید با این دستور یک کاربر `super-admin` بسازید یا نقش `super-admin` را به ایمیل موجود بدهید:
+
+```bash
+php artisan panel:make-admin
+
+# یا به‌صورت غیرتعاملی با آپشن‌ها
+php artisan panel:make-admin --name="Super Admin" --email="admin@example.com" --password="password123"
+```
+
+### پ) ساخت ماژول جدید (`panel:make-module`)
 
 این دستور یک ماژول استاندارد در مسیر `Modules/{Name}` پروژه میزبان می‌سازد که از ابتدا به منوساز سایدبار، پیشوند آدرس پنل و ترجمه فارسی/انگلیسی متصل است:
 

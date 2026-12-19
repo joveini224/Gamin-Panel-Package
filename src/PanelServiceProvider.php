@@ -3,6 +3,7 @@
 namespace Gamino\Panel;
 
 use Gamino\Panel\Console\Commands\InstallPanelCommand;
+use Gamino\Panel\Console\Commands\MakeAdminCommand;
 use Gamino\Panel\Console\Commands\MakeCrudCommand;
 use Gamino\Panel\Console\Commands\MakeModuleCommand;
 use Gamino\Panel\Modules\Core\Http\Middleware\DecodeEncodedInputs;
@@ -357,6 +358,7 @@ class PanelServiceProvider extends ServiceProvider
 
         $this->commands([
             InstallPanelCommand::class,
+            MakeAdminCommand::class,
             MakeModuleCommand::class,
             MakeCrudCommand::class,
         ]);

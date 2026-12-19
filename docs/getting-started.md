@@ -1,24 +1,28 @@
-# شروع سریع، نصب پکیج و ساختار پنل
+# نصب و راه‌اندازی سریع در پروژه لاراول جدید
 
-پنل مدیریت **Gamino Panel** (`gamino/panel`) بر پایه **Laravel**، معماری ماژولار (`nwidart/laravel-modules`) و **Bootstrap 5.3** با پشتیبانی بومی دوجهته (**RTL / LTR**) و دو پوسته (**روشن / تاریک**) طراحی شده است.
+این راهنمای گام‌به‌گام برای بالا آوردن کامل **Gamino Panel** (`gamino/panel`) روی یک پروژه خام لاراول از صفر تا ورود به داشبورد است.
 
 ---
 
-## مراحل کامل نصب پکیج در پروژه لاراول جدید
+## گام ۱: ساخت پروژه لاراول و تنظیم `.env`
 
-برای اینکه پنل از همان بار اول کامل و بدون خطا بالا بیاید، مراحل زیر را به ترتیب انجام دهید:
+یک پروژه جدید لاراول بسازید و دیتابیس آن را در MySQL ایجاد کنید:
 
-### ۱. تنظیم `.env` و ساخت دیتابیس
+```bash
+composer create-project laravel/laravel my-panel
+cd my-panel
+```
 
-ابتدا مطمئن شوید دیتابیس پروژه ساخته شده و مقادیر `APP_URL` و `DB_*` در فایل `.env` معتبر هستند (مقدار `APP_URL` نباید فاصله یا کاراکتر غیرمجاز مثل `_` در هاست داشته باشد):
+فایل `.env` را باز کرده و `APP_URL` و اطلاعات دیتابیس را تنظیم کنید *(مقدار `APP_URL` باید بدون فاصله و بدون `_` باشد)*:
 
 ```dotenv
+APP_NAME="Gamino Panel"
 APP_URL=http://127.0.0.1:8000
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=your_database
+DB_DATABASE=my_panel
 DB_USERNAME=root
 DB_PASSWORD=
 
@@ -30,18 +34,17 @@ CORE_TABS_ORIENTATION=vertical
 CORE_TABS_STICKY=true
 ```
 
-### ۲. نصب پکیج با Composer
+---
 
-اگر پکیج را از مخزن محلی (`path`) نصب می‌کنید، ابتدا این بخش را به `composer.json` پروژه لاراول اضافه کنید:
+## گام ۲: نصب پکیج با Composer
+
+بخش `repositories` را به فایل `composer.json` پروژه اضافه کنید:
 
 ```json
 "repositories": [
     {
-        "type": "path",
-        "url": "D:/laragon/www/Gamino-Panel/packages/gamino/panel",
-        "options": {
-            "symlink": true
-        }
+        "type": "vcs",
+        "url": "https://github.com/joveini224/Gamin-Panel-Package.git"
     }
 ]
 ```
@@ -49,17 +52,27 @@ CORE_TABS_STICKY=true
 سپس پکیج را نصب کنید:
 
 ```bash
-composer require gamino/panel:@dev
+composer require gamino/panel:^1.0
 ```
 
-> پس از انتشار پکیج روی Packagist یا ریپوی Git خصوصی، کافی است دستور `composer require gamino/panel` را اجرا کنید.
+> **نصب محلی (`path`):** برای تست لوکال، `"type": "path"` و `"url": "D:/laragon/www/Gamino-Panel/packages/gamino/panel"` بگذارید و `composer require gamino/panel:@dev` بزنید.
+> **نصب از Packagist:** پس از ثبت در Packagist نیازی به `repositories` نیست و فقط `composer require gamino/panel` کافی است.
 
-### ۳. افزودن Trait به مدل `User` (قبل از `panel:install`)
+---
 
-پیش از اجرای دستور نصب، در فایل `app/Models/User.php` پروژه میزبان، Trait واحد `InteractsWithPanel` را اضافه کنید (این Trait شامل `HasRoles`، `HasMedia`، `HasEncodedId` و متد `avatarUrl()` است تا در مرحله بعد نقش `super-admin` خودکار به کاربر اول داده شود):
+## گام ۳: اتصال مدل `User` به پنل *(قبل از اجرای نصب)*
+
+فایل `app/Models/User.php` را باز کرده و Trait `InteractsWithPanel` را اضافه کنید:
 
 ```php
+<?php
+
+namespace App\Models;
+
 use Gamino\Panel\Support\Concerns\InteractsWithPanel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
@@ -67,9 +80,11 @@ class User extends Authenticatable
 }
 ```
 
-### ۴. تنظیم مسیر ریدایرکت در `bootstrap/app.php` (توصیه‌شده)
+---
 
-در فایل `bootstrap/app.php` پروژه میزبان، مسیر ریدایرکت مهمان و کاربر لاگین‌شده را روی پنل تنظیم کنید:
+## گام ۴: تنظیم مسیر ریدایرکت در `bootstrap/app.php`
+
+در فایل `bootstrap/app.php` بخش `withMiddleware` را به شکل زیر تنظیم کنید:
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -78,39 +93,68 @@ class User extends Authenticatable
 })
 ```
 
-### ۵. اجرای دستور نصب (`panel:install`)
+---
+
+## گام ۵: اجرای دستور نصب پنل
 
 ```bash
 php artisan panel:install
 ```
 
-این دستور به‌صورت خودکار کارهای زیر را انجام می‌دهد:
-- انتشار کانفیگ و مایگریشن‌های `spatie/laravel-permission` و `nwidart/laravel-modules` (در صورت نبود)
-- انتشار فایل‌های تنظیمات پنل (`config/panel.php`، `config/media.php` و `config/locales.php`)
-- انتشار فایل‌های CSS/JS آماده پنل به مسیر `public/vendor/gamino-panel`
-- ایجاد لینک `storage:link`
-- اجرای مایگریشن‌ها (`migrate`)
-- اجرای Seeder نقش‌ها و دسترسی‌های پیش‌فرض (`super-admin`, `admin`, `user`)
-- ساخت کاربر ادمین اولیه با نقش `super-admin` (در صورت خالی بودن جدول کاربران)
+این دستور به‌صورت خودکار موارد زیر را انجام می‌دهد:
+1. انتشار کانفیگ و مایگریشن‌های `spatie/laravel-permission` و `nwidart/laravel-modules`
+2. انتشار فایل‌های تنظیمات (`config/panel.php`، `config/media.php`، `config/locales.php`)
+3. انتشار فایل‌های CSS/JS پنل به `public/vendor/gamino-panel/`
+4. ساخت `public/storage` (`storage:link`)
+5. اجرای `php artisan migrate`
+6. ساخت نقش‌ها و دسترسی‌های پیش‌فرض (`super-admin`، `admin`، `user`)
 
-آپشن‌های اختیاری دستور نصب:
-- `--force`: بازنویسی فایل‌های کانفیگ منتشرشده
-- `--skip-migrate`: رد کردن اجرای مایگریشن‌ها
-- `--skip-seed`: رد کردن اجرای Seeder دسترسی‌ها
-- `--no-admin`: رد کردن ساخت کاربر ادمین اولیه
+---
 
-### ۶. اجرا و ورود به پنل
+## گام ۶: ساخت کاربر مدیر (`super-admin`)
+
+اگر در مرحله قبل کاربر مدیر نساختید (یا هر زمان خواستید مدیر جدید بسازید)، دستور زیر را اجرا کنید:
+
+```bash
+php artisan panel:make-admin
+```
+
+یا به‌صورت یک‌خطی بدون سوال تعاملی:
+
+```bash
+php artisan panel:make-admin --name="Super Admin" --email="admin@example.com" --password="password123"
+```
+
+---
+
+## گام ۷: اجرا و ورود به پنل
 
 ```bash
 php artisan serve
 ```
 
-سپس وارد آدرس `http://127.0.0.1:8000/admin/login` (یا پیشوند دلخواه شما در `GAMINO_PANEL_PREFIX`) شوید.
+حالا مرورگر را باز کرده و وارد آدرس زیر شوید:
+- **ورود به پنل:** `http://127.0.0.1:8000/admin/login`
+- **مستندات داخلی:** `http://127.0.0.1:8000/docs`
 
-> **نکته:** اگر سهواً `panel:install` را قبل از اضافه کردن `InteractsWithPanel` اجرا کردید و منوهای کاربران/مدیا/منوها در سایدبار دیده نمی‌شوند، پس از افزودن Trait به `User.php` کافی است دستور زیر را اجرا کنید تا نقش `super-admin` به کاربر اول اختصاص یابد:
-> ```bash
-> php artisan db:seed --class="Gamino\Panel\Modules\Users\Database\Seeders\UsersDatabaseSeeder"
-> ```
+### ساخت اولین ماژول و CRUD در پروژه جدید
+
+```bash
+php artisan panel:make-module Shop --icon=bi-bag
+php artisan panel:make-crud Shop Product --tabs
+php artisan migrate
+```
+
+---
+
+## چک‌لیست عیب‌یابی سریع
+
+| مشکل | راه‌حل |
+|---|---|
+| خطای `Invalid URI: Host is malformed` هنگام نصب | مقدار `APP_URL` در `.env` را بررسی کنید (مثل `http://127.0.0.1:8000` بدون فاصله و بدون `_`). |
+| منوهای کاربران، مدیا و منوها در سایدبار دیده نمی‌شوند | مطمئن شوید `InteractsWithPanel` در `User.php` است و سپس `php artisan panel:make-admin` یا `php artisan db:seed --class="Gamino\Panel\Modules\Users\Database\Seeders\UsersDatabaseSeeder"` بزنید. |
+| خطای `GitHub API limit (60 calls/hr)` هنگام `composer require` | یک GitHub Personal Access Token فقط‌خواندنی بسازید و در همان ترمینال پیست کنید. |
+| آپدیت نشدن ظاهر یا فایل‌های JS پس از `composer update` | دستور `php artisan vendor:publish --tag=panel-assets --force` و `php artisan view:clear` را اجرا کنید. |
 
 ---
 

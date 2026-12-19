@@ -46,7 +46,7 @@
 @endphp
 
 <div
-    @class(['nova-media-picker', $wrapperClass => filled($wrapperClass)])
+    @class(['gamino-media-picker', $wrapperClass => filled($wrapperClass)])
     data-media-picker
     data-multiple="{{ $multiple ? 'true' : 'false' }}"
     data-type="{{ $type }}"

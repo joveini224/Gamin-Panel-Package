@@ -123,7 +123,10 @@ php artisan panel:make-admin --name="Super Admin" --email="admin@example.com" --
 
 ```bash
 php artisan panel:make-module Shop --icon=bi-bag
+composer dump-autoload
 ```
+
+> **پیش‌نیاز پروژه جدید:** برای اینکه Composer کلاس‌های پوشه `Modules/` را بشناسد، باید `wikimedia/composer-merge-plugin` با مسیر `Modules/*/composer.json` در `composer.json` پروژه میزبان تنظیم شده باشد و پس از ساخت هر ماژول جدید، `composer dump-autoload` اجرا شود.
 
 فایل‌ها و پوشه‌های آماده‌شده:
 - `Modules/Shop/app/Providers/ShopServiceProvider.php` (متصل به `MenuRegistry`)
@@ -131,22 +134,30 @@ php artisan panel:make-module Shop --icon=bi-bag
 - `Modules/Shop/lang/fa/common.php` و `lang/en/common.php`
 - پوشه‌های `app/DataTables`، `app/Support` و `app/Http/Requests`
 
-### پ) ساخت CRUD کامل (`panel:make-crud`)
+### ت) ساخت CRUD کامل (`panel:make-crud`)
+
+الگوی دستور: `php artisan panel:make-crud {Module} {Entity}`
+- **`{Module}`**: نام ماژول (مثلاً `Shop`) — هر ماژول می‌تواند چندین CRUD داشته باشد (مثل `Product`، `Category`، `Order`).
+- **`{Entity}`**: نام مدل/موجودیت به‌صورت مفرد (مثلاً `Product`).
+
+بسته به اینکه جدول دیتابیس از قبل ساخته شده یا نه، **یکی** از دو حالت زیر را اجرا کنید:
 
 ```bash
-# ساخت CRUD جدید همراه با کلاس تب‌باکس (TabNav)
+# حالت ۱: جدول هنوز وجود ندارد (فایل Migration + CRUD کامل با فیلدهای پیش‌فرض می‌سازد)
 php artisan panel:make-crud Shop Product --icon=bi-box-seam --tabs
 
-# ساخت CRUD خودکار از روی جدول موجود در دیتابیس
+# حالت ۲: جدول از قبل در دیتابیس هست (ستون‌ها را از جدول products می‌خواند و Migration نمی‌سازد)
 php artisan panel:make-crud Shop Product --table=products --tabs
 
-# بازنویسی فایل‌های موجود
+# بازنویسی فایل‌های موجود در صورت نیاز
 php artisan panel:make-crud Shop Product --force
 ```
 
-| آپشن | کاربرد |
+| آرگومان / آپشن | کاربرد |
 |---|---|
-| `--table=` | خواندن خودکار ستون‌ها و نوع داده‌ها از جدول موجود در دیتابیس |
+| `{Module}` | نام ماژول مقصد (در صورت نبودن، به‌صورت خودکار ساخته می‌شود) |
+| `{Entity}` | نام مفرد مدل/موجودیت داخل ماژول (مثلاً `Product` یا `Post`) |
+| `--table=` | خواندن خودکار ستون‌ها و نوع داده‌ها از جدول موجود در دیتابیس (بدون ساخت Migration) |
 | `--icon=` | کلاس آیکون Bootstrap (`bi-*`) برای منو و هدر تب‌ها |
-| `--tabs` | تولید خودکار کلاس `Modules/{Module}/app/Support/{Entity}Tabs.php` |
+| `--tabs` | تولید خودکار کلاس `Modules/{Module}/app/Support/{Entity}Tabs.php` برای تب‌بندی صفحات |
 | `--force` | بازنویسی فایل‌هایی که قبلاً ساخته شده‌اند |

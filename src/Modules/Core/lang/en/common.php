@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'brand_name' => 'NovaAdmin',
+    'brand_name' => 'Gamino Panel',
     'brand_subtitle' => 'Enterprise Admin Panel',
     'version' => 'v4.0',
     'default_user_name' => 'System User',

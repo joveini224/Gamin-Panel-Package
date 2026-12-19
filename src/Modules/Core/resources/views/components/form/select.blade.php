@@ -118,7 +118,7 @@
         name="{{ $multiple && ! str_ends_with($name, '[]') ? $name.'[]' : $name }}"
         autocomplete="{{ $resolvedAutocomplete }}"
         @if ($multiple) multiple @endif
-        @if ($enhanced) data-nova-select="true" @endif
+        @if ($enhanced) data-gamino-select="true" @endif
         @if ($enhanced && ! $searchable) data-searchable="false" @endif
         @if ($enhanced && $clearable) data-clearable="true" @endif
         @if ($enhanced && $creatable) data-creatable="true" @endif

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NovaAdmin v3.0 — Minimal, Clean & Bidirectional (RTL / LTR) Design System
+   Gamino Panel v3.0 — Minimal, Clean & Bidirectional (RTL / LTR) Design System
    Built on Bootstrap 5.3 + 100% CSS Logical Properties
    ========================================================================== */
 
@@ -1224,14 +1224,14 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 }
 
 /* ==========================================================================
-   NovaSelect — Rich Custom Select Suite (Searchable, Multi, Avatar, Creatable)
+   GaminoSelect — Rich Custom Select Suite (Searchable, Multi, Avatar, Creatable)
    ========================================================================== */
-.nova-select {
+.gamino-select {
   position: relative;
   width: 100%;
 }
 
-.nova-select-trigger {
+.gamino-select-trigger {
   min-height: 39px;
   width: 100%;
   padding-block: 0.38rem;
@@ -1252,19 +1252,19 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   user-select: none;
 }
 
-.nova-select.open .nova-select-trigger,
-.nova-select-trigger:focus {
+.gamino-select.open .gamino-select-trigger,
+.gamino-select-trigger:focus {
   outline: none;
   border-color: var(--brand-500);
   box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.12);
 }
 
-.nova-select-placeholder {
+.gamino-select-placeholder {
   color: var(--admin-text-muted);
   opacity: 0.75;
 }
 
-.nova-select-chevron {
+.gamino-select-chevron {
   position: absolute;
   top: 50%;
   inset-inline-end: 0.75rem;
@@ -1275,11 +1275,11 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   pointer-events: none;
 }
 
-.nova-select.open .nova-select-chevron {
+.gamino-select.open .gamino-select-chevron {
   transform: translateY(-50%) rotate(180deg);
 }
 
-.nova-select-clear {
+.gamino-select-clear {
   position: absolute;
   top: 50%;
   inset-inline-end: 1.85rem;
@@ -1293,9 +1293,9 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   cursor: pointer;
 }
 
-.nova-select-clear:hover { color: #dc2626; }
+.gamino-select-clear:hover { color: #dc2626; }
 
-.nova-select-chip {
+.gamino-select-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -1307,12 +1307,12 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   font-weight: 600;
 }
 
-[data-bs-theme="dark"] .nova-select-chip {
+[data-bs-theme="dark"] .gamino-select-chip {
   background-color: rgba(var(--brand-rgb), 0.24);
   color: #c7d2fe;
 }
 
-.nova-select-chip button {
+.gamino-select-chip button {
   border: none;
   background: transparent;
   padding: 0;
@@ -1322,9 +1322,9 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   cursor: pointer;
   opacity: 0.75;
 }
-.nova-select-chip button:hover { opacity: 1; }
+.gamino-select-chip button:hover { opacity: 1; }
 
-.nova-select-menu {
+.gamino-select-menu {
   position: absolute;
   top: calc(100% + 5px);
   inset-inline-start: 0;
@@ -1338,17 +1338,17 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   overflow: hidden;
 }
 
-.nova-select.open .nova-select-menu {
+.gamino-select.open .gamino-select-menu {
   display: block;
 }
 
-.nova-select-search-box {
+.gamino-select-search-box {
   padding: 0.5rem;
   border-bottom: 1px solid var(--admin-border-subtle);
   background-color: var(--admin-surface-2);
 }
 
-.nova-select-search-input {
+.gamino-select-search-input {
   width: 100%;
   border: 1px solid var(--admin-border);
   border-radius: 0.45rem;
@@ -1359,11 +1359,11 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   outline: none;
 }
 
-.nova-select-search-input:focus {
+.gamino-select-search-input:focus {
   border-color: var(--brand-500);
 }
 
-.nova-select-actions-bar {
+.gamino-select-actions-bar {
   display: flex;
   justify-content: space-between;
   padding: 0.35rem 0.65rem;
@@ -1371,7 +1371,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   font-size: 0.75rem;
 }
 
-.nova-select-actions-bar button {
+.gamino-select-actions-bar button {
   border: none;
   background: transparent;
   color: var(--brand-600);
@@ -1380,13 +1380,13 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   cursor: pointer;
 }
 
-.nova-select-options {
+.gamino-select-options {
   max-height: 225px;
   overflow-y: auto;
   padding: 0.35rem;
 }
 
-.nova-select-group-title {
+.gamino-select-group-title {
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--admin-text-muted);
@@ -1394,7 +1394,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   text-transform: uppercase;
 }
 
-.nova-select-option {
+.gamino-select-option {
   padding: 0.48rem 0.65rem;
   border-radius: 0.45rem;
   display: flex;
@@ -1407,23 +1407,23 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   transition: background-color 0.12s ease;
 }
 
-.nova-select-option:hover,
-.nova-select-option.focused {
+.gamino-select-option:hover,
+.gamino-select-option.focused {
   background-color: var(--admin-surface-hover);
 }
 
-.nova-select-option.selected {
+.gamino-select-option.selected {
   background-color: rgba(var(--brand-rgb), 0.08);
   color: var(--brand-600);
   font-weight: 600;
 }
 
-[data-bs-theme="dark"] .nova-select-option.selected {
+[data-bs-theme="dark"] .gamino-select-option.selected {
   background-color: rgba(var(--brand-rgb), 0.2);
   color: #c7d2fe;
 }
 
-.nova-select-empty {
+.gamino-select-empty {
   padding: 1rem;
   text-align: center;
   color: var(--admin-text-muted);
@@ -1431,7 +1431,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 }
 
 /* ==========================================================================
-   NovaUploader — Live Image, Avatar, Gallery & Document Uploaders
+   GaminoUploader — Live Image, Avatar, Gallery & Document Uploaders
    ========================================================================== */
 .avatar-uploader-wrap {
   display: flex;
@@ -1793,11 +1793,11 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 }
 
 /* ==========================================================================
-   NovaTabs — Standalone Reusable Tabs Component (Laravel Blade Ready)
+   GaminoTabs — Standalone Reusable Tabs Component (Laravel Blade Ready)
    Supports variants: underline (default), pills, card-header
    Supports RTL/LTR, Dark/Light, Mobile Scroll, Counters & Validation Dots
    ========================================================================== */
-.nova-tabs-nav {
+.gamino-tabs-nav {
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -1807,9 +1807,9 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
-.nova-tabs-nav::-webkit-scrollbar { display: none; }
+.gamino-tabs-nav::-webkit-scrollbar { display: none; }
 
-.nova-tab-btn {
+.gamino-tab-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -1828,38 +1828,38 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.nova-tab-btn i {
+.gamino-tab-btn i {
   font-size: 1rem;
   opacity: 0.78;
   transition: opacity 0.16s ease, color 0.16s ease;
 }
 
-.nova-tab-btn:hover {
+.gamino-tab-btn:hover {
   color: var(--admin-text);
   background-color: var(--admin-surface-2);
   border-top-left-radius: 0.45rem;
   border-top-right-radius: 0.45rem;
 }
 
-.nova-tab-btn.active {
+.gamino-tab-btn.active {
   color: var(--brand-600);
   border-bottom-color: var(--brand-600);
   font-weight: 600;
   background: transparent;
 }
 
-.nova-tab-btn.active i {
+.gamino-tab-btn.active i {
   opacity: 1;
   color: var(--brand-600);
 }
 
-.nova-tab-btn:focus-visible {
+.gamino-tab-btn:focus-visible {
   outline: 2px solid var(--brand-500);
   outline-offset: -2px;
   border-radius: 0.4rem;
 }
 
-.nova-tab-count {
+.gamino-tab-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1874,13 +1874,13 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.nova-tab-btn.active .nova-tab-count {
+.gamino-tab-btn.active .gamino-tab-count {
   background-color: rgba(var(--brand-rgb), 0.12);
   color: var(--brand-600);
 }
 
 /* Validation Error Dot on Form Tabs */
-.nova-tab-error-dot {
+.gamino-tab-error-dot {
   display: none;
   width: 7px;
   height: 7px;
@@ -1889,16 +1889,16 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22);
 }
 
-.nova-tab-btn.has-error .nova-tab-error-dot {
+.gamino-tab-btn.has-error .gamino-tab-error-dot {
   display: inline-block;
 }
 
-.nova-tab-btn.has-error {
+.gamino-tab-btn.has-error {
   color: var(--bs-danger);
 }
 
 /* Pills Variant (e.g., Status Tabs above Data Tables) */
-.nova-tabs[data-tabs-variant="pills"] .nova-tabs-nav {
+.gamino-tabs[data-tabs-variant="pills"] .gamino-tabs-nav {
   border-bottom: none;
   background-color: var(--admin-surface);
   border: 1px solid var(--admin-border);
@@ -1907,39 +1907,39 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   gap: 0.25rem;
 }
 
-.nova-tabs[data-tabs-variant="pills"] .nova-tab-btn {
+.gamino-tabs[data-tabs-variant="pills"] .gamino-tab-btn {
   border-bottom: none;
   margin-bottom: 0;
   padding: 0.5rem 0.9rem;
   border-radius: 0.5rem;
 }
 
-.nova-tabs[data-tabs-variant="pills"] .nova-tab-btn:hover {
+.gamino-tabs[data-tabs-variant="pills"] .gamino-tab-btn:hover {
   border-radius: 0.5rem;
 }
 
-.nova-tabs[data-tabs-variant="pills"] .nova-tab-btn.active {
+.gamino-tabs[data-tabs-variant="pills"] .gamino-tab-btn.active {
   background-color: rgba(var(--brand-rgb), 0.1);
   color: var(--brand-600);
 }
 
 /* Card Header Integration */
-.card-header .nova-tabs-nav {
+.card-header .gamino-tabs-nav {
   border-bottom: none;
   margin-bottom: -1px;
 }
 
 /* Tab Panes */
-.nova-tab-pane {
+.gamino-tab-pane {
   display: none;
-  animation: novaTabFadeIn 0.18s ease;
+  animation: gaminoTabFadeIn 0.18s ease;
 }
 
-.nova-tab-pane.active {
+.gamino-tab-pane.active {
   display: block;
 }
 
-@keyframes novaTabFadeIn {
+@keyframes gaminoTabFadeIn {
   from {
     opacity: 0;
     transform: translateY(3px);
@@ -1951,7 +1951,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 }
 
 /* Form Tab Navigation Footer (Prev / Next / Save) */
-.nova-tabs-footer {
+.gamino-tabs-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1963,16 +1963,16 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 }
 
 /* ==========================================================================
-   NovaTabs Vertical Layout (Reusable Component — Laravel Blade Ready)
+   GaminoTabs Vertical Layout (Reusable Component — Laravel Blade Ready)
    ========================================================================== */
-.nova-tabs-vertical {
+.gamino-tabs-vertical {
   display: grid;
   grid-template-columns: 270px minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
 }
 
-.nova-tabs-vertical .nova-vtabs-sidebar {
+.gamino-tabs-vertical .gamino-vtabs-sidebar {
   position: sticky;
   top: calc(var(--topbar-height, 64px) + 1rem);
   background-color: var(--admin-surface);
@@ -1982,7 +1982,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   box-shadow: var(--admin-shadow-xs);
 }
 
-.nova-tabs-vertical .nova-tabs-nav {
+.gamino-tabs-vertical .gamino-tabs-nav {
   flex-direction: column;
   align-items: stretch;
   border-bottom: none;
@@ -1990,7 +1990,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   overflow: visible;
 }
 
-.nova-tabs-vertical .nova-tab-btn {
+.gamino-tabs-vertical .gamino-tab-btn {
   width: 100%;
   justify-content: flex-start;
   text-align: start;
@@ -2003,7 +2003,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   white-space: normal;
 }
 
-.nova-tabs-vertical .nova-tab-btn::before {
+.gamino-tabs-vertical .gamino-tab-btn::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
@@ -2015,23 +2015,23 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   transition: background-color 0.16s ease;
 }
 
-.nova-tabs-vertical .nova-tab-btn:hover {
+.gamino-tabs-vertical .gamino-tab-btn:hover {
   background-color: var(--admin-surface-2);
   color: var(--admin-text);
   border-radius: 0.65rem;
 }
 
-.nova-tabs-vertical .nova-tab-btn.active {
+.gamino-tabs-vertical .gamino-tab-btn.active {
   background-color: rgba(var(--brand-rgb), 0.08);
   border-color: rgba(var(--brand-rgb), 0.2);
   color: var(--brand-600);
 }
 
-.nova-tabs-vertical .nova-tab-btn.active::before {
+.gamino-tabs-vertical .gamino-tab-btn.active::before {
   background-color: var(--brand-600);
 }
 
-.nova-vtab-icon {
+.gamino-vtab-icon {
   width: 34px;
   height: 34px;
   border-radius: 0.55rem;
@@ -2045,31 +2045,31 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.nova-tabs-vertical .nova-tab-btn.active .nova-vtab-icon {
+.gamino-tabs-vertical .gamino-tab-btn.active .gamino-vtab-icon {
   background-color: var(--brand-600);
   color: #fff;
 }
 
-.nova-tabs-vertical .nova-tab-btn.active .nova-vtab-icon i,
-.nova-tabs-vertical .nova-tab-btn.active .nova-vtab-icon svg {
+.gamino-tabs-vertical .gamino-tab-btn.active .gamino-vtab-icon i,
+.gamino-tabs-vertical .gamino-tab-btn.active .gamino-vtab-icon svg {
   color: #fff;
   opacity: 1;
 }
 
-.nova-vtab-text {
+.gamino-vtab-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
   flex: 1;
 }
 
-.nova-vtab-title {
+.gamino-vtab-title {
   font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.35;
 }
 
-.nova-vtab-sub {
+.gamino-vtab-sub {
   font-size: 0.73rem;
   font-weight: 400;
   color: var(--admin-text-muted);
@@ -2077,19 +2077,19 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   margin-top: 0.1rem;
 }
 
-.nova-tabs-vertical .nova-tab-btn.active .nova-vtab-sub {
+.gamino-tabs-vertical .gamino-tab-btn.active .gamino-vtab-sub {
   color: var(--admin-text-secondary);
 }
 
-.nova-vtabs-content {
+.gamino-vtabs-content {
   min-width: 0;
 }
 
 @media (max-width: 991.98px) {
-  .nova-tabs-vertical {
+  .gamino-tabs-vertical {
     grid-template-columns: 1fr;
   }
-  .nova-tabs-vertical .nova-vtabs-sidebar {
+  .gamino-tabs-vertical .gamino-vtabs-sidebar {
     position: static;
   }
 }
@@ -2097,7 +2097,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 /* ==========================================================================
    Global Modern Page Transition Loader (Smooth Multi-Page Refresh Experience)
    ========================================================================== */
-.nova-page-progress {
+.gamino-page-progress {
   position: fixed;
   top: 0;
   inset-inline-start: 0;
@@ -2111,11 +2111,11 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   background: rgba(var(--brand-rgb), 0.12);
 }
 
-.nova-page-progress.is-active {
+.gamino-page-progress.is-active {
   opacity: 1;
 }
 
-.nova-page-progress::after {
+.gamino-page-progress::after {
   content: "";
   position: absolute;
   top: 0;
@@ -2123,15 +2123,15 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   width: 45%;
   height: 100%;
   background: linear-gradient(90deg, transparent, var(--brand-500), var(--brand-600), transparent);
-  animation: novaProgressSlide 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: gaminoProgressSlide 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-@keyframes novaProgressSlide {
+@keyframes gaminoProgressSlide {
   0%   { inset-inline-start: -45%; }
   100% { inset-inline-start: 105%; }
 }
 
-.nova-page-loader {
+.gamino-page-loader {
   position: fixed;
   inset: 0;
   z-index: 2040;
@@ -2147,17 +2147,17 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
-[data-bs-theme="dark"] .nova-page-loader {
+[data-bs-theme="dark"] .gamino-page-loader {
   background-color: rgba(15, 23, 42, 0.74);
 }
 
-.nova-page-loader.is-active {
+.gamino-page-loader.is-active {
   opacity: 1;
   visibility: visible;
   pointer-events: all;
 }
 
-.nova-page-loader-card {
+.gamino-page-loader-card {
   display: inline-flex;
   align-items: center;
   gap: 0.85rem;
@@ -2168,24 +2168,24 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   box-shadow: var(--admin-shadow-lg);
 }
 
-.nova-loader-ring {
+.gamino-loader-ring {
   width: 24px;
   height: 24px;
   border-radius: 50%;
   border: 2.5px solid rgba(var(--brand-rgb), 0.18);
   border-top-color: var(--brand-600);
-  animation: novaSpin 0.65s linear infinite;
+  animation: gaminoSpin 0.65s linear infinite;
   flex-shrink: 0;
 }
 
-.nova-loader-text {
+.gamino-loader-text {
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--admin-text);
   letter-spacing: -0.01em;
 }
 
-@keyframes novaSpin {
+@keyframes gaminoSpin {
   to { transform: rotate(360deg); }
 }
 
@@ -2247,7 +2247,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 .callout.danger  { border-inline-start-color: #ef4444; }
 
 /* Skeleton Shimmer */
-@keyframes novaShimmer {
+@keyframes gaminoShimmer {
   0%   { opacity: 0.55; }
   50%  { opacity: 1; }
   100% { opacity: 0.55; }
@@ -2256,12 +2256,12 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   height: 11px;
   border-radius: 6px;
   background-color: var(--admin-border);
-  animation: novaShimmer 1.5s infinite ease-in-out;
+  animation: gaminoShimmer 1.5s infinite ease-in-out;
 }
 .skeleton-circle {
   border-radius: 50%;
   background-color: var(--admin-border);
-  animation: novaShimmer 1.5s infinite ease-in-out;
+  animation: gaminoShimmer 1.5s infinite ease-in-out;
 }
 
 /* Timeline */
@@ -2793,20 +2793,20 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
 
 
 /* ==========================================================================
-   NovaMedia Modal Cards & Delete Action Buttons
+   GaminoMedia Modal Cards & Delete Action Buttons
    ========================================================================== */
-.nova-media-card {
+.gamino-media-card {
   cursor: pointer;
   overflow: hidden;
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.nova-media-card:hover {
+.gamino-media-card:hover {
   border-color: rgba(var(--brand-rgb), 0.45);
   box-shadow: var(--admin-shadow-sm);
 }
 
-.nova-media-delete-btn {
+.gamino-media-delete-btn {
   position: absolute;
   top: 0.45rem;
   inset-inline-end: 0.45rem;
@@ -2829,19 +2829,19 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   z-index: 2;
 }
 
-[data-bs-theme="dark"] .nova-media-delete-btn {
+[data-bs-theme="dark"] .gamino-media-delete-btn {
   background: rgba(30, 41, 59, 0.88);
   border-color: rgba(248, 113, 113, 0.3);
   color: #f87171;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-.nova-media-card:hover .nova-media-delete-btn {
+.gamino-media-card:hover .gamino-media-delete-btn {
   opacity: 1;
 }
 
-.nova-media-delete-btn:hover,
-.nova-media-delete-btn:focus-visible {
+.gamino-media-delete-btn:hover,
+.gamino-media-delete-btn:focus-visible {
   opacity: 1;
   background: #dc2626;
   border-color: #dc2626;
@@ -2850,7 +2850,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
 }
 
-.nova-media-check-badge {
+.gamino-media-check-badge {
   position: absolute;
   top: 0.45rem;
   inset-inline-start: 0.45rem;
@@ -2867,7 +2867,7 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   z-index: 2;
 }
 
-.nova-media-folder-delete-btn {
+.gamino-media-folder-delete-btn {
   width: 26px;
   height: 26px;
   padding: 0;
@@ -2883,14 +2883,14 @@ html[dir="rtl"] .input-with-icon .form-control.ltr-inline.has-end-icon {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nova-media-folder-delete-btn:hover,
-.nova-media-folder-delete-btn:focus-visible {
+.gamino-media-folder-delete-btn:hover,
+.gamino-media-folder-delete-btn:focus-visible {
   background: rgba(220, 38, 38, 0.12);
   color: #dc2626;
 }
 
-[data-bs-theme="dark"] .nova-media-folder-delete-btn:hover,
-[data-bs-theme="dark"] .nova-media-folder-delete-btn:focus-visible {
+[data-bs-theme="dark"] .gamino-media-folder-delete-btn:hover,
+[data-bs-theme="dark"] .gamino-media-folder-delete-btn:focus-visible {
   background: rgba(248, 113, 113, 0.18);
   color: #f87171;
 }
@@ -2938,7 +2938,7 @@ form[data-validate-request="true"] .invalid-feedback.d-block {
 /* ==========================================================================
    Toastr-Style Floating Notifications
    ========================================================================== */
-.nova-toastr-container {
+.gamino-toastr-container {
   position: fixed;
   top: 1.15rem;
   inset-inline-end: 1.15rem;
@@ -2950,7 +2950,7 @@ form[data-validate-request="true"] .invalid-feedback.d-block {
   pointer-events: none;
 }
 
-.nova-toastr-item {
+.gamino-toastr-item {
   position: relative;
   overflow: hidden;
   pointer-events: auto;
@@ -2964,33 +2964,33 @@ form[data-validate-request="true"] .invalid-feedback.d-block {
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
-[data-bs-theme="dark"] .nova-toastr-item {
+[data-bs-theme="dark"] .gamino-toastr-item {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-.nova-toastr-item.is-visible {
+.gamino-toastr-item.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-.nova-toastr-item.is-leaving {
+.gamino-toastr-item.is-leaving {
   opacity: 0;
   transform: translateY(-8px) scale(0.96);
 }
 
-.nova-toastr-success { --toastr-accent: #16a34a; --toastr-soft: rgba(22, 163, 74, 0.12); }
-.nova-toastr-danger  { --toastr-accent: #dc2626; --toastr-soft: rgba(220, 38, 38, 0.12); }
-.nova-toastr-warning { --toastr-accent: #d97706; --toastr-soft: rgba(217, 119, 6, 0.14); }
-.nova-toastr-info    { --toastr-accent: #0284c7; --toastr-soft: rgba(2, 132, 199, 0.12); }
+.gamino-toastr-success { --toastr-accent: #16a34a; --toastr-soft: rgba(22, 163, 74, 0.12); }
+.gamino-toastr-danger  { --toastr-accent: #dc2626; --toastr-soft: rgba(220, 38, 38, 0.12); }
+.gamino-toastr-warning { --toastr-accent: #d97706; --toastr-soft: rgba(217, 119, 6, 0.14); }
+.gamino-toastr-info    { --toastr-accent: #0284c7; --toastr-soft: rgba(2, 132, 199, 0.12); }
 
-.nova-toastr-content {
+.gamino-toastr-content {
   display: flex;
   align-items: center;
   gap: 0.7rem;
   padding: 0.82rem 0.9rem;
 }
 
-.nova-toastr-icon {
+.gamino-toastr-icon {
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -3003,7 +3003,7 @@ form[data-validate-request="true"] .invalid-feedback.d-block {
   flex-shrink: 0;
 }
 
-.nova-toastr-message {
+.gamino-toastr-message {
   flex: 1;
   font-size: 0.86rem;
   font-weight: 500;
@@ -3011,7 +3011,7 @@ form[data-validate-request="true"] .invalid-feedback.d-block {
   color: var(--admin-text);
 }
 
-.nova-toastr-close {
+.gamino-toastr-close {
   border: 0;
   background: transparent;
   color: var(--admin-text-muted);
@@ -3027,12 +3027,12 @@ form[data-validate-request="true"] .invalid-feedback.d-block {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nova-toastr-close:hover {
+.gamino-toastr-close:hover {
   background: var(--admin-surface-hover);
   color: var(--admin-text);
 }
 
-.nova-toastr-progress {
+.gamino-toastr-progress {
   position: absolute;
   bottom: 0;
   inset-inline-start: 0;
@@ -3041,16 +3041,16 @@ form[data-validate-request="true"] .invalid-feedback.d-block {
   background: var(--toastr-accent);
   opacity: 0.75;
   transform-origin: left center;
-  animation-name: novaToastrShrink;
+  animation-name: gaminoToastrShrink;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
 
-html[dir="rtl"] .nova-toastr-progress {
+html[dir="rtl"] .gamino-toastr-progress {
   transform-origin: right center;
 }
 
-@keyframes novaToastrShrink {
+@keyframes gaminoToastrShrink {
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
 }
@@ -3100,17 +3100,17 @@ html[dir="rtl"] .nova-toastr-progress {
 /* ==========================================================================
    DataTable Live Loading Indicator
    ========================================================================== */
-.nova-dt-root {
+.gamino-dt-root {
   position: relative;
 }
 
-.nova-dt-root.is-dt-loading .table-responsive {
+.gamino-dt-root.is-dt-loading .table-responsive {
   opacity: 0.52;
   pointer-events: none;
   transition: opacity 0.16s ease;
 }
 
-.nova-dt-root.is-dt-loading::after {
+.gamino-dt-root.is-dt-loading::after {
   content: "";
   position: absolute;
   top: 0;
@@ -3118,31 +3118,31 @@ html[dir="rtl"] .nova-toastr-progress {
   inset-inline-end: 0;
   height: 3px;
   background: linear-gradient(90deg, transparent, var(--brand-600), transparent);
-  animation: novaDtProgress 1s ease-in-out infinite;
+  animation: gaminoDtProgress 1s ease-in-out infinite;
   z-index: 5;
 }
 
-@keyframes novaDtProgress {
+@keyframes gaminoDtProgress {
   0% { transform: translateX(-60%); }
   100% { transform: translateX(60%); }
 }
 
 
 /* Rounded inset DataTable box matching the collapsible filter box */
-.nova-dt-root {
+.gamino-dt-root {
   width: 100%;
 }
 
-.nova-dt-table-box {
+.gamino-dt-table-box {
   border-color: var(--admin-border) !important;
   background-color: var(--admin-surface);
 }
 
-.nova-dt-table-box .table > tbody > tr:last-child > td {
+.gamino-dt-table-box .table > tbody > tr:last-child > td {
   border-bottom: 0;
 }
 
-.nova-dt-root .table > thead > tr > th {
+.gamino-dt-root .table > thead > tr > th {
   padding-top: 0.78rem;
   padding-bottom: 0.78rem;
   font-size: 0.82rem;
@@ -3154,7 +3154,7 @@ html[dir="rtl"] .nova-toastr-progress {
 /* ==========================================================================
    Modern DataTable Row Actions Dropdown & Configurable Hover Highlights
    ========================================================================== */
-.nova-dt-actions-trigger {
+.gamino-dt-actions-trigger {
   border-radius: 0.55rem;
   padding: 0.3rem 0.68rem;
   font-size: 0.8rem;
@@ -3162,14 +3162,14 @@ html[dir="rtl"] .nova-toastr-progress {
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.nova-dt-actions-trigger:hover,
-.nova-dt-actions-trigger[aria-expanded="true"] {
+.gamino-dt-actions-trigger:hover,
+.gamino-dt-actions-trigger[aria-expanded="true"] {
   border-color: rgba(var(--brand-rgb), 0.4);
   background-color: rgba(var(--brand-rgb), 0.08);
   color: var(--brand-600);
 }
 
-.nova-dt-dropdown-menu {
+.gamino-dt-dropdown-menu {
   min-width: 148px;
   padding: 0.3rem;
   border-radius: 0.72rem;
@@ -3179,11 +3179,11 @@ html[dir="rtl"] .nova-toastr-progress {
   z-index: 1080;
 }
 
-[data-bs-theme="dark"] .nova-dt-dropdown-menu {
+[data-bs-theme="dark"] .gamino-dt-dropdown-menu {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
-.nova-dt-dropdown-item {
+.gamino-dt-dropdown-item {
   display: flex;
   align-items: center;
   gap: 0.48rem;
@@ -3195,7 +3195,7 @@ html[dir="rtl"] .nova-toastr-progress {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nova-dt-item-icon {
+.gamino-dt-item-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3206,81 +3206,81 @@ html[dir="rtl"] .nova-toastr-progress {
 }
 
 /* Configurable Hover Highlight Tones */
-.nova-dt-tone-primary:hover,
-.nova-dt-tone-primary:focus {
+.gamino-dt-tone-primary:hover,
+.gamino-dt-tone-primary:focus {
   background-color: rgba(var(--brand-rgb), 0.1);
   color: var(--brand-600);
 }
-.nova-dt-tone-primary:hover .nova-dt-item-icon,
-.nova-dt-tone-primary:focus .nova-dt-item-icon {
+.gamino-dt-tone-primary:hover .gamino-dt-item-icon,
+.gamino-dt-tone-primary:focus .gamino-dt-item-icon {
   color: var(--brand-600);
 }
 
-.nova-dt-tone-info:hover,
-.nova-dt-tone-info:focus {
+.gamino-dt-tone-info:hover,
+.gamino-dt-tone-info:focus {
   background-color: rgba(2, 132, 199, 0.1);
   color: #0284c7;
 }
-.nova-dt-tone-info:hover .nova-dt-item-icon,
-.nova-dt-tone-info:focus .nova-dt-item-icon {
+.gamino-dt-tone-info:hover .gamino-dt-item-icon,
+.gamino-dt-tone-info:focus .gamino-dt-item-icon {
   color: #0284c7;
 }
 
-.nova-dt-tone-success:hover,
-.nova-dt-tone-success:focus {
+.gamino-dt-tone-success:hover,
+.gamino-dt-tone-success:focus {
   background-color: rgba(22, 163, 74, 0.1);
   color: #16a34a;
 }
-.nova-dt-tone-success:hover .nova-dt-item-icon,
-.nova-dt-tone-success:focus .nova-dt-item-icon {
+.gamino-dt-tone-success:hover .gamino-dt-item-icon,
+.gamino-dt-tone-success:focus .gamino-dt-item-icon {
   color: #16a34a;
 }
 
-.nova-dt-tone-warning:hover,
-.nova-dt-tone-warning:focus {
+.gamino-dt-tone-warning:hover,
+.gamino-dt-tone-warning:focus {
   background-color: rgba(217, 119, 6, 0.12);
   color: #b45309;
 }
-.nova-dt-tone-warning:hover .nova-dt-item-icon,
-.nova-dt-tone-warning:focus .nova-dt-item-icon {
+.gamino-dt-tone-warning:hover .gamino-dt-item-icon,
+.gamino-dt-tone-warning:focus .gamino-dt-item-icon {
   color: #d97706;
 }
 
-.nova-dt-tone-danger {
+.gamino-dt-tone-danger {
   color: #dc2626;
 }
-.nova-dt-tone-danger .nova-dt-item-icon {
+.gamino-dt-tone-danger .gamino-dt-item-icon {
   color: #dc2626;
 }
-.nova-dt-tone-danger:hover,
-.nova-dt-tone-danger:focus {
+.gamino-dt-tone-danger:hover,
+.gamino-dt-tone-danger:focus {
   background-color: rgba(220, 38, 38, 0.1);
   color: #dc2626;
 }
-.nova-dt-tone-danger:hover .nova-dt-item-icon,
-.nova-dt-tone-danger:focus .nova-dt-item-icon {
+.gamino-dt-tone-danger:hover .gamino-dt-item-icon,
+.gamino-dt-tone-danger:focus .gamino-dt-item-icon {
   color: #dc2626;
 }
 
-.nova-dt-tone-secondary:hover,
-.nova-dt-tone-secondary:focus {
+.gamino-dt-tone-secondary:hover,
+.gamino-dt-tone-secondary:focus {
   background-color: var(--admin-surface-hover);
   color: var(--admin-text);
 }
-.nova-dt-tone-secondary:hover .nova-dt-item-icon,
-.nova-dt-tone-secondary:focus .nova-dt-item-icon {
+.gamino-dt-tone-secondary:hover .gamino-dt-item-icon,
+.gamino-dt-tone-secondary:focus .gamino-dt-item-icon {
   color: var(--admin-text);
 }
 
-[data-bs-theme="dark"] .nova-dt-tone-primary:hover { color: #c7d2fe; }
-[data-bs-theme="dark"] .nova-dt-tone-info:hover    { color: #38bdf8; }
-[data-bs-theme="dark"] .nova-dt-tone-success:hover { color: #4ade80; }
-[data-bs-theme="dark"] .nova-dt-tone-warning:hover { color: #fbbf24; }
-[data-bs-theme="dark"] .nova-dt-tone-danger,
-[data-bs-theme="dark"] .nova-dt-tone-danger:hover  { color: #f87171; }
+[data-bs-theme="dark"] .gamino-dt-tone-primary:hover { color: #c7d2fe; }
+[data-bs-theme="dark"] .gamino-dt-tone-info:hover    { color: #38bdf8; }
+[data-bs-theme="dark"] .gamino-dt-tone-success:hover { color: #4ade80; }
+[data-bs-theme="dark"] .gamino-dt-tone-warning:hover { color: #fbbf24; }
+[data-bs-theme="dark"] .gamino-dt-tone-danger,
+[data-bs-theme="dark"] .gamino-dt-tone-danger:hover  { color: #f87171; }
 
 /* Compact Modern Locale Switcher Dropdown */
-.nova-locale-menu {
+.gamino-locale-menu {
   min-width: 148px;
   padding: 0.3rem;
   border-radius: 0.7rem;
@@ -3289,7 +3289,7 @@ html[dir="rtl"] .nova-toastr-progress {
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
-.nova-locale-item {
+.gamino-locale-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3302,38 +3302,38 @@ html[dir="rtl"] .nova-toastr-progress {
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.nova-locale-item:hover,
-.nova-locale-item:focus {
+.gamino-locale-item:hover,
+.gamino-locale-item:focus {
   background-color: var(--admin-surface-hover);
   color: var(--admin-text);
 }
 
-.nova-locale-item.is-active {
+.gamino-locale-item.is-active {
   background-color: rgba(var(--brand-rgb), 0.1);
   color: var(--brand-600);
   font-weight: 600;
 }
 
-.nova-locale-item.is-active:hover,
-.nova-locale-item.is-active:focus {
+.gamino-locale-item.is-active:hover,
+.gamino-locale-item.is-active:focus {
   background-color: rgba(var(--brand-rgb), 0.14);
   color: var(--brand-600);
 }
 
-[data-bs-theme="dark"] .nova-locale-item.is-active {
+[data-bs-theme="dark"] .gamino-locale-item.is-active {
   color: #c7d2fe;
 }
 
-.nova-locale-check {
+.gamino-locale-check {
   font-size: 0.82rem;
   color: var(--brand-600);
 }
 
-[data-bs-theme="dark"] .nova-locale-check {
+[data-bs-theme="dark"] .gamino-locale-check {
   color: #c7d2fe;
 }
 
-.nova-locale-code {
+.gamino-locale-code {
   font-size: 0.68rem;
   color: var(--admin-text-muted);
   letter-spacing: 0.03em;
@@ -3342,7 +3342,7 @@ html[dir="rtl"] .nova-toastr-progress {
 /* ==========================================================================
    Reusable Vertical & Horizontal Tab Layout (TabNav / TabItem)
    ========================================================================== */
-.nova-vtabs-card {
+.gamino-vtabs-card {
   background-color: var(--admin-surface);
   border: 1px solid var(--admin-border);
   border-radius: var(--radius-lg, 0.85rem);
@@ -3350,26 +3350,26 @@ html[dir="rtl"] .nova-toastr-progress {
 }
 
 @media (min-width: 992px) {
-  .nova-vtabs-sticky {
+  .gamino-vtabs-sticky {
     position: sticky;
     top: calc(var(--topbar-height, 64px) + 1rem);
   }
 }
 
-.nova-vtabs-header {
+.gamino-vtabs-header {
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--admin-border);
   background-color: rgba(var(--brand-rgb), 0.025);
 }
 
-.nova-vtabs-list {
+.gamino-vtabs-list {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.55rem;
 }
 
-.nova-vtabs-item {
+.gamino-vtabs-item {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -3383,49 +3383,49 @@ html[dir="rtl"] .nova-toastr-progress {
   position: relative;
 }
 
-.nova-vtabs-item:hover {
+.gamino-vtabs-item:hover {
   background-color: var(--admin-surface-hover);
   color: var(--admin-text);
 }
 
-.nova-vtabs-item.is-active {
+.gamino-vtabs-item.is-active {
   background-color: rgba(var(--brand-rgb), 0.1);
   color: var(--brand-600);
   font-weight: 600;
 }
 
-[data-bs-theme="dark"] .nova-vtabs-item.is-active {
+[data-bs-theme="dark"] .gamino-vtabs-item.is-active {
   color: #c7d2fe;
 }
 
-.nova-vtabs-item.is-disabled {
+.gamino-vtabs-item.is-disabled {
   opacity: 0.5;
   pointer-events: none;
 }
 
-.nova-vtabs-icon {
+.gamino-vtabs-icon {
   font-size: 0.98rem;
   flex-shrink: 0;
   opacity: 0.82;
 }
 
-.nova-vtabs-item.is-active .nova-vtabs-icon {
+.gamino-vtabs-item.is-active .gamino-vtabs-icon {
   opacity: 1;
   color: var(--brand-600);
 }
 
-[data-bs-theme="dark"] .nova-vtabs-item.is-active .nova-vtabs-icon {
+[data-bs-theme="dark"] .gamino-vtabs-item.is-active .gamino-vtabs-icon {
   color: #c7d2fe;
 }
 
-.nova-vtabs-desc {
+.gamino-vtabs-desc {
   font-size: 0.72rem;
   font-weight: 400;
   color: var(--admin-text-muted);
   margin-top: 0.1rem;
 }
 
-.nova-htabs-bar {
+.gamino-htabs-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -3436,7 +3436,7 @@ html[dir="rtl"] .nova-toastr-progress {
   border-radius: 0.75rem;
 }
 
-.nova-htabs-item {
+.gamino-htabs-item {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -3449,27 +3449,27 @@ html[dir="rtl"] .nova-toastr-progress {
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.nova-htabs-item:hover {
+.gamino-htabs-item:hover {
   background-color: var(--admin-surface-hover);
   color: var(--admin-text);
 }
 
-.nova-htabs-item.is-active {
+.gamino-htabs-item.is-active {
   background-color: rgba(var(--brand-rgb), 0.1);
   color: var(--brand-600);
   font-weight: 600;
 }
 
-[data-bs-theme="dark"] .nova-htabs-item.is-active {
+[data-bs-theme="dark"] .gamino-htabs-item.is-active {
   color: #c7d2fe;
 }
 
-.nova-htabs-item.is-disabled {
+.gamino-htabs-item.is-disabled {
   opacity: 0.5;
   pointer-events: none;
 }
 
-.nova-tabs-badge {
+.gamino-tabs-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3483,19 +3483,19 @@ html[dir="rtl"] .nova-toastr-progress {
   flex-shrink: 0;
 }
 
-.nova-tabs-badge-primary   { background: rgba(var(--brand-rgb), 0.14); color: var(--brand-600); }
-.nova-tabs-badge-info      { background: rgba(2, 132, 199, 0.14); color: #0284c7; }
-.nova-tabs-badge-success   { background: rgba(22, 163, 74, 0.14); color: #16a34a; }
-.nova-tabs-badge-warning   { background: rgba(217, 119, 6, 0.15); color: #b45309; }
-.nova-tabs-badge-danger    { background: rgba(220, 38, 38, 0.14); color: #dc2626; }
-.nova-tabs-badge-secondary { background: rgba(100, 116, 139, 0.14); color: #475569; }
+.gamino-tabs-badge-primary   { background: rgba(var(--brand-rgb), 0.14); color: var(--brand-600); }
+.gamino-tabs-badge-info      { background: rgba(2, 132, 199, 0.14); color: #0284c7; }
+.gamino-tabs-badge-success   { background: rgba(22, 163, 74, 0.14); color: #16a34a; }
+.gamino-tabs-badge-warning   { background: rgba(217, 119, 6, 0.15); color: #b45309; }
+.gamino-tabs-badge-danger    { background: rgba(220, 38, 38, 0.14); color: #dc2626; }
+.gamino-tabs-badge-secondary { background: rgba(100, 116, 139, 0.14); color: #475569; }
 
-[data-bs-theme="dark"] .nova-tabs-badge-primary   { color: #c7d2fe; }
-[data-bs-theme="dark"] .nova-tabs-badge-info      { color: #38bdf8; }
-[data-bs-theme="dark"] .nova-tabs-badge-success   { color: #4ade80; }
-[data-bs-theme="dark"] .nova-tabs-badge-warning   { color: #fbbf24; }
-[data-bs-theme="dark"] .nova-tabs-badge-danger    { color: #f87171; }
-[data-bs-theme="dark"] .nova-tabs-badge-secondary { color: #cbd5e1; }
+[data-bs-theme="dark"] .gamino-tabs-badge-primary   { color: #c7d2fe; }
+[data-bs-theme="dark"] .gamino-tabs-badge-info      { color: #38bdf8; }
+[data-bs-theme="dark"] .gamino-tabs-badge-success   { color: #4ade80; }
+[data-bs-theme="dark"] .gamino-tabs-badge-warning   { color: #fbbf24; }
+[data-bs-theme="dark"] .gamino-tabs-badge-danger    { color: #f87171; }
+[data-bs-theme="dark"] .gamino-tabs-badge-secondary { color: #cbd5e1; }
 
 /* Dark Mode Table Header & DataTable Box Polish */
 [data-bs-theme="dark"] .table-light,
@@ -3509,16 +3509,16 @@ html[dir="rtl"] .nova-toastr-progress {
   border-bottom-color: var(--admin-border) !important;
 }
 
-[data-bs-theme="dark"] .nova-dt-table-box {
+[data-bs-theme="dark"] .gamino-dt-table-box {
   border-color: var(--admin-border) !important;
 }
 
-[data-bs-theme="dark"] .nova-dt-table-box .form-check-input {
+[data-bs-theme="dark"] .gamino-dt-table-box .form-check-input {
   border-color: rgba(255, 255, 255, 0.24);
   background-color: rgba(255, 255, 255, 0.04);
 }
 
-[data-bs-theme="dark"] .nova-dt-table-box .form-check-input:checked {
+[data-bs-theme="dark"] .gamino-dt-table-box .form-check-input:checked {
   border-color: var(--brand-600);
   background-color: var(--brand-600);
 }
@@ -3719,7 +3719,7 @@ html[dir="rtl"] .nested-tree-item.is-collapsed > .nested-tree-card .nested-tree-
 /* ==========================================================================
    Reusable Icon Picker Component (<x-core::form.icon-picker>)
    ========================================================================== */
-.nova-icon-picker-preview {
+.gamino-icon-picker-preview {
   min-width: 42px;
   display: inline-flex;
   align-items: center;
@@ -3727,7 +3727,7 @@ html[dir="rtl"] .nested-tree-item.is-collapsed > .nested-tree-card .nested-tree-
   font-size: 1.05rem;
 }
 
-.nova-icon-picker-grid {
+.gamino-icon-picker-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 0.45rem;
@@ -3736,7 +3736,7 @@ html[dir="rtl"] .nested-tree-item.is-collapsed > .nested-tree-card .nested-tree-
   padding: 0.15rem;
 }
 
-.nova-icon-picker-cell {
+.gamino-icon-picker-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3752,12 +3752,12 @@ html[dir="rtl"] .nested-tree-item.is-collapsed > .nested-tree-card .nested-tree-
   transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
 
-.nova-icon-picker-cell i {
+.gamino-icon-picker-cell i {
   font-size: 1.25rem;
   line-height: 1;
 }
 
-.nova-icon-picker-cell span {
+.gamino-icon-picker-cell span {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3765,19 +3765,19 @@ html[dir="rtl"] .nested-tree-item.is-collapsed > .nested-tree-card .nested-tree-
   color: var(--admin-text-muted);
 }
 
-.nova-icon-picker-cell:hover {
+.gamino-icon-picker-cell:hover {
   border-color: rgba(var(--brand-rgb), 0.45);
   background: rgba(var(--brand-rgb), 0.06);
   color: var(--brand-600);
 }
 
-.nova-icon-picker-cell.is-selected {
+.gamino-icon-picker-cell.is-selected {
   border-color: var(--brand-600);
   background: rgba(var(--brand-rgb), 0.12);
   color: var(--brand-600);
   font-weight: 600;
 }
 
-.nova-icon-picker-cell.is-selected span {
+.gamino-icon-picker-cell.is-selected span {
   color: var(--brand-600);
 }

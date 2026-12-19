@@ -29,10 +29,10 @@
         >{{ $label }}@if ($required)<span class="text-danger ms-1">*</span>@endif</label>
     @endif
 
-    <div class="input-group nova-icon-picker-group">
+    <div class="input-group gamino-icon-picker-group">
         <button
             type="button"
-            class="btn btn-light-subtle-border nova-icon-picker-preview"
+            class="btn btn-light-subtle-border gamino-icon-picker-preview"
             data-icon-picker-open
             title="{{ __('core::common.pick_icon') }}"
             aria-label="{{ __('core::common.pick_icon') }}"
@@ -55,7 +55,7 @@
 
         <button
             type="button"
-            class="btn btn-light-subtle-border nova-icon-picker-clear {{ filled($resolvedValue) ? '' : 'd-none' }}"
+            class="btn btn-light-subtle-border gamino-icon-picker-clear {{ filled($resolvedValue) ? '' : 'd-none' }}"
             data-icon-picker-clear
             title="{{ __('core::common.clear') }}"
             aria-label="{{ __('core::common.clear') }}"

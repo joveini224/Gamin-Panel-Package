@@ -1,14 +1,14 @@
 /* ==========================================================================
-   NovaAdmin - Core Shell, RTL/LTR Engine, Theme Manager & UI Utilities
+   Gamino Panel - Core Shell, RTL/LTR Engine, Theme Manager & UI Utilities
    ========================================================================== */
 
 (function (window, document) {
   "use strict";
 
-  const PREFS_KEY = "nova_admin_prefs_v1";
-  const AUTH_KEY = "nova_admin_auth_v1";
+  const PREFS_KEY = "gamino_admin_prefs_v1";
+  const AUTH_KEY = "gamino_admin_auth_v1";
 
-  const THEME_CONFIG = window.NOVA_THEME_CONFIG || {};
+  const THEME_CONFIG = window.GAMINO_THEME_CONFIG || {};
 
   const FALLBACK_ACCENT_PRESETS = [
     { key: "indigo",  hex: "#4f46e5", fa: "نیلی (پیش‌فرض)", en: "Indigo" },
@@ -60,7 +60,7 @@
   /* Bilingual Dictionary for Shell & Shared UI */
   const I18N = {
     fa: {
-      "brand.name": "نوا ادمین",
+      "brand.name": "پنل گامینو",
       "brand.sub": "پنل مدیریت سازمانی",
       "nav.section.main": "منوی اصلی",
       "nav.dashboard": "داشبورد مدیریتی",
@@ -108,7 +108,7 @@
       "status.suspended": "مسدود شده"
     },
     en: {
-      "brand.name": "NovaAdmin",
+      "brand.name": "Gamino Panel",
       "brand.sub": "Enterprise Control Panel",
       "nav.section.main": "Main Menu",
       "nav.dashboard": "Dashboard",
@@ -176,7 +176,7 @@
     return merged;
   }
 
-  const NovaApp = {
+  const GaminoApp = {
     prefs: getPrefs(),
 
     t(key, fallback) {
@@ -231,7 +231,7 @@
 
       this.applyTranslations();
       this.syncCustomizerUI();
-      window.dispatchEvent(new CustomEvent("nova:dirchange", { detail: this.prefs }));
+      window.dispatchEvent(new CustomEvent("gamino:dirchange", { detail: this.prefs }));
     },
 
     applyLanguage(lang) {
@@ -240,7 +240,7 @@
       document.documentElement.setAttribute("lang", nextLang);
       this.applyTranslations();
       this.syncCustomizerUI();
-      window.dispatchEvent(new CustomEvent("nova:dirchange", { detail: this.prefs }));
+      window.dispatchEvent(new CustomEvent("gamino:dirchange", { detail: this.prefs }));
     },
 
     applyTheme(theme) {
@@ -248,7 +248,7 @@
       this.prefs = savePrefs({ theme: nextTheme });
       document.documentElement.setAttribute("data-bs-theme", nextTheme);
       this.syncCustomizerUI();
-      window.dispatchEvent(new CustomEvent("nova:themechange", { detail: this.prefs }));
+      window.dispatchEvent(new CustomEvent("gamino:themechange", { detail: this.prefs }));
     },
 
     renderAccentSwatches() {
@@ -272,7 +272,7 @@
       this.prefs = savePrefs({ accent: nextAccent });
       document.documentElement.setAttribute("data-accent", nextAccent);
       this.syncCustomizerUI();
-      window.dispatchEvent(new CustomEvent("nova:themechange", { detail: this.prefs }));
+      window.dispatchEvent(new CustomEvent("gamino:themechange", { detail: this.prefs }));
     },
 
     setSidebarCollapsed(collapsed) {
@@ -334,14 +334,14 @@
       });
 
       /* Dynamic Sidebar Counters */
-      if (window.NovaStore) {
+      if (window.GaminoStore) {
         const usersCountEl = document.getElementById("navUsersCount");
         const rolesCountEl = document.getElementById("navRolesCount");
         if (usersCountEl) {
-          usersCountEl.textContent = this.toLocaleDigits(window.NovaStore.getUsers().length);
+          usersCountEl.textContent = this.toLocaleDigits(window.GaminoStore.getUsers().length);
         }
         if (rolesCountEl) {
-          rolesCountEl.textContent = this.toLocaleDigits(window.NovaStore.getRoles().length);
+          rolesCountEl.textContent = this.toLocaleDigits(window.GaminoStore.getRoles().length);
         }
       }
     },
@@ -350,11 +350,11 @@
       if (!message) return;
       const normalized = variant === "error" ? "danger" : (["success", "danger", "warning", "info"].includes(variant) ? variant : "success");
 
-      let container = document.getElementById("novaToastContainer");
+      let container = document.getElementById("gaminoToastContainer");
       if (!container) {
         container = document.createElement("div");
-        container.id = "novaToastContainer";
-        container.className = "nova-toastr-container";
+        container.id = "gaminoToastContainer";
+        container.className = "gamino-toastr-container";
         document.body.appendChild(container);
       }
 
@@ -366,29 +366,29 @@
       };
 
       const toastEl = document.createElement("div");
-      toastEl.className = `nova-toastr-item nova-toastr-${normalized}`;
+      toastEl.className = `gamino-toastr-item gamino-toastr-${normalized}`;
       toastEl.setAttribute("role", "status");
       toastEl.setAttribute("aria-live", "polite");
 
       const content = document.createElement("div");
-      content.className = "nova-toastr-content";
+      content.className = "gamino-toastr-content";
 
       const iconWrap = document.createElement("span");
-      iconWrap.className = "nova-toastr-icon";
+      iconWrap.className = "gamino-toastr-icon";
       iconWrap.innerHTML = `<i class="bi ${icons[normalized]}"></i>`;
 
       const textEl = document.createElement("div");
-      textEl.className = "nova-toastr-message";
+      textEl.className = "gamino-toastr-message";
       textEl.textContent = String(message);
 
       const closeBtn = document.createElement("button");
       closeBtn.type = "button";
-      closeBtn.className = "nova-toastr-close";
+      closeBtn.className = "gamino-toastr-close";
       closeBtn.setAttribute("aria-label", "Close");
       closeBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
 
       const progressBar = document.createElement("div");
-      progressBar.className = "nova-toastr-progress";
+      progressBar.className = "gamino-toastr-progress";
       progressBar.style.animationDuration = `${duration}ms`;
 
       content.appendChild(iconWrap);
@@ -509,8 +509,8 @@
           });
         }
 
-        if (query && window.NovaStore) {
-          const matchedUsers = window.NovaStore.getUsers().filter((u) => {
+        if (query && window.GaminoStore) {
+          const matchedUsers = window.GaminoStore.getUsers().filter((u) => {
             const hay = `${u.firstNameFa} ${u.lastNameFa} ${u.firstNameEn} ${u.lastNameEn} ${u.email} ${u.username}`.toLowerCase();
             return hay.includes(query);
           });
@@ -518,11 +518,11 @@
           if (matchedUsers.length) {
             html += `<div class="text-muted small fw-bold px-2 pt-3 pb-1">${isEn ? "Users" : "کاربران"}</div>`;
             matchedUsers.slice(0, 4).forEach((u) => {
-              const name = window.NovaStore.getFullName(u, this.prefs.lang);
+              const name = window.GaminoStore.getFullName(u, this.prefs.lang);
               html += `
                 <a href="user-detail.html?id=${u.id}" class="d-flex align-items-center justify-content-between p-2 rounded-3 text-decoration-none text-body sidebar-link">
                   <span class="d-flex align-items-center gap-2">
-                    <span class="avatar avatar-xs tone-${u.avatarTone}">${window.NovaStore.getInitials(u, this.prefs.lang)}</span>
+                    <span class="avatar avatar-xs tone-${u.avatarTone}">${window.GaminoStore.getInitials(u, this.prefs.lang)}</span>
                     <span>${name} <small class="text-muted ms-1">(${u.email})</small></span>
                   </span>
                   <span class="badge-soft tone-neutral">${isEn ? "Profile" : "مشاهده"}</span>
@@ -626,10 +626,10 @@
       document.querySelectorAll(".js-reset-demo-data").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
-          if (window.NovaStore) {
-            window.NovaStore.resetDemoData();
+          if (window.GaminoStore) {
+            window.GaminoStore.resetDemoData();
             this.syncCustomizerUI();
-            window.dispatchEvent(new CustomEvent("nova:datachange"));
+            window.dispatchEvent(new CustomEvent("gamino:datachange"));
             this.toast(
               this.isFa()
                 ? "داده‌های نمونه کاربران و نقش‌ها بازنشانی شد."
@@ -787,33 +787,33 @@
     },
 
     initPageTransitions() {
-      const NAV_FLAG = "nova_page_navigating";
-      let progressEl = document.getElementById("novaPageProgress");
-      let loaderEl = document.getElementById("novaPageLoader");
+      const NAV_FLAG = "gamino_page_navigating";
+      let progressEl = document.getElementById("gaminoPageProgress");
+      let loaderEl = document.getElementById("gaminoPageLoader");
 
       if (!progressEl) {
         progressEl = document.createElement("div");
-        progressEl.id = "novaPageProgress";
-        progressEl.className = "nova-page-progress";
+        progressEl.id = "gaminoPageProgress";
+        progressEl.className = "gamino-page-progress";
         document.body.appendChild(progressEl);
       }
 
       if (!loaderEl) {
         loaderEl = document.createElement("div");
-        loaderEl.id = "novaPageLoader";
-        loaderEl.className = "nova-page-loader";
+        loaderEl.id = "gaminoPageLoader";
+        loaderEl.className = "gamino-page-loader";
         loaderEl.setAttribute("role", "status");
         loaderEl.setAttribute("aria-live", "polite");
         loaderEl.innerHTML = `
-          <div class="nova-page-loader-card">
-            <span class="nova-loader-ring" aria-hidden="true"></span>
-            <span class="nova-loader-text" id="novaPageLoaderText">${this.isFa() ? "در حال بارگذاری..." : "Loading..."}</span>
+          <div class="gamino-page-loader-card">
+            <span class="gamino-loader-ring" aria-hidden="true"></span>
+            <span class="gamino-loader-text" id="gaminoPageLoaderText">${this.isFa() ? "در حال بارگذاری..." : "Loading..."}</span>
           </div>`;
         document.body.appendChild(loaderEl);
       }
 
       const showLoader = () => {
-        const txtEl = document.getElementById("novaPageLoaderText");
+        const txtEl = document.getElementById("gaminoPageLoaderText");
         if (txtEl) txtEl.textContent = this.isFa() ? "در حال بارگذاری..." : "Loading...";
         progressEl.classList.add("is-active");
         loaderEl.classList.add("is-active");
@@ -910,9 +910,9 @@
     }
   };
 
-  window.NovaApp = NovaApp;
+  window.GaminoApp = GaminoApp;
 
   document.addEventListener("DOMContentLoaded", () => {
-    NovaApp.init();
+    GaminoApp.init();
   });
 })(window, document);

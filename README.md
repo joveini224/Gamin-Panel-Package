@@ -65,6 +65,14 @@ php artisan serve
 
 ## ساخت ماژول و CRUD جدید
 ```bash
+# ۱. ساخت ماژول و معرفی به Autoloader کامپوزر
 php artisan panel:make-module Shop --icon=bi-bag
+composer dump-autoload
+
+# ۲. ساخت CRUD (حالت جدول جدید با Migration)
 php artisan panel:make-crud Shop Product --tabs
+php artisan migrate
+
+# یا ساخت CRUD از روی جدول موجود در دیتابیس (بدون Migration)
+php artisan panel:make-crud Shop Product --table=products --tabs
 ```

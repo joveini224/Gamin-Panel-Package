@@ -79,12 +79,12 @@
 
 ---
 
-## فراخوانی مستقیم با جاوااسکریپت (`window.NovaMedia`)
+## فراخوانی مستقیم با جاوااسکریپت (`window.GaminoMedia`)
 
 برای دکمه‌های سفارشی یا اتصال به ادیتورهایی مثل CKEditor:
 
 ```js
-window.NovaMedia.open({
+window.GaminoMedia.open({
   multiple: false,
   type: 'image',           // 'image' | 'document' | 'video' | 'audio' | ''
   visibility: 'public',    // 'public' | 'private'

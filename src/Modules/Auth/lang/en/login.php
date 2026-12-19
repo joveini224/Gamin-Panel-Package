@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'page_title' => 'Sign in to NovaAdmin',
-    'heading' => 'Sign in to NovaAdmin',
+    'page_title' => 'Sign in to Gamino Panel',
+    'heading' => 'Sign in to Gamino Panel',
     'subtitle' => 'Enter your credentials to access the control panel.',
     'logged_out' => 'You have been signed out successfully.',
     'invalid_credentials' => 'The provided email or password is incorrect.',

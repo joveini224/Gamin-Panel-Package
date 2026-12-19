@@ -29,7 +29,7 @@
 
 ## ۲. تنظیمات (فقط در سطح توسعه‌دهنده)
 
-در فایل `.env` و `Modules/Core/config/config.php`:
+در فایل `.env` و بخش `encoding` فایل `config/panel.php`:
 
 ```env
 # فعال/غیرفعال کردن سراسری سیستم انکد
@@ -49,10 +49,10 @@ CORE_ENCODE_PREFIX=
 
 ## ۳. مدل‌ها، URLها و DataTable (`BaseModel`)
 
-برای مدل‌های جدید فقط کافی است به جای `Model` از `Modules\Core\Models\BaseModel` ارث ببرید (و برای مدل‌هایی مثل `User` که از `Authenticatable` ارث می‌برند، Trait `HasEncodedId` را اضافه کنید):
+برای مدل‌های جدید فقط کافی است به جای `Model` از `Gamino\Panel\Modules\Core\Models\BaseModel` ارث ببرید (و برای مدل‌هایی مثل `User` که از `Authenticatable` ارث می‌برند، Trait `InteractsWithPanel` یا `HasEncodedId` را اضافه کنید):
 
 ```php
-use Modules\Core\Models\BaseModel;
+use Gamino\Panel\Modules\Core\Models\BaseModel;
 
 class Article extends BaseModel
 {
@@ -178,13 +178,12 @@ document.getElementById('customerTypeSelect')?.addEventListener('change', (event
 
 ---
 
-## ۸. فایل‌های کلیدی پیاده‌سازی‌شده
+## ۸. کلاس‌های کلیدی پکیج
 
-- تنظیمات: `Modules/Core/config/config.php` و `.env.example`
-- سرویس و Facade: `Modules/Core/app/Services/ValueCodec.php` و `Modules/Core/app/Facades/ValueCodec.php`
-- Middleware سراسری: `Modules/Core/app/Http/Middleware/DecodeEncodedInputs.php`
-- اعتبارسنجی Strict + Context و کلاینت: `Modules/Core/app/Validation/CoreValidator.php` و `Modules/Core/app/Validation/RequestValidationSchema.php`
-- مدل پایه و Traitها: `Modules/Core/app/Models/BaseModel.php`، `Modules/Core/app/Traits/HasEncodedId.php` و `Modules/Core/app/Traits/HasSelectOptions.php`
-- کلاس گزینه‌ها: `Modules/Core/app/Support/SelectOptions.php`
-- کامپوننت‌های Blade: `select.blade.php`، `radio.blade.php`، `checkbox.blade.php` و `picker.blade.php`
-- تست‌ها: `tests/Feature/ValueEncodingTest.php`
+- تنظیمات: `config/panel.php` (بخش `encoding`) و `.env`
+- سرویس و Facade: `Gamino\Panel\Modules\Core\Services\ValueCodec` و `Gamino\Panel\Modules\Core\Facades\ValueCodec`
+- Middleware سراسری: `Gamino\Panel\Modules\Core\Http\Middleware\DecodeEncodedInputs`
+- اعتبارسنجی Strict + Context و کلاینت: `Gamino\Panel\Modules\Core\Validation\CoreValidator` و `RequestValidationSchema`
+- مدل پایه و Traitها: `Gamino\Panel\Modules\Core\Models\BaseModel`، `HasEncodedId` و `HasSelectOptions`
+- کلاس گزینه‌ها: `Gamino\Panel\Modules\Core\Support\SelectOptions`
+- کامپوننت‌های Blade: `x-core::form.select`، `x-core::form.radio`، `x-core::form.checkbox` و `x-media::picker`

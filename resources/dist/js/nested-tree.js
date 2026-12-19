@@ -21,8 +21,8 @@
       return;
     }
 
-    if (window.NovaApp && typeof window.NovaApp.toast === "function") {
-      window.NovaApp.toast(message, type || "success");
+    if (window.GaminoApp && typeof window.GaminoApp.toast === "function") {
+      window.GaminoApp.toast(message, type || "success");
     }
   }
 

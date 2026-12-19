@@ -26,7 +26,7 @@
         var defaultAccent = @json($defaultThemeAccent);
         var allowAccentSwitch = @json($allowAccentSwitch);
         var allowedKeys = @json($allowedAccentKeys);
-        var p = JSON.parse(localStorage.getItem("nova_admin_prefs_v1") || "{}");
+        var p = JSON.parse(localStorage.getItem("gamino_admin_prefs_v1") || "{}");
         var theme = (p.theme === "dark" || p.theme === "light") ? p.theme : defaultTheme;
         var accent = (allowAccentSwitch && p.accent && (allowedKeys.length === 0 || allowedKeys.indexOf(p.accent) !== -1))
           ? p.accent
@@ -665,7 +665,7 @@
         <a href="{{ route('core.docs') }}" class="d-flex align-items-center gap-2 text-decoration-none">
           <span class="brand-logo-box"><i class="bi bi-book-half"></i></span>
           <div class="d-flex align-items-center gap-2">
-            <span class="fw-bold text-body">{{ config('app.name', 'Gamino Panel') }}</span>
+            <span class="fw-bold text-body">Gamino Panel</span>
             <span class="badge bg-primary-subtle text-primary-emphasis fw-semibold">Docs</span>
           </div>
         </a>
@@ -1118,9 +1118,9 @@
         const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-bs-theme', next);
         try {
-          const prefs = JSON.parse(localStorage.getItem('nova_admin_prefs_v1') || '{}');
+          const prefs = JSON.parse(localStorage.getItem('gamino_admin_prefs_v1') || '{}');
           prefs.theme = next;
-          localStorage.setItem('nova_admin_prefs_v1', JSON.stringify(prefs));
+          localStorage.setItem('gamino_admin_prefs_v1', JSON.stringify(prefs));
         } catch {}
         syncThemeIcon();
       });

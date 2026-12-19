@@ -2,9 +2,20 @@
 
 ## ۱. ساخت کلاس جدول (`DataTable`)
 
-برای هر صفحه لیست یک کلاس ارث‌بری‌شده از `Modules\Core\DataTable\DataTable` بسازید:
+برای هر صفحه لیست یک کلاس ارث‌بری‌شده از `Gamino\Panel\Modules\Core\DataTable\DataTable` بسازید (مثلاً در `Modules/Shop/app/DataTables/ProductsTable.php`):
 
 ```php
+<?php
+
+namespace Modules\Users\DataTables;
+
+use App\Models\User;
+use Gamino\Panel\Modules\Core\DataTable\Action;
+use Gamino\Panel\Modules\Core\DataTable\Column;
+use Gamino\Panel\Modules\Core\DataTable\DataTable;
+use Gamino\Panel\Modules\Core\DataTable\Filter;
+use Illuminate\Database\Eloquent\Builder;
+
 class UsersTable extends DataTable
 {
     protected ?string $exportTitle = 'users-list';
@@ -344,19 +355,33 @@ $table->simple()
 
 ## ۴. دستور Artisan مولد ماژول و CRUD (`panel:make-crud`)
 
-### ساخت ماژول و CRUD جدید از صفر
+الگوی کلی دستور:
 
 ```bash
-php artisan panel:make-crud Shop Product --icon=bi-box-seam
+php artisan panel:make-crud {Module} {Entity} [--table=...] [--icon=...] [--tabs] [--force]
 ```
 
-### ساخت CRUD بر اساس جدول موجود در دیتابیس (`--table=`)
+- **`{Module}`**: نام ماژول (مثلاً `Shop` یا `Content`). یک ماژول می‌تواند چند CRUD مختلف داشته باشد (`Product`، `Category`، `Order`).
+- **`{Entity}`**: نام مفرد مدل/موجودیت (مثلاً `Product` یا `Post`).
+
+بسته به وضعیت جدول در دیتابیس، فقط **یکی** از دو حالت زیر را اجرا کنید:
+
+### حالت ۱: ساخت CRUD جدید از صفر (وقتی جدول هنوز وجود ندارد)
 
 ```bash
-php artisan panel:make-crud Shop Product --table=products --icon=bi-box-seam
+php artisan panel:make-crud Shop Product --icon=bi-box-seam --tabs
+composer dump-autoload   # فقط اگر ماژول Shop تازه ساخته شده باشد
+php artisan migrate
 ```
 
-این دستور ستون‌های جدول `products` را از دیتابیس می‌خواند و به‌صورت خودکار Model، FormRequestها، `ProductsTable`، Controller، ویوهای `index/create/edit/show`، ترجمه‌های `fa/en` و Routeها را می‌سازد. تمام فایل‌های تولیدشده کدهای استاندارد و کاملاً قابل ویرایش هستند و قالب‌های آن‌ها در `stubs/panel-crud/` قابل سفارشی‌سازی است.
+### حالت ۲: ساخت CRUD بر اساس جدول موجود در دیتابیس (`--table=`)
+
+```bash
+php artisan panel:make-crud Shop Product --table=products --icon=bi-box-seam --tabs
+composer dump-autoload   # فقط اگر ماژول Shop تازه ساخته شده باشد
+```
+
+در این حالت، دستور ستون‌های جدول `products` را از دیتابیس می‌خواند و به‌صورت خودکار Model، FormRequestها، `ProductsTable`، Controller، ویوهای `index/create/edit/show`، ترجمه‌های `fa/en` و Routeها را می‌سازد *(بدون ساخت Migration جدید)*. تمام فایل‌های تولیدشده کدهای استاندارد و کاملاً قابل ویرایش هستند و برای سفارشی‌سازی قالب آن‌ها می‌توانید دستور `php artisan vendor:publish --tag=panel-stubs` را بزنید تا در مسیر `stubs/gamino-panel/` منتشر شوند.
 
 ### جدول آرگومان‌ها و آپشن‌های `panel:make-crud`
 
@@ -364,6 +389,7 @@ php artisan panel:make-crud Shop Product --table=products --icon=bi-box-seam
 |---|---|---|
 | `module` | الزامی | نام ماژول به صورت PascalCase (مثلاً `Shop`). اگر وجود نداشته باشد خودکار ساخته می‌شود |
 | `entity` | الزامی | نام مفرد موجودیت (مثلاً `Product`) که مدل، کنترلر، جدول و Routeهای آن ساخته می‌شود |
-| `--table=` | جمع snake_case موجودیت | نام جدول موجود در دیتابیس برای خواندن خودکار ستون‌ها و ساخت فیلدها، ستون‌ها و قوانین ولیدیشن |
+| `--table=` | جمع snake_case موجودیت | نام جدول موجود در دیتابیس برای خواندن خودکار ستون‌ها و ساخت فیلدها، ستون‌ها و قوانین ولیدیشن (بدون ساخت Migration) |
 | `--icon=` | `bi-grid` | آیکون Bootstrap برای ثبت منوی این موجودیت در سایدبار |
+| `--tabs` | `false` | ساخت کلاس `Modules/{Module}/app/Support/{Entity}Tabs.php` برای تب‌بندی صفحات نمایش/ویرایش |
 | `--force` | `false` | بازنویسی فایل‌های قبلی در صورت وجود |

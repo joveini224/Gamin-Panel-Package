@@ -43,16 +43,16 @@
 @endphp
 
 @if ($flashToasts !== [])
-  <div id="novaFlashToasts" data-flash-toasts="{{ json_encode($flashToasts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) }}" class="d-none" aria-hidden="true"></div>
+  <div id="gaminoFlashToasts" data-flash-toasts="{{ json_encode($flashToasts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) }}" class="d-none" aria-hidden="true"></div>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const holder = document.getElementById('novaFlashToasts');
-      if (!holder || !window.NovaApp || typeof window.NovaApp.toast !== 'function') return;
+      const holder = document.getElementById('gaminoFlashToasts');
+      if (!holder || !window.GaminoApp || typeof window.GaminoApp.toast !== 'function') return;
       try {
         const items = JSON.parse(holder.dataset.flashToasts || '[]');
         items.forEach(function (item, idx) {
           setTimeout(function () {
-            window.NovaApp.toast(item.message, item.type || 'success');
+            window.GaminoApp.toast(item.message, item.type || 'success');
           }, idx * 140);
         });
       } catch (e) {}

@@ -251,8 +251,8 @@
   };
 
   function toast(message, type) {
-    if (window.NovaApp && typeof window.NovaApp.toast === "function") {
-      window.NovaApp.toast(message, type || "success");
+    if (window.GaminoApp && typeof window.GaminoApp.toast === "function") {
+      window.GaminoApp.toast(message, type || "success");
     }
   }
 
@@ -336,8 +336,8 @@
       editForm.querySelector("#editItemTitle").value = node.title || "";
       editForm.querySelector("#editItemUrl").value = node.url || "";
       editForm.querySelector("#editItemTarget").value = node.target || "_self";
-      if (window.NovaIconPicker) {
-        window.NovaIconPicker.setValue("#editItemIcon", node.icon || "");
+      if (window.GaminoIconPicker) {
+        window.GaminoIconPicker.setValue("#editItemIcon", node.icon || "");
       } else {
         editForm.querySelector("#editItemIcon").value = node.icon || "";
       }

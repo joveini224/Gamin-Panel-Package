@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NovaMedia — Reusable File Manager Modal API (Forms & CKEditor Ready)
+   GaminoMedia — Reusable File Manager Modal API (Forms & CKEditor Ready)
    ========================================================================== */
 (function (window, document) {
   "use strict";
@@ -21,12 +21,12 @@
   let cropStandaloneModal = false;
 
   function getModalEl() {
-    return document.getElementById("novaMediaModal");
+    return document.getElementById("gaminoMediaModal");
   }
 
   function isFa() {
-    if (window.NovaApp && typeof window.NovaApp.isFa === "function") {
-      return window.NovaApp.isFa();
+    if (window.GaminoApp && typeof window.GaminoApp.isFa === "function") {
+      return window.GaminoApp.isFa();
     }
     return document.documentElement.getAttribute("lang") !== "en";
   }
@@ -60,24 +60,24 @@
   }
 
   function showToast(message, variant = "success") {
-    if (message && window.NovaApp && typeof window.NovaApp.toast === "function") {
-      window.NovaApp.toast(message, variant);
+    if (message && window.GaminoApp && typeof window.GaminoApp.toast === "function") {
+      window.GaminoApp.toast(message, variant);
     }
   }
 
   function showAlert(message) {
-    if (window.NovaApp && typeof window.NovaApp.toast === "function") {
-      window.NovaApp.toast(message, "danger");
+    if (window.GaminoApp && typeof window.GaminoApp.toast === "function") {
+      window.GaminoApp.toast(message, "danger");
       return;
     }
-    const alertEl = document.getElementById("novaMediaModalAlert");
+    const alertEl = document.getElementById("gaminoMediaModalAlert");
     if (!alertEl) return;
     alertEl.textContent = message;
     alertEl.classList.remove("d-none");
   }
 
   function clearAlert() {
-    const alertEl = document.getElementById("novaMediaModalAlert");
+    const alertEl = document.getElementById("gaminoMediaModalAlert");
     if (!alertEl) return;
     alertEl.textContent = "";
     alertEl.classList.add("d-none");
@@ -193,7 +193,7 @@
     const allLabel = t("allFolders", {}, getModalEl()?.dataset.allFoldersText || "All Files");
 
     // 1. Sync dropdown select
-    const select = document.getElementById("novaMediaModalFolder");
+    const select = document.getElementById("gaminoMediaModalFolder");
     if (select) {
       select.innerHTML =
         `<option value="">${escapeHtml(allLabel)}</option>` +
@@ -206,7 +206,7 @@
     }
 
     // 2. Render sidebar folder tree
-    const listEl = document.getElementById("novaMediaModalFolderList");
+    const listEl = document.getElementById("gaminoMediaModalFolderList");
     if (listEl) {
       const deleteTitle = escapeHtml(t("deleteFolder", {}, "Delete folder"));
       const allActive = currentVal === "" ? "active" : "";
@@ -226,7 +226,7 @@
               <i class="bi ${isActive ? "bi-folder2-open" : "bi-folder-fill"} flex-shrink-0"></i>
               <span class="text-truncate">${escapeHtml(f.name)}</span>
             </button>
-            <button type="button" class="nova-media-folder-delete-btn" data-modal-folder-delete="${f.id}" data-modal-folder-name="${escapeHtml(f.name)}" title="${deleteTitle}" aria-label="${deleteTitle}">
+            <button type="button" class="gamino-media-folder-delete-btn" data-modal-folder-delete="${f.id}" data-modal-folder-name="${escapeHtml(f.name)}" title="${deleteTitle}" aria-label="${deleteTitle}">
               <i class="bi bi-trash3"></i>
             </button>
           </div>`;
@@ -254,8 +254,8 @@
     }
 
     // 3. Render breadcrumb
-    const breadcrumbWrap = document.getElementById("novaMediaModalBreadcrumbWrap");
-    const breadcrumbEl = document.getElementById("novaMediaModalBreadcrumb");
+    const breadcrumbWrap = document.getElementById("gaminoMediaModalBreadcrumbWrap");
+    const breadcrumbEl = document.getElementById("gaminoMediaModalBreadcrumb");
     if (breadcrumbWrap && breadcrumbEl) {
       if (!currentVal) {
         breadcrumbWrap.classList.add("d-none");
@@ -300,7 +300,7 @@
     clearAlert();
     currentState = { ...currentState, ...overrides };
 
-    const grid = document.getElementById("novaMediaModalGrid");
+    const grid = document.getElementById("gaminoMediaModalGrid");
     if (grid) {
       grid.innerHTML = `<div class="col-12 text-center py-5 text-muted small">${escapeHtml(t("loading", {}, modalEl.dataset.loadingText || "Loading..."))}</div>`;
     }
@@ -334,9 +334,9 @@
 
   function updatePagination(meta) {
     const modalEl = getModalEl();
-    const prevBtn = document.getElementById("novaMediaModalPrevBtn");
-    const nextBtn = document.getElementById("novaMediaModalNextBtn");
-    const pageInfo = document.getElementById("novaMediaModalPageInfo");
+    const prevBtn = document.getElementById("gaminoMediaModalPrevBtn");
+    const nextBtn = document.getElementById("gaminoMediaModalNextBtn");
+    const pageInfo = document.getElementById("gaminoMediaModalPageInfo");
 
     currentState.page = Number(meta.current_page || 1);
     currentState.lastPage = Number(meta.last_page || 1);
@@ -361,7 +361,7 @@
   function renderGrid(items) {
     currentItems = Array.isArray(items) ? items : [];
     const modalEl = getModalEl();
-    const grid = document.getElementById("novaMediaModalGrid");
+    const grid = document.getElementById("gaminoMediaModalGrid");
     if (!grid) return;
 
     if (!currentItems.length) {
@@ -382,13 +382,13 @@
 
         return `
           <div class="col-6 col-sm-4 col-md-4 col-xl-3">
-            <div class="card h-100 position-relative nova-media-card ${isSelected ? "border-primary border-2 shadow-sm" : ""}" data-media-card-id="${item.id}">
+            <div class="card h-100 position-relative gamino-media-card ${isSelected ? "border-primary border-2 shadow-sm" : ""}" data-media-card-id="${item.id}">
               <div class="bg-body-tertiary d-flex align-items-center justify-content-center p-2 overflow-hidden position-relative" style="height:135px;">
                 ${preview}
-                ${isSelected ? `<span class="nova-media-check-badge"><i class="bi bi-check-lg"></i></span>` : ""}
+                ${isSelected ? `<span class="gamino-media-check-badge"><i class="bi bi-check-lg"></i></span>` : ""}
                 <button
                   type="button"
-                  class="nova-media-delete-btn"
+                  class="gamino-media-delete-btn"
                   data-media-delete-id="${item.id}"
                   data-media-delete-name="${safeName}"
                   title="${deleteLabel}"
@@ -439,7 +439,7 @@
   }
 
   function updateConfirmButton() {
-    const btn = document.getElementById("novaMediaModalConfirmBtn");
+    const btn = document.getElementById("gaminoMediaModalConfirmBtn");
     if (btn) btn.disabled = selectedMap.size === 0;
   }
 
@@ -512,7 +512,7 @@
       return;
     }
 
-    const input = document.getElementById("novaMediaModalNewFolderName");
+    const input = document.getElementById("gaminoMediaModalNewFolderName");
     if (input) input.value = "";
 
     let createdId = currentState.folderId;
@@ -646,9 +646,9 @@
     const wasStandalone = cropStandaloneModal;
     cropStandaloneModal = false;
 
-    document.getElementById("novaMediaModalCropper")?.classList.add("d-none");
-    document.getElementById("novaMediaModalBrowser")?.classList.remove("d-none");
-    document.getElementById("novaMediaModalFooter")?.classList.remove("d-none");
+    document.getElementById("gaminoMediaModalCropper")?.classList.add("d-none");
+    document.getElementById("gaminoMediaModalBrowser")?.classList.remove("d-none");
+    document.getElementById("gaminoMediaModalFooter")?.classList.remove("d-none");
 
     if (wasStandalone) {
       bsModal?.hide();
@@ -656,7 +656,7 @@
   }
 
   function highlightActiveRatioButton(rawRatio) {
-    const group = document.getElementById("novaMediaModalCropRatios");
+    const group = document.getElementById("gaminoMediaModalCropRatios");
     if (!group) return;
     const target = rawRatio && rawRatio !== "" ? String(rawRatio) : "free";
     group.querySelectorAll("[data-crop-ratio]").forEach((btn) => {
@@ -689,9 +689,9 @@
     destroyCropper();
 
     const file = cropQueue[cropQueueIndex];
-    const imgEl = document.getElementById("novaMediaModalCropImage");
-    const counterEl = document.getElementById("novaMediaModalCropCounter");
-    const filenameEl = document.getElementById("novaMediaModalCropFilename");
+    const imgEl = document.getElementById("gaminoMediaModalCropImage");
+    const counterEl = document.getElementById("gaminoMediaModalCropCounter");
+    const filenameEl = document.getElementById("gaminoMediaModalCropFilename");
 
     if (!imgEl) {
       exitCropView();
@@ -751,9 +751,9 @@
     cropStandaloneModal = Boolean(options.standalone);
 
     clearAlert();
-    document.getElementById("novaMediaModalBrowser")?.classList.add("d-none");
-    document.getElementById("novaMediaModalFooter")?.classList.add("d-none");
-    document.getElementById("novaMediaModalCropper")?.classList.remove("d-none");
+    document.getElementById("gaminoMediaModalBrowser")?.classList.add("d-none");
+    document.getElementById("gaminoMediaModalFooter")?.classList.add("d-none");
+    document.getElementById("gaminoMediaModalCropper")?.classList.remove("d-none");
 
     const modalEl = getModalEl();
     if (cropStandaloneModal && modalEl && window.bootstrap) {
@@ -804,7 +804,7 @@
     }
 
     if (typeof window.Cropper !== "function") {
-      console.warn("NovaMedia: Cropper.js is not loaded; uploading original files.");
+      console.warn("GaminoMedia: Cropper.js is not loaded; uploading original files.");
       uploadFromModal(files);
       return;
     }
@@ -884,10 +884,10 @@
     selectedMap.clear();
     updateConfirmButton();
 
-    const searchInput = document.getElementById("novaMediaModalSearch");
+    const searchInput = document.getElementById("gaminoMediaModalSearch");
     if (searchInput) searchInput.value = "";
 
-    const uploadInput = document.getElementById("novaMediaModalUploadInput");
+    const uploadInput = document.getElementById("gaminoMediaModalUploadInput");
     if (uploadInput) {
       if (options.accept) {
         uploadInput.setAttribute("accept", options.accept);
@@ -913,7 +913,7 @@
       });
     }
 
-    const confirmBtn = document.getElementById("novaMediaModalConfirmBtn");
+    const confirmBtn = document.getElementById("gaminoMediaModalConfirmBtn");
     if (confirmBtn) {
       confirmBtn.addEventListener("click", () => {
         const files = Array.from(selectedMap.values());
@@ -924,7 +924,7 @@
       });
     }
 
-    const searchInput = document.getElementById("novaMediaModalSearch");
+    const searchInput = document.getElementById("gaminoMediaModalSearch");
     if (searchInput) {
       let timer = null;
       searchInput.addEventListener("input", () => {
@@ -935,39 +935,39 @@
       });
     }
 
-    const folderSelect = document.getElementById("novaMediaModalFolder");
+    const folderSelect = document.getElementById("gaminoMediaModalFolder");
     if (folderSelect) {
       folderSelect.addEventListener("change", () => {
         fetchMedia({ page: 1, folderId: folderSelect.value });
       });
     }
 
-    const createFolderForm = document.getElementById("novaMediaModalCreateFolderForm");
+    const createFolderForm = document.getElementById("gaminoMediaModalCreateFolderForm");
     if (createFolderForm) {
       createFolderForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const input = document.getElementById("novaMediaModalNewFolderName");
+        const input = document.getElementById("gaminoMediaModalNewFolderName");
         if (input && input.value.trim()) {
           createFolderFromModal(input.value.trim());
         }
       });
     }
 
-    const prevBtn = document.getElementById("novaMediaModalPrevBtn");
+    const prevBtn = document.getElementById("gaminoMediaModalPrevBtn");
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
         if (currentState.page > 1) fetchMedia({ page: currentState.page - 1 });
       });
     }
 
-    const nextBtn = document.getElementById("novaMediaModalNextBtn");
+    const nextBtn = document.getElementById("gaminoMediaModalNextBtn");
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
         if (currentState.page < currentState.lastPage) fetchMedia({ page: currentState.page + 1 });
       });
     }
 
-    const uploadInput = document.getElementById("novaMediaModalUploadInput");
+    const uploadInput = document.getElementById("gaminoMediaModalUploadInput");
     if (uploadInput) {
       uploadInput.addEventListener("change", () => {
         handleSelectedUploadFiles(uploadInput.files);
@@ -1000,7 +1000,7 @@
     }
 
     // Crop controls
-    document.querySelectorAll("#novaMediaModalCropRatios [data-crop-ratio]").forEach((btn) => {
+    document.querySelectorAll("#gaminoMediaModalCropRatios [data-crop-ratio]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!cropperInstance) return;
         const raw = btn.getAttribute("data-crop-ratio") || "free";
@@ -1009,28 +1009,28 @@
       });
     });
 
-    document.getElementById("novaMediaModalCropRotateLeft")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropRotateLeft")?.addEventListener("click", () => {
       cropperInstance?.rotate(-90);
     });
-    document.getElementById("novaMediaModalCropRotateRight")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropRotateRight")?.addEventListener("click", () => {
       cropperInstance?.rotate(90);
     });
-    document.getElementById("novaMediaModalCropZoomIn")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropZoomIn")?.addEventListener("click", () => {
       cropperInstance?.zoom(0.1);
     });
-    document.getElementById("novaMediaModalCropZoomOut")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropZoomOut")?.addEventListener("click", () => {
       cropperInstance?.zoom(-0.1);
     });
-    document.getElementById("novaMediaModalCropReset")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropReset")?.addEventListener("click", () => {
       cropperInstance?.reset();
     });
-    document.getElementById("novaMediaModalCropCancelBtn")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropCancelBtn")?.addEventListener("click", () => {
       exitCropView();
     });
-    document.getElementById("novaMediaModalCropSkipBtn")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropSkipBtn")?.addEventListener("click", () => {
       skipCurrentCrop();
     });
-    document.getElementById("novaMediaModalCropConfirmBtn")?.addEventListener("click", () => {
+    document.getElementById("gaminoMediaModalCropConfirmBtn")?.addEventListener("click", () => {
       confirmCurrentCrop();
     });
 
@@ -1130,6 +1130,6 @@
     });
   }
 
-  window.NovaMedia = { open };
+  window.GaminoMedia = { open };
   document.addEventListener("DOMContentLoaded", bindEvents);
 })(window, document);

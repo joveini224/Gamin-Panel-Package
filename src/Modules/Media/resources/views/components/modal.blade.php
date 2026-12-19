@@ -26,7 +26,7 @@
 
 <div
   class="modal fade"
-  id="novaMediaModal"
+  id="gaminoMediaModal"
   tabindex="-1"
   aria-hidden="true"
   data-index-url="{{ route('media.index') }}"
@@ -53,10 +53,10 @@
       </div>
 
       <div class="modal-body">
-        <div id="novaMediaModalAlert" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
+        <div id="gaminoMediaModalAlert" class="alert alert-danger py-2 px-3 small d-none mb-3" role="alert"></div>
 
         <!-- Browser View -->
-        <div id="novaMediaModalBrowser" class="row g-3">
+        <div id="gaminoMediaModalBrowser" class="row g-3">
           <!-- Folders Sidebar -->
           <div class="col-12 col-lg-3">
             <div class="border rounded-3 p-2 bg-body-tertiary h-100 d-flex flex-column gap-2">
@@ -67,12 +67,12 @@
                 </span>
               </div>
 
-              <div id="novaMediaModalFolderList" class="list-group list-group-flush flex-grow-1 overflow-auto" style="max-height: 360px;"></div>
+              <div id="gaminoMediaModalFolderList" class="list-group list-group-flush flex-grow-1 overflow-auto" style="max-height: 360px;"></div>
 
-              <form id="novaMediaModalCreateFolderForm" class="d-flex gap-1 pt-2 border-top">
+              <form id="gaminoMediaModalCreateFolderForm" class="d-flex gap-1 pt-2 border-top">
                 <input
                   type="text"
-                  id="novaMediaModalNewFolderName"
+                  id="gaminoMediaModalNewFolderName"
                   class="form-control form-control-sm"
                   placeholder="{{ __('media::media.folder_name_placeholder') }}"
                   maxlength="120"
@@ -81,7 +81,7 @@
                 <button
                   type="submit"
                   class="btn btn-sm btn-outline-primary flex-shrink-0"
-                  id="novaMediaModalCreateFolderBtn"
+                  id="gaminoMediaModalCreateFolderBtn"
                   title="{{ __('media::media.create_folder') }}"
                   aria-label="{{ __('media::media.create_folder') }}"
                 >
@@ -100,49 +100,49 @@
                   <input
                     type="text"
                     class="form-control form-control-sm has-start-icon"
-                    id="novaMediaModalSearch"
+                    id="gaminoMediaModalSearch"
                     placeholder="{{ __('media::media.search_placeholder') }}"
                   />
                 </div>
 
-                <select class="form-select form-select-sm" id="novaMediaModalFolder" style="width: auto; min-width: 160px;">
+                <select class="form-select form-select-sm" id="gaminoMediaModalFolder" style="width: auto; min-width: 160px;">
                   <option value="">{{ __('media::media.all_files') }}</option>
                 </select>
               </div>
 
-              <label class="btn btn-sm btn-primary mb-0 flex-shrink-0" id="novaMediaModalUploadLabel">
+              <label class="btn btn-sm btn-primary mb-0 flex-shrink-0" id="gaminoMediaModalUploadLabel">
                 <i class="bi bi-cloud-arrow-up me-1"></i>
                 <span>{{ __('media::media.upload_btn') }}</span>
-                <input type="file" id="novaMediaModalUploadInput" class="d-none" multiple />
+                <input type="file" id="gaminoMediaModalUploadInput" class="d-none" multiple />
               </label>
             </div>
 
-            <nav aria-label="breadcrumb" id="novaMediaModalBreadcrumbWrap" class="d-none">
-              <ol class="breadcrumb mb-0 small bg-body-tertiary rounded-2 px-2 py-1" id="novaMediaModalBreadcrumb"></ol>
+            <nav aria-label="breadcrumb" id="gaminoMediaModalBreadcrumbWrap" class="d-none">
+              <ol class="breadcrumb mb-0 small bg-body-tertiary rounded-2 px-2 py-1" id="gaminoMediaModalBreadcrumb"></ol>
             </nav>
 
-            <div id="novaMediaModalGrid" class="row g-3"></div>
+            <div id="gaminoMediaModalGrid" class="row g-3"></div>
           </div>
         </div>
 
         <!-- Inline Crop View -->
-        <div id="novaMediaModalCropper" class="d-none">
+        <div id="gaminoMediaModalCropper" class="d-none">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
             <div class="d-flex align-items-center gap-2">
               <i class="bi bi-crop text-primary"></i>
               <span class="fw-semibold">{{ __('media::media.crop_title') }}</span>
-              <span class="badge bg-primary-subtle text-primary-emphasis" id="novaMediaModalCropCounter"></span>
+              <span class="badge bg-primary-subtle text-primary-emphasis" id="gaminoMediaModalCropCounter"></span>
             </div>
-            <span class="small text-muted text-truncate ltr-inline" id="novaMediaModalCropFilename" style="max-width: 280px;"></span>
+            <span class="small text-muted text-truncate ltr-inline" id="gaminoMediaModalCropFilename" style="max-width: 280px;"></span>
           </div>
 
           <div class="border rounded-3 bg-dark-subtle overflow-hidden d-flex align-items-center justify-content-center mb-3" style="height: 400px;">
-            <img id="novaMediaModalCropImage" alt="" style="max-width: 100%; max-height: 400px; display: block;" />
+            <img id="gaminoMediaModalCropImage" alt="" style="max-width: 100%; max-height: 400px; display: block;" />
           </div>
 
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div class="d-flex flex-wrap align-items-center gap-2">
-              <div class="btn-group btn-group-sm" role="group" id="novaMediaModalCropRatios">
+              <div class="btn-group btn-group-sm" role="group" id="gaminoMediaModalCropRatios">
                 <button type="button" class="btn btn-outline-secondary" data-crop-ratio="free">{{ __('media::media.crop_free') }}</button>
                 <button type="button" class="btn btn-outline-secondary ltr-inline" data-crop-ratio="1">1:1</button>
                 <button type="button" class="btn btn-outline-secondary ltr-inline" data-crop-ratio="4/3">4:3</button>
@@ -150,28 +150,28 @@
               </div>
 
               <div class="btn-group btn-group-sm" role="group">
-                <button type="button" class="btn btn-outline-secondary" id="novaMediaModalCropRotateLeft" title="{{ __('media::media.crop_rotate_left') }}">
+                <button type="button" class="btn btn-outline-secondary" id="gaminoMediaModalCropRotateLeft" title="{{ __('media::media.crop_rotate_left') }}">
                   <i class="bi bi-arrow-counterclockwise"></i>
                 </button>
-                <button type="button" class="btn btn-outline-secondary" id="novaMediaModalCropRotateRight" title="{{ __('media::media.crop_rotate_right') }}">
+                <button type="button" class="btn btn-outline-secondary" id="gaminoMediaModalCropRotateRight" title="{{ __('media::media.crop_rotate_right') }}">
                   <i class="bi bi-arrow-clockwise"></i>
                 </button>
-                <button type="button" class="btn btn-outline-secondary" id="novaMediaModalCropZoomIn" title="{{ __('media::media.crop_zoom_in') }}">
+                <button type="button" class="btn btn-outline-secondary" id="gaminoMediaModalCropZoomIn" title="{{ __('media::media.crop_zoom_in') }}">
                   <i class="bi bi-zoom-in"></i>
                 </button>
-                <button type="button" class="btn btn-outline-secondary" id="novaMediaModalCropZoomOut" title="{{ __('media::media.crop_zoom_out') }}">
+                <button type="button" class="btn btn-outline-secondary" id="gaminoMediaModalCropZoomOut" title="{{ __('media::media.crop_zoom_out') }}">
                   <i class="bi bi-zoom-out"></i>
                 </button>
-                <button type="button" class="btn btn-outline-secondary" id="novaMediaModalCropReset" title="{{ __('media::media.crop_reset') }}">
+                <button type="button" class="btn btn-outline-secondary" id="gaminoMediaModalCropReset" title="{{ __('media::media.crop_reset') }}">
                   <i class="bi bi-arrow-repeat"></i>
                 </button>
               </div>
             </div>
 
             <div class="d-flex flex-wrap align-items-center gap-2">
-              <button type="button" class="btn btn-sm btn-light-subtle-border" id="novaMediaModalCropCancelBtn">{{ __('media::media.crop_cancel') }}</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary" id="novaMediaModalCropSkipBtn">{{ __('media::media.crop_skip') }}</button>
-              <button type="button" class="btn btn-sm btn-primary" id="novaMediaModalCropConfirmBtn">
+              <button type="button" class="btn btn-sm btn-light-subtle-border" id="gaminoMediaModalCropCancelBtn">{{ __('media::media.crop_cancel') }}</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="gaminoMediaModalCropSkipBtn">{{ __('media::media.crop_skip') }}</button>
+              <button type="button" class="btn btn-sm btn-primary" id="gaminoMediaModalCropConfirmBtn">
                 <i class="bi bi-check2 me-1"></i>
                 <span>{{ __('media::media.crop_confirm') }}</span>
               </button>
@@ -180,20 +180,20 @@
         </div>
       </div>
 
-      <div class="modal-footer d-flex flex-wrap align-items-center justify-content-between gap-2" id="novaMediaModalFooter">
-        <div class="d-flex align-items-center gap-2" id="novaMediaModalPagination">
-          <button type="button" class="btn btn-sm btn-light-subtle-border" id="novaMediaModalPrevBtn" disabled>
+      <div class="modal-footer d-flex flex-wrap align-items-center justify-content-between gap-2" id="gaminoMediaModalFooter">
+        <div class="d-flex align-items-center gap-2" id="gaminoMediaModalPagination">
+          <button type="button" class="btn btn-sm btn-light-subtle-border" id="gaminoMediaModalPrevBtn" disabled>
             <span>{{ __('media::media.pagination_prev') }}</span>
           </button>
-          <span class="small text-muted" id="novaMediaModalPageInfo"></span>
-          <button type="button" class="btn btn-sm btn-light-subtle-border" id="novaMediaModalNextBtn" disabled>
+          <span class="small text-muted" id="gaminoMediaModalPageInfo"></span>
+          <button type="button" class="btn btn-sm btn-light-subtle-border" id="gaminoMediaModalNextBtn" disabled>
             <span>{{ __('media::media.pagination_next') }}</span>
           </button>
         </div>
 
         <div class="d-flex align-items-center gap-2">
           <button type="button" class="btn btn-light-subtle-border" data-bs-dismiss="modal">{{ __('media::media.modal_cancel') }}</button>
-          <button type="button" class="btn btn-primary" id="novaMediaModalConfirmBtn" disabled>{{ __('media::media.modal_select') }}</button>
+          <button type="button" class="btn btn-primary" id="gaminoMediaModalConfirmBtn" disabled>{{ __('media::media.modal_select') }}</button>
         </div>
       </div>
     </div>

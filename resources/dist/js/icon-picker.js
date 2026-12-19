@@ -140,7 +140,7 @@
     const fa = isFa();
     modalEl = document.createElement("div");
     modalEl.className = "modal fade";
-    modalEl.id = "novaIconPickerModal";
+    modalEl.id = "gaminoIconPickerModal";
     modalEl.tabIndex = -1;
     modalEl.setAttribute("aria-hidden", "true");
     modalEl.style.zIndex = "1085";
@@ -161,21 +161,21 @@
               <input
                 type="text"
                 class="form-control"
-                id="novaIconPickerSearch"
+                id="gaminoIconPickerSearch"
                 placeholder="${fa ? "جستجوی نام آیکون... (مثلاً house, cart, phone, star)" : "Search icons... (e.g. house, cart, phone, star)"}"
                 autocomplete="off"
                 dir="ltr"
               />
             </div>
 
-            <div class="d-flex flex-wrap gap-1 mb-3" id="novaIconPickerTabs"></div>
-            <div class="nova-icon-picker-grid" id="novaIconPickerGrid"></div>
-            <div class="text-center text-body-secondary small py-4 d-none" id="novaIconPickerEmpty">
+            <div class="d-flex flex-wrap gap-1 mb-3" id="gaminoIconPickerTabs"></div>
+            <div class="gamino-icon-picker-grid" id="gaminoIconPickerGrid"></div>
+            <div class="text-center text-body-secondary small py-4 d-none" id="gaminoIconPickerEmpty">
               ${fa ? "آیکونی با این عبارت یافت نشد." : "No icons matched your search."}
             </div>
           </div>
           <div class="modal-footer py-2 justify-content-between">
-            <button type="button" class="btn btn-sm btn-outline-danger" id="novaIconPickerClearModalBtn">
+            <button type="button" class="btn btn-sm btn-outline-danger" id="gaminoIconPickerClearModalBtn">
               <i class="bi bi-x-circle me-1"></i>${fa ? "حذف آیکون" : "Remove Icon"}
             </button>
             <button type="button" class="btn btn-sm btn-light-subtle-border" data-bs-dismiss="modal">
@@ -188,13 +188,13 @@
 
     document.body.appendChild(modalEl);
 
-    const searchInput = modalEl.querySelector("#novaIconPickerSearch");
+    const searchInput = modalEl.querySelector("#gaminoIconPickerSearch");
     searchInput.addEventListener("input", (event) => {
       searchQuery = String(event.target.value || "").trim().toLowerCase();
       renderGrid();
     });
 
-    modalEl.querySelector("#novaIconPickerTabs").addEventListener("click", (event) => {
+    modalEl.querySelector("#gaminoIconPickerTabs").addEventListener("click", (event) => {
       const btn = event.target.closest("[data-icon-cat]");
       if (!btn) {
         return;
@@ -204,7 +204,7 @@
       renderGrid();
     });
 
-    modalEl.querySelector("#novaIconPickerGrid").addEventListener("click", (event) => {
+    modalEl.querySelector("#gaminoIconPickerGrid").addEventListener("click", (event) => {
       const btn = event.target.closest("[data-icon-choice]");
       if (!btn || !activeWrapper) {
         return;
@@ -216,7 +216,7 @@
       }
     });
 
-    modalEl.querySelector("#novaIconPickerClearModalBtn").addEventListener("click", () => {
+    modalEl.querySelector("#gaminoIconPickerClearModalBtn").addEventListener("click", () => {
       if (activeWrapper) {
         setWrapperValue(activeWrapper, "");
       }
@@ -239,7 +239,7 @@
   }
 
   function renderTabs() {
-    const tabsEl = modalEl?.querySelector("#novaIconPickerTabs");
+    const tabsEl = modalEl?.querySelector("#gaminoIconPickerTabs");
     if (!tabsEl) {
       return;
     }
@@ -251,8 +251,8 @@
   }
 
   function renderGrid() {
-    const gridEl = modalEl?.querySelector("#novaIconPickerGrid");
-    const emptyEl = modalEl?.querySelector("#novaIconPickerEmpty");
+    const gridEl = modalEl?.querySelector("#gaminoIconPickerGrid");
+    const emptyEl = modalEl?.querySelector("#gaminoIconPickerEmpty");
     if (!gridEl || !emptyEl) {
       return;
     }
@@ -280,7 +280,7 @@
       return `
         <button
           type="button"
-          class="nova-icon-picker-cell ${isSelected ? "is-selected" : ""}"
+          class="gamino-icon-picker-cell ${isSelected ? "is-selected" : ""}"
           data-icon-choice="${icon}"
           title="${icon}"
         >
@@ -307,7 +307,7 @@
     ensureModal();
     activeCategory = "all";
     searchQuery = "";
-    const searchInput = modalEl.querySelector("#novaIconPickerSearch");
+    const searchInput = modalEl.querySelector("#gaminoIconPickerSearch");
     if (searchInput) {
       searchInput.value = "";
     }
@@ -353,7 +353,7 @@
     }
   });
 
-  window.NovaIconPicker = {
+  window.GaminoIconPicker = {
     setValue(inputOrSelector, value) {
       const input = typeof inputOrSelector === "string"
         ? document.querySelector(inputOrSelector)

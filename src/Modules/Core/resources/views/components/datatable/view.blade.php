@@ -101,7 +101,7 @@
 @endphp
 
 <div
-    @class(['card' => $showCard, 'nova-dt-root'])
+    @class(['card' => $showCard, 'gamino-dt-root'])
     data-datatable-root="{{ $tableUid }}"
     data-dt-table-key="{{ $tableKey }}"
     data-dt-session="{{ $persistInSession ? 'true' : 'false' }}"
@@ -378,7 +378,7 @@
 
     <!-- Responsive Data Table -->
     <div @class(['card-body pt-3 pb-3' => $showCard])>
-        <div class="border rounded-3 overflow-hidden nova-dt-table-box">
+        <div class="border rounded-3 overflow-hidden gamino-dt-table-box">
             <div class="table-responsive">
                 <table @class(['table table-hover align-middle mb-0', 'table-sm' => $isSimple])>
             <thead class="table-light">
@@ -536,7 +536,7 @@
                                         <div class="dropdown d-inline-block">
                                             <button
                                                 type="button"
-                                                class="btn btn-sm btn-light-subtle-border nova-dt-actions-trigger d-inline-flex align-items-center gap-2"
+                                                class="btn btn-sm btn-light-subtle-border gamino-dt-actions-trigger d-inline-flex align-items-center gap-2"
                                                 data-bs-toggle="dropdown"
                                                 data-dt-row-dropdown
                                                 aria-expanded="false"
@@ -544,7 +544,7 @@
                                                 <span>{{ __('core::datatable.actions') }}</span>
                                                 <i class="bi bi-chevron-down" style="font-size: 0.68rem; opacity: 0.75;"></i>
                                             </button>
-                                            <ul class="dropdown-menu dropdown-menu-end nova-dt-dropdown-menu">
+                                            <ul class="dropdown-menu dropdown-menu-end gamino-dt-dropdown-menu">
                                                 @foreach ($allowedRowActions as $action)
                                                     @php
                                                         $actionUrl = $action->resolveUrl($record);
@@ -560,10 +560,10 @@
                                                             <a
                                                                 href="{{ $actionUrl }}"
                                                                 @if ($action->target) target="{{ $action->target }}" @endif
-                                                                class="dropdown-item nova-dt-dropdown-item nova-dt-tone-{{ $tone }}"
+                                                                class="dropdown-item gamino-dt-dropdown-item gamino-dt-tone-{{ $tone }}"
                                                             >
                                                                 @if ($action->icon)
-                                                                    <span class="nova-dt-item-icon"><i class="bi {{ $action->icon }}"></i></span>
+                                                                    <span class="gamino-dt-item-icon"><i class="bi {{ $action->icon }}"></i></span>
                                                                 @endif
                                                                 <span>{{ $action->label }}</span>
                                                             </a>
@@ -579,10 +579,10 @@
                                                                 @endif
                                                                 <button
                                                                     type="submit"
-                                                                    class="dropdown-item nova-dt-dropdown-item nova-dt-tone-{{ $tone }}"
+                                                                    class="dropdown-item gamino-dt-dropdown-item gamino-dt-tone-{{ $tone }}"
                                                                 >
                                                                     @if ($action->icon)
-                                                                        <span class="nova-dt-item-icon"><i class="bi {{ $action->icon }}"></i></span>
+                                                                        <span class="gamino-dt-item-icon"><i class="bi {{ $action->icon }}"></i></span>
                                                                     @endif
                                                                     <span>{{ $action->label }}</span>
                                                                 </button>

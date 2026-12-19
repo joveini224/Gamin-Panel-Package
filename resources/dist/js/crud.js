@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NovaAdmin v4.0 — Component-Oriented, Livewire-Ready CRUD Controllers
+   Gamino Panel v4.0 — Component-Oriented, Livewire-Ready CRUD Controllers
    - Submittable & Resettable Filter Forms
    - Sortable Table Columns with Livewire-style Loading Indicator
    - Row Action Dropdowns with Semantic Hover Highlights
@@ -10,7 +10,7 @@
   "use strict";
 
   function statusBadgeHTML(status) {
-    const isFa = window.NovaApp.isFa();
+    const isFa = window.GaminoApp.isFa();
     const map = {
       active: { cls: "bg-success-subtle text-success-emphasis", dot: "bg-success", fa: "فعال", en: "Active" },
       pending: { cls: "bg-warning-subtle text-warning-emphasis", dot: "bg-warning", fa: "در انتظار", en: "Pending" },
@@ -25,8 +25,8 @@
   }
 
   function roleBadgeHTML(roleSlug) {
-    const isFa = window.NovaApp.isFa();
-    const role = window.NovaStore.getRoleBySlug(roleSlug);
+    const isFa = window.GaminoApp.isFa();
+    const role = window.GaminoStore.getRoleBySlug(roleSlug);
     if (!role) return `<span class="badge bg-body-secondary text-body border fw-medium">${roleSlug}</span>`;
     return `<span class="badge bg-body-secondary text-body border fw-medium px-2 py-1">${isFa ? role.nameFa : role.nameEn}</span>`;
   }
@@ -34,7 +34,7 @@
   function roleBadgesHTML(userOrSlugs) {
     const slugs = Array.isArray(userOrSlugs)
       ? userOrSlugs
-      : window.NovaStore.getUserRoleSlugs(userOrSlugs);
+      : window.GaminoStore.getUserRoleSlugs(userOrSlugs);
     if (!slugs.length) return "";
     return `<div class="d-inline-flex flex-wrap align-items-center gap-1">${slugs.map((s) => roleBadgeHTML(s)).join("")}</div>`;
   }
@@ -43,7 +43,7 @@
     if (user && user.avatarDataUrl) {
       return `<img src="${user.avatarDataUrl}" alt="" />`;
     }
-    return window.NovaStore.getInitials(user, window.NovaApp.prefs.lang);
+    return window.GaminoStore.getInitials(user, window.GaminoApp.prefs.lang);
   }
 
   function flashLoadingBar(tableContainer) {
@@ -84,15 +84,15 @@
     let currentPeriod = "monthly";
 
     function renderKPIsAndRecent() {
-      const isFa = window.NovaApp.isFa();
-      const users = window.NovaStore.getUsers();
-      const roles = window.NovaStore.getRoles();
+      const isFa = window.GaminoApp.isFa();
+      const users = window.GaminoStore.getUsers();
+      const roles = window.GaminoStore.getRoles();
       const activeUsers = users.filter((u) => u.status === "active").length;
       const twoFaUsers = users.filter((u) => u.twoFactor).length;
 
       const setEl = (id, val) => {
         const el = document.getElementById(id);
-        if (el) el.textContent = window.NovaApp.toLocaleDigits(val);
+        if (el) el.textContent = window.GaminoApp.toLocaleDigits(val);
       };
 
       setEl("kpiTotalUsers", users.length + 1240);
@@ -105,7 +105,7 @@
         tbody.innerHTML = users
           .slice(0, 5)
           .map((u) => {
-            const fullName = window.NovaStore.getFullName(u, window.NovaApp.prefs.lang);
+            const fullName = window.GaminoStore.getFullName(u, window.GaminoApp.prefs.lang);
             const joined = isFa ? u.joinedAtFa : u.joinedAtEn;
             return `
               <tr>
@@ -129,9 +129,9 @@
 
     function renderCharts() {
       if (!window.Chart) return;
-      const isDark = window.NovaApp.prefs.theme === "dark";
-      const isFa = window.NovaApp.isFa();
-      const isRTL = window.NovaApp.isRTL();
+      const isDark = window.GaminoApp.prefs.theme === "dark";
+      const isFa = window.GaminoApp.isFa();
+      const isRTL = window.GaminoApp.isRTL();
       const fontFamily = isRTL ? "Vazirmatn, sans-serif" : "Inter, sans-serif";
       const gridColor = isDark ? "rgba(148, 163, 184, 0.1)" : "rgba(15, 23, 42, 0.05)";
       const textColor = isDark ? "#9ca3af" : "#6b7280";
@@ -195,9 +195,9 @@
       const rolesCanvas = document.getElementById("rolesDonutChart");
       if (rolesCanvas) {
         if (rolesChart) rolesChart.destroy();
-        const roles = window.NovaStore.getRoles();
-        const users = window.NovaStore.getUsers();
-        const counts = roles.map((r) => users.filter((u) => window.NovaStore.userHasRole(u, r.slug)).length || 1);
+        const roles = window.GaminoStore.getRoles();
+        const users = window.GaminoStore.getUsers();
+        const counts = roles.map((r) => users.filter((u) => window.GaminoStore.userHasRole(u, r.slug)).length || 1);
 
         rolesChart = new window.Chart(rolesCanvas.getContext("2d"), {
           type: "doughnut",
@@ -233,9 +233,9 @@
 
     renderKPIsAndRecent();
     renderCharts();
-    window.addEventListener("nova:dirchange", () => { renderKPIsAndRecent(); renderCharts(); });
-    window.addEventListener("nova:themechange", renderCharts);
-    window.addEventListener("nova:datachange", () => { renderKPIsAndRecent(); renderCharts(); });
+    window.addEventListener("gamino:dirchange", () => { renderKPIsAndRecent(); renderCharts(); });
+    window.addEventListener("gamino:themechange", renderCharts);
+    window.addEventListener("gamino:datachange", () => { renderKPIsAndRecent(); renderCharts(); });
   }
 
   /* ========================================================================
@@ -275,14 +275,14 @@
 
     function populateRoleFilter() {
       if (!roleFilterSelect) return;
-      const isFa = window.NovaApp.isFa();
+      const isFa = window.GaminoApp.isFa();
       const prev = roleFilterSelect.value || state.role;
-      const roles = window.NovaStore.getRoles();
+      const roles = window.GaminoStore.getRoles();
       roleFilterSelect.innerHTML =
         `<option value="all">${isFa ? "همه نقش‌ها" : "All Roles"}</option>` +
         roles.map((r) => `<option value="${r.slug}">${isFa ? r.nameFa : r.nameEn}</option>`).join("");
       roleFilterSelect.value = prev;
-      window.NovaComponents?.refreshSelects();
+      window.GaminoComponents?.refreshSelects();
     }
 
     if (searchInput && state.search) searchInput.value = state.search;
@@ -290,10 +290,10 @@
     if (perPageSelect) perPageSelect.value = String(state.perPage);
 
     function getFilteredAndSortedUsers() {
-      const isFa = window.NovaApp.isFa();
+      const isFa = window.GaminoApp.isFa();
       const q = state.search.trim().toLowerCase();
-      let list = window.NovaStore.getUsers().filter((u) => {
-        if (state.role !== "all" && !window.NovaStore.userHasRole(u, state.role)) return false;
+      let list = window.GaminoStore.getUsers().filter((u) => {
+        if (state.role !== "all" && !window.GaminoStore.userHasRole(u, state.role)) return false;
         if (state.status !== "all" && u.status !== state.status) return false;
         if (q) {
           const hay = `${u.firstNameFa} ${u.lastNameFa} ${u.firstNameEn} ${u.lastNameEn} ${u.email} ${u.phone} ${u.username}`.toLowerCase();
@@ -308,14 +308,14 @@
           let va = "";
           let vb = "";
           if (state.sortCol === "name") {
-            va = window.NovaStore.getFullName(a, window.NovaApp.prefs.lang);
-            vb = window.NovaStore.getFullName(b, window.NovaApp.prefs.lang);
+            va = window.GaminoStore.getFullName(a, window.GaminoApp.prefs.lang);
+            vb = window.GaminoStore.getFullName(b, window.GaminoApp.prefs.lang);
           } else if (state.sortCol === "phone") {
             va = a.phone || "";
             vb = b.phone || "";
           } else if (state.sortCol === "role") {
-            va = window.NovaStore.getUserRoleSlugs(a).join(",");
-            vb = window.NovaStore.getUserRoleSlugs(b).join(",");
+            va = window.GaminoStore.getUserRoleSlugs(a).join(",");
+            vb = window.GaminoStore.getUserRoleSlugs(b).join(",");
           } else if (state.sortCol === "status") {
             va = a.status || "";
             vb = b.status || "";
@@ -358,18 +358,18 @@
       const activeCount = getActiveFiltersCount();
       if (activeFilterBadge) {
         activeFilterBadge.classList.toggle("d-none", activeCount === 0);
-        activeFilterBadge.textContent = window.NovaApp.isFa()
-          ? `${window.NovaApp.toLocaleDigits(activeCount)} فیلتر فعال`
+        activeFilterBadge.textContent = window.GaminoApp.isFa()
+          ? `${window.GaminoApp.toLocaleDigits(activeCount)} فیلتر فعال`
           : `${activeCount} active`;
       }
       if (resetFilterBtn) {
         resetFilterBtn.disabled = activeCount === 0;
       }
-      window.NovaComponents?.filters?.setHasActiveFilters(filterCard, activeCount > 0);
+      window.GaminoComponents?.filters?.setHasActiveFilters(filterCard, activeCount > 0);
     }
 
     function render() {
-      const isFa = window.NovaApp.isFa();
+      const isFa = window.GaminoApp.isFa();
       populateRoleFilter();
       updateActiveFilterIndicator();
       syncSortHeaders(tableComponent, state.sortCol, state.sortDir);
@@ -397,7 +397,7 @@
           tbody.innerHTML = pageItems
             .map((u) => {
               const checked = state.selectedIds.has(u.id) ? "checked" : "";
-              const fullName = window.NovaStore.getFullName(u, window.NovaApp.prefs.lang);
+              const fullName = window.GaminoStore.getFullName(u, window.GaminoApp.prefs.lang);
               const joined = isFa ? u.joinedAtFa : u.joinedAtEn;
               const nextStatusText =
                 u.status === "active"
@@ -487,7 +487,7 @@
         const from = filtered.length ? startIdx + 1 : 0;
         const to = Math.min(startIdx + state.perPage, filtered.length);
         infoEl.textContent = isFa
-          ? `نمایش ${window.NovaApp.toLocaleDigits(from)} تا ${window.NovaApp.toLocaleDigits(to)} از ${window.NovaApp.toLocaleDigits(filtered.length)} رکورد`
+          ? `نمایش ${window.GaminoApp.toLocaleDigits(from)} تا ${window.GaminoApp.toLocaleDigits(to)} از ${window.GaminoApp.toLocaleDigits(filtered.length)} رکورد`
           : `Showing ${from}–${to} of ${filtered.length} records`;
       }
 
@@ -495,14 +495,14 @@
       if (pagEl) {
         let html = `<li class="page-item ${state.page <= 1 ? "disabled" : ""}"><button class="page-link" type="button" data-page="${state.page - 1}"><i class="bi bi-chevron-right rtl-flip"></i></button></li>`;
         for (let p = 1; p <= totalPages; p++) {
-          html += `<li class="page-item ${p === state.page ? "active" : ""}"><button class="page-link" type="button" data-page="${p}">${window.NovaApp.toLocaleDigits(p)}</button></li>`;
+          html += `<li class="page-item ${p === state.page ? "active" : ""}"><button class="page-link" type="button" data-page="${p}">${window.GaminoApp.toLocaleDigits(p)}</button></li>`;
         }
         html += `<li class="page-item ${state.page >= totalPages ? "disabled" : ""}"><button class="page-link" type="button" data-page="${state.page + 1}"><i class="bi bi-chevron-left rtl-flip"></i></button></li>`;
         pagEl.innerHTML = html;
       }
 
       if (bulkBar) bulkBar.classList.toggle("show", state.selectedIds.size > 0);
-      if (bulkCountEl) bulkCountEl.textContent = window.NovaApp.toLocaleDigits(state.selectedIds.size);
+      if (bulkCountEl) bulkCountEl.textContent = window.GaminoApp.toLocaleDigits(state.selectedIds.size);
 
       bindDynamicEvents(pageItems);
     }
@@ -520,33 +520,33 @@
 
       document.querySelectorAll(".js-toggle-user-status").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const u = window.NovaStore.getUserById(btn.getAttribute("data-id"));
+          const u = window.GaminoStore.getUserById(btn.getAttribute("data-id"));
           if (!u) return;
           u.status = u.status === "active" ? "suspended" : "active";
-          window.NovaStore.saveUser(u);
+          window.GaminoStore.saveUser(u);
           flashLoadingBar(tableComponent);
           render();
-          window.NovaApp.toast(window.NovaApp.isFa() ? "وضعیت کاربر بروزرسانی شد." : "User status updated.", "info");
+          window.GaminoApp.toast(window.GaminoApp.isFa() ? "وضعیت کاربر بروزرسانی شد." : "User status updated.", "info");
         });
       });
 
       document.querySelectorAll(".js-delete-user").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = Number(btn.getAttribute("data-id"));
-          const user = window.NovaStore.getUserById(id);
+          const user = window.GaminoStore.getUserById(id);
           if (!user) return;
-          const isFa = window.NovaApp.isFa();
-          const fullName = window.NovaStore.getFullName(user, window.NovaApp.prefs.lang);
+          const isFa = window.GaminoApp.isFa();
+          const fullName = window.GaminoStore.getFullName(user, window.GaminoApp.prefs.lang);
 
-          window.NovaApp.confirmDelete({
+          window.GaminoApp.confirmDelete({
             title: isFa ? "حذف حساب کاربری" : "Delete User Account?",
             text: isFa
               ? `آیا از حذف دائمی کاربر <strong>«${fullName}»</strong> اطمینان دارید؟`
               : `Are you sure you want to permanently delete <strong>${fullName}</strong>?`,
             onConfirm: () => {
-              window.NovaStore.deleteUser(id);
+              window.GaminoStore.deleteUser(id);
               state.selectedIds.delete(id);
-              window.NovaApp.syncCustomizerUI();
+              window.GaminoApp.syncCustomizerUI();
               flashLoadingBar(tableComponent);
               render();
               if (window.Swal) {
@@ -607,7 +607,7 @@
       state.status = "all";
       state.page = 1;
       syncUsersFilterUrl();
-      window.NovaComponents?.refreshSelects();
+      window.GaminoComponents?.refreshSelects();
       flashLoadingBar(tableComponent);
       render();
     });
@@ -644,20 +644,20 @@
     document.getElementById("bulkDeleteUsersBtn")?.addEventListener("click", () => {
       const count = state.selectedIds.size;
       if (!count) return;
-      const isFa = window.NovaApp.isFa();
-      window.NovaApp.confirmDelete({
+      const isFa = window.GaminoApp.isFa();
+      window.GaminoApp.confirmDelete({
         title: isFa ? "حذف گروهی کاربران" : "Delete Selected Users?",
         text: isFa
-          ? `آیا از حذف <strong>${window.NovaApp.toLocaleDigits(count)} کاربر</strong> انتخاب شده مطمئن هستید؟`
+          ? `آیا از حذف <strong>${window.GaminoApp.toLocaleDigits(count)} کاربر</strong> انتخاب شده مطمئن هستید؟`
           : `Delete <strong>${count}</strong> selected users?`,
         onConfirm: () => {
-          window.NovaStore.deleteUsers([...state.selectedIds]);
+          window.GaminoStore.deleteUsers([...state.selectedIds]);
           state.selectedIds.clear();
           if (selectAllCb) selectAllCb.checked = false;
-          window.NovaApp.syncCustomizerUI();
+          window.GaminoApp.syncCustomizerUI();
           flashLoadingBar(tableComponent);
           render();
-          window.NovaApp.toast(isFa ? "حذف گروهی انجام شد." : "Selected users deleted.");
+          window.GaminoApp.toast(isFa ? "حذف گروهی انجام شد." : "Selected users deleted.");
         }
       });
     });
@@ -666,7 +666,7 @@
       const rows = getFilteredAndSortedUsers();
       const csvLines = [
         ["ID", "Full Name", "Username", "Email", "Phone", "Roles", "Status"].join(","),
-        ...rows.map((u) => [u.id, `"${u.firstNameFa} ${u.lastNameFa}"`, u.username, u.email, u.phone, `"${window.NovaStore.getUserRoleSlugs(u).join(" | ")}"`, u.status].join(","))
+        ...rows.map((u) => [u.id, `"${u.firstNameFa} ${u.lastNameFa}"`, u.username, u.email, u.phone, `"${window.GaminoStore.getUserRoleSlugs(u).join(" | ")}"`, u.status].join(","))
       ];
       const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const link = document.createElement("a");
@@ -676,9 +676,9 @@
     });
 
     render();
-    window.NovaComponents?.filters?.syncAutoState(filterCard, getActiveFiltersCount() > 0, false);
-    window.addEventListener("nova:dirchange", render);
-    window.addEventListener("nova:datachange", render);
+    window.GaminoComponents?.filters?.syncAutoState(filterCard, getActiveFiltersCount() > 0, false);
+    window.addEventListener("gamino:dirchange", render);
+    window.addEventListener("gamino:datachange", render);
   }
 
   /* ========================================================================
@@ -694,12 +694,12 @@
 
     const params = new URLSearchParams(window.location.search);
     const editId = params.get("id");
-    let existingUser = editId ? window.NovaStore.getUserById(editId) : null;
+    let existingUser = editId ? window.GaminoStore.getUserById(editId) : null;
 
     function populateRoleSelect(selectEl, selectedSlugs) {
       if (!selectEl) return;
-      const isFa = window.NovaApp.isFa();
-      const roles = window.NovaStore.getRoles();
+      const isFa = window.GaminoApp.isFa();
+      const roles = window.GaminoStore.getRoles();
       const currentSelected = Array.from(selectEl.selectedOptions).map((o) => o.value).filter(Boolean);
       const targetSlugs = Array.isArray(selectedSlugs)
         ? selectedSlugs
@@ -711,7 +711,7 @@
       selectEl.innerHTML = roles
         .map((r) => `<option value="${r.slug}" data-sub="${r.slug}" ${slugSet.has(r.slug) ? "selected" : ""}>${isFa ? r.nameFa : r.nameEn}</option>`)
         .join("");
-      window.NovaComponents?.refreshSelects();
+      window.GaminoComponents?.refreshSelects();
     }
 
     function getSelectedRoleSlugs(selectEl) {
@@ -752,7 +752,7 @@
           confirmPwd.type = "text";
           confirmPwd.value = generated;
         }
-        window.NovaApp.toast(window.NovaApp.isFa() ? "رمز عبور امن تولید شد." : "Strong password generated.", "info");
+        window.GaminoApp.toast(window.GaminoApp.isFa() ? "رمز عبور امن تولید شد." : "Strong password generated.", "info");
       });
     }
 
@@ -771,16 +771,16 @@
           const selectedRoles = getSelectedRoleSlugs(roleSelect);
           if (!createForm.checkValidity() || !selectedRoles.length) {
             createForm.classList.add("was-validated");
-            window.NovaApp.toast(
+            window.GaminoApp.toast(
               !selectedRoles.length
-                ? window.NovaApp.isFa() ? "لطفاً حداقل یک نقش برای کاربر انتخاب کنید." : "Please select at least one role."
-                : window.NovaApp.isFa() ? "لطفاً فیلدهای الزامی را تکمیل کنید." : "Please fill required fields.",
+                ? window.GaminoApp.isFa() ? "لطفاً حداقل یک نقش برای کاربر انتخاب کنید." : "Please select at least one role."
+                : window.GaminoApp.isFa() ? "لطفاً فیلدهای الزامی را تکمیل کنید." : "Please fill required fields.",
               "danger"
             );
             return;
           }
 
-          window.NovaStore.saveUser({
+          window.GaminoStore.saveUser({
             firstNameFa: createForm.querySelector('[name="first_name"]').value.trim(),
             lastNameFa: createForm.querySelector('[name="last_name"]').value.trim(),
             firstNameEn: createForm.querySelector('[name="first_name"]').value.trim(),
@@ -793,14 +793,14 @@
             status: createForm.querySelector('[name="status"]')?.value || "active"
           });
 
-          window.NovaApp.toast(window.NovaApp.isFa() ? "کاربر جدید با موفقیت ایجاد شد." : "User created successfully!", "success");
+          window.GaminoApp.toast(window.GaminoApp.isFa() ? "کاربر جدید با موفقیت ایجاد شد." : "User created successfully!", "success");
           setTimeout(() => {
-            if (window.NovaApp.navigateTo) window.NovaApp.navigateTo("users.html");
+            if (window.GaminoApp.navigateTo) window.GaminoApp.navigateTo("users.html");
             else window.location.href = "users.html";
           }, 450);
         });
 
-        window.addEventListener("nova:dirchange", () => populateRoleSelect(roleSelect));
+        window.addEventListener("gamino:dirchange", () => populateRoleSelect(roleSelect));
       }
       return;
     }
@@ -821,7 +821,7 @@
     const roleSelect = securityForm?.querySelector('[name="roles[]"]');
 
     function renderUserBanner() {
-      const fullName = window.NovaStore.getFullName(existingUser, window.NovaApp.prefs.lang);
+      const fullName = window.GaminoStore.getFullName(existingUser, window.GaminoApp.prefs.lang);
       if (titleEl) {
         titleEl.setAttribute("data-fa", `مدیریت کاربر: ${existingUser.firstNameFa} ${existingUser.lastNameFa}`);
         titleEl.setAttribute("data-en", `Manage User: ${existingUser.firstNameEn} ${existingUser.lastNameEn}`);
@@ -839,7 +839,7 @@
       if (badgesEl) badgesEl.innerHTML = `${roleBadgesHTML(existingUser)} ${statusBadgeHTML(existingUser.status)}`;
       const detailLink = document.getElementById("editBannerDetailLink");
       if (detailLink) detailLink.href = `user-detail.html?id=${existingUser.id}&tab=overview`;
-      window.NovaApp.applyTranslations();
+      window.GaminoApp.applyTranslations();
     }
 
     /* Hydrate Tab 1: Identity */
@@ -857,10 +857,10 @@
         e.preventDefault();
         if (!identityForm.checkValidity()) {
           identityForm.classList.add("was-validated");
-          window.NovaApp.toast(window.NovaApp.isFa() ? "لطفاً فیلدهای الزامی بخش هویتی را تکمیل کنید." : "Please fill required identity fields.", "danger");
+          window.GaminoApp.toast(window.GaminoApp.isFa() ? "لطفاً فیلدهای الزامی بخش هویتی را تکمیل کنید." : "Please fill required identity fields.", "danger");
           return;
         }
-        existingUser = window.NovaStore.saveUser({
+        existingUser = window.GaminoStore.saveUser({
           id: existingUser.id,
           firstNameFa: identityForm.querySelector('[name="first_name"]').value.trim(),
           lastNameFa: identityForm.querySelector('[name="last_name"]').value.trim(),
@@ -873,7 +873,7 @@
           avatarDataUrl: avatarWrap ? (avatarWrap.dataset.avatarDataUrl ?? existingUser.avatarDataUrl ?? "") : (existingUser.avatarDataUrl || "")
         });
         renderUserBanner();
-        window.NovaApp.toast(window.NovaApp.isFa() ? "اطلاعات هویتی با موفقیت ذخیره شد." : "Identity info saved!", "success");
+        window.GaminoApp.toast(window.GaminoApp.isFa() ? "اطلاعات هویتی با موفقیت ذخیره شد." : "Identity info saved!", "success");
       });
     }
 
@@ -894,14 +894,14 @@
         e.preventDefault();
         if (!contactForm.checkValidity()) {
           contactForm.classList.add("was-validated");
-          window.NovaApp.toast(window.NovaApp.isFa() ? "لطفاً ایمیل و موبایل معتبر وارد کنید." : "Please enter valid contact details.", "danger");
+          window.GaminoApp.toast(window.GaminoApp.isFa() ? "لطفاً ایمیل و موبایل معتبر وارد کنید." : "Please enter valid contact details.", "danger");
           return;
         }
         const selectedDepts = deptMultiSelect ? Array.from(deptMultiSelect.selectedOptions).map((o) => o.value) : [];
         const selectedDeptLabels = deptMultiSelect ? Array.from(deptMultiSelect.selectedOptions).map((o) => o.textContent.trim()) : [];
         const checkedAccountType = contactForm.querySelector('input[name="account_type"]:checked')?.value || "internal";
 
-        existingUser = window.NovaStore.saveUser({
+        existingUser = window.GaminoStore.saveUser({
           id: existingUser.id,
           email: contactForm.querySelector('[name="email"]').value.trim(),
           phone: contactForm.querySelector('[name="phone"]').value.trim(),
@@ -913,13 +913,13 @@
           accountType: checkedAccountType
         });
         renderUserBanner();
-        window.NovaApp.toast(window.NovaApp.isFa() ? "اطلاعات تماس و سازمانی ذخیره شد." : "Contact info saved!", "success");
+        window.GaminoApp.toast(window.GaminoApp.isFa() ? "اطلاعات تماس و سازمانی ذخیره شد." : "Contact info saved!", "success");
       });
     }
 
     /* Hydrate Tab 3: Role, Status & Security */
     if (securityForm) {
-      populateRoleSelect(roleSelect, window.NovaStore.getUserRoleSlugs(existingUser));
+      populateRoleSelect(roleSelect, window.GaminoStore.getUserRoleSlugs(existingUser));
       wirePasswordTools(securityForm);
 
       const statusRadio = securityForm.querySelector(`input[name="status"][value="${existingUser.status || "active"}"]`);
@@ -932,16 +932,16 @@
         const selectedRoles = getSelectedRoleSlugs(roleSelect);
         if (!securityForm.checkValidity() || !selectedRoles.length) {
           securityForm.classList.add("was-validated");
-          window.NovaApp.toast(
+          window.GaminoApp.toast(
             !selectedRoles.length
-              ? window.NovaApp.isFa() ? "لطفاً حداقل یک نقش برای کاربر انتخاب کنید." : "Please select at least one role."
-              : window.NovaApp.isFa() ? "لطفاً تنظیمات امنیتی را بررسی کنید." : "Please check security fields.",
+              ? window.GaminoApp.isFa() ? "لطفاً حداقل یک نقش برای کاربر انتخاب کنید." : "Please select at least one role."
+              : window.GaminoApp.isFa() ? "لطفاً تنظیمات امنیتی را بررسی کنید." : "Please check security fields.",
             "danger"
           );
           return;
         }
         const checkedStatus = securityForm.querySelector('input[name="status"]:checked')?.value || "active";
-        existingUser = window.NovaStore.saveUser({
+        existingUser = window.GaminoStore.saveUser({
           id: existingUser.id,
           roleSlugs: selectedRoles,
           roleSlug: selectedRoles[0] || existingUser.roleSlug,
@@ -949,7 +949,7 @@
           twoFactor: Boolean(securityForm.querySelector('[name="two_factor"]')?.checked)
         });
         renderUserBanner();
-        window.NovaApp.toast(window.NovaApp.isFa() ? "نقش‌ها و تنظیمات امنیتی ذخیره شد." : "Roles & security settings saved!", "success");
+        window.GaminoApp.toast(window.GaminoApp.isFa() ? "نقش‌ها و تنظیمات امنیتی ذخیره شد." : "Roles & security settings saved!", "success");
       });
     }
 
@@ -957,13 +957,13 @@
     if (documentsForm) {
       documentsForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        window.NovaApp.toast(window.NovaApp.isFa() ? "مدارک و پیوست‌های کاربر ذخیره شد." : "User documents saved!", "success");
+        window.GaminoApp.toast(window.GaminoApp.isFa() ? "مدارک و پیوست‌های کاربر ذخیره شد." : "User documents saved!", "success");
       });
     }
 
     renderUserBanner();
-    window.NovaComponents?.refreshSelects();
-    window.addEventListener("nova:dirchange", () => {
+    window.GaminoComponents?.refreshSelects();
+    window.addEventListener("gamino:dirchange", () => {
       populateRoleSelect(roleSelect);
       renderUserBanner();
     });
@@ -978,13 +978,13 @@
 
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id") || 101;
-    const user = window.NovaStore.getUserById(id) || window.NovaStore.getUsers()[0];
+    const user = window.GaminoStore.getUserById(id) || window.GaminoStore.getUsers()[0];
     if (!user) return;
 
     function render() {
-      const isFa = window.NovaApp.isFa();
-      const fullName = window.NovaStore.getFullName(user, window.NovaApp.prefs.lang);
-      const effectivePermissions = window.NovaStore.getUserEffectivePermissions(user);
+      const isFa = window.GaminoApp.isFa();
+      const fullName = window.GaminoStore.getFullName(user, window.GaminoApp.prefs.lang);
+      const effectivePermissions = window.GaminoStore.getUserEffectivePermissions(user);
 
       const avatarEl = document.getElementById("detailUserAvatar");
       if (avatarEl) {
@@ -1018,7 +1018,7 @@
 
       const permsCountEl = document.getElementById("detailPermsCount");
       if (permsCountEl) {
-        permsCountEl.textContent = window.NovaApp.toLocaleDigits(effectivePermissions.length);
+        permsCountEl.textContent = window.GaminoApp.toLocaleDigits(effectivePermissions.length);
       }
 
       const badgesWrap = document.getElementById("detailUserBadges");
@@ -1029,7 +1029,7 @@
 
       const permsContainer = document.getElementById("detailEffectivePermissions");
       if (permsContainer) {
-        const catalog = window.NovaStore.getPermissionsCatalog();
+        const catalog = window.GaminoStore.getPermissionsCatalog();
         permsContainer.innerHTML = catalog
           .map((mod) => {
             const granted = mod.actions.filter((a) => effectivePermissions.includes(a.key));
@@ -1038,7 +1038,7 @@
                 <div class="p-3 rounded-3 border h-100">
                   <div class="d-flex align-items-center justify-content-between mb-2">
                     <span class="fw-semibold small"><i class="bi ${mod.icon} text-muted me-1"></i> ${isFa ? mod.titleFa : mod.titleEn}</span>
-                    <span class="text-muted small">${window.NovaApp.toLocaleDigits(granted.length)}/${window.NovaApp.toLocaleDigits(mod.actions.length)}</span>
+                    <span class="text-muted small">${window.GaminoApp.toLocaleDigits(granted.length)}/${window.GaminoApp.toLocaleDigits(mod.actions.length)}</span>
                   </div>
                   <div class="d-flex flex-wrap gap-1">
                     ${
@@ -1055,21 +1055,21 @@
     }
 
     document.getElementById("detailDeleteUserBtn")?.addEventListener("click", () => {
-      const isFa = window.NovaApp.isFa();
-      const fullName = window.NovaStore.getFullName(user, window.NovaApp.prefs.lang);
-      window.NovaApp.confirmDelete({
+      const isFa = window.GaminoApp.isFa();
+      const fullName = window.GaminoStore.getFullName(user, window.GaminoApp.prefs.lang);
+      window.GaminoApp.confirmDelete({
         title: isFa ? "حذف حساب کاربری" : "Delete User?",
         text: isFa ? `آیا از حذف کاربر <strong>«${fullName}»</strong> مطمئن هستید؟` : `Delete <strong>${fullName}</strong>?`,
         onConfirm: () => {
-          window.NovaStore.deleteUser(user.id);
-          if (window.NovaApp.navigateTo) window.NovaApp.navigateTo("users.html");
+          window.GaminoStore.deleteUser(user.id);
+          if (window.GaminoApp.navigateTo) window.GaminoApp.navigateTo("users.html");
           else window.location.href = "users.html";
         }
       });
     });
 
     render();
-    window.addEventListener("nova:dirchange", render);
+    window.addEventListener("gamino:dirchange", render);
   }
 
   /* ========================================================================
@@ -1106,12 +1106,12 @@
     if (typeSelect && state.type !== "all") typeSelect.value = state.type;
     if (statusSelect && state.status !== "all") statusSelect.value = state.status;
     if (perPageSelect) perPageSelect.value = String(state.perPage);
-    window.NovaComponents?.refreshSelects();
+    window.GaminoComponents?.refreshSelects();
 
     function getFilteredAndSortedRoles() {
-      const isFa = window.NovaApp.isFa();
-      const roles = window.NovaStore.getRoles();
-      const users = window.NovaStore.getUsers();
+      const isFa = window.GaminoApp.isFa();
+      const roles = window.GaminoStore.getRoles();
+      const users = window.GaminoStore.getUsers();
       const q = state.search.trim().toLowerCase();
 
       let list = roles.filter((r) => {
@@ -1126,8 +1126,8 @@
         const dir = state.sortDir === "asc" ? 1 : -1;
         list = [...list].sort((a, b) => {
           if (state.sortCol === "members") {
-            const ca = users.filter((u) => window.NovaStore.userHasRole(u, a.slug)).length;
-            const cb = users.filter((u) => window.NovaStore.userHasRole(u, b.slug)).length;
+            const ca = users.filter((u) => window.GaminoStore.userHasRole(u, a.slug)).length;
+            const cb = users.filter((u) => window.GaminoStore.userHasRole(u, b.slug)).length;
             return (ca - cb) * dir;
           }
           if (state.sortCol === "permissions") {
@@ -1183,17 +1183,17 @@
       const count = getActiveFiltersCount();
       if (activeFilterBadge) {
         activeFilterBadge.classList.toggle("d-none", count === 0);
-        activeFilterBadge.textContent = window.NovaApp.isFa()
-          ? `${window.NovaApp.toLocaleDigits(count)} فیلتر فعال`
+        activeFilterBadge.textContent = window.GaminoApp.isFa()
+          ? `${window.GaminoApp.toLocaleDigits(count)} فیلتر فعال`
           : `${count} active`;
       }
       if (resetFilterBtn) resetFilterBtn.disabled = count === 0;
-      window.NovaComponents?.filters?.setHasActiveFilters(filterCard, count > 0);
+      window.GaminoComponents?.filters?.setHasActiveFilters(filterCard, count > 0);
     }
 
     function render() {
-      const isFa = window.NovaApp.isFa();
-      const users = window.NovaStore.getUsers();
+      const isFa = window.GaminoApp.isFa();
+      const users = window.GaminoStore.getUsers();
       updateFilterBadge();
       syncSortHeaders(tableComponent, state.sortCol, state.sortDir);
 
@@ -1219,7 +1219,7 @@
       } else {
         tbody.innerHTML = pageRoles
         .map((r) => {
-          const assigned = users.filter((u) => window.NovaStore.userHasRole(u, r.slug));
+          const assigned = users.filter((u) => window.GaminoStore.userHasRole(u, r.slug));
           return `
             <tr data-row-key="role-${r.id}">
               <td>
@@ -1236,10 +1236,10 @@
                   <div class="avatar-group">
                     ${assigned.slice(0, 3).map((u) => `<span class="avatar avatar-xs tone-${u.avatarTone}">${userAvatarInnerHTML(u)}</span>`).join("")}
                   </div>
-                  <span class="text-muted small">${window.NovaApp.toLocaleDigits(assigned.length)} ${isFa ? "نفر" : "users"}</span>
+                  <span class="text-muted small">${window.GaminoApp.toLocaleDigits(assigned.length)} ${isFa ? "نفر" : "users"}</span>
                 </div>
               </td>
-              <td><span class="badge bg-body-secondary text-body border fw-medium">${window.NovaApp.toLocaleDigits(r.permissions.length)} ${isFa ? "مجوز" : "perms"}</span></td>
+              <td><span class="badge bg-body-secondary text-body border fw-medium">${window.GaminoApp.toLocaleDigits(r.permissions.length)} ${isFa ? "مجوز" : "perms"}</span></td>
               <td>${statusBadgeHTML(r.status)}</td>
               <td class="text-muted small">${isFa ? r.createdAtFa : r.createdAtEn}</td>
               <td class="text-end no-print">
@@ -1295,7 +1295,7 @@
         const from = filteredRoles.length ? startIdx + 1 : 0;
         const to = Math.min(startIdx + state.perPage, filteredRoles.length);
         infoEl.textContent = isFa
-          ? `نمایش ${window.NovaApp.toLocaleDigits(from)} تا ${window.NovaApp.toLocaleDigits(to)} از ${window.NovaApp.toLocaleDigits(filteredRoles.length)} نقش`
+          ? `نمایش ${window.GaminoApp.toLocaleDigits(from)} تا ${window.GaminoApp.toLocaleDigits(to)} از ${window.GaminoApp.toLocaleDigits(filteredRoles.length)} نقش`
           : `Showing ${from}–${to} of ${filteredRoles.length} roles`;
       }
 
@@ -1303,7 +1303,7 @@
       if (pagEl) {
         let html = `<li class="page-item ${state.page <= 1 ? "disabled" : ""}"><button class="page-link" type="button" data-page="${state.page - 1}"><i class="bi bi-chevron-right rtl-flip"></i></button></li>`;
         for (let p = 1; p <= totalPages; p++) {
-          html += `<li class="page-item ${p === state.page ? "active" : ""}"><button class="page-link" type="button" data-page="${p}">${window.NovaApp.toLocaleDigits(p)}</button></li>`;
+          html += `<li class="page-item ${p === state.page ? "active" : ""}"><button class="page-link" type="button" data-page="${p}">${window.GaminoApp.toLocaleDigits(p)}</button></li>`;
         }
         html += `<li class="page-item ${state.page >= totalPages ? "disabled" : ""}"><button class="page-link" type="button" data-page="${state.page + 1}"><i class="bi bi-chevron-left rtl-flip"></i></button></li>`;
         pagEl.innerHTML = html;
@@ -1322,10 +1322,10 @@
 
       document.querySelectorAll(".js-delete-role").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const role = window.NovaStore.getRoleById(btn.getAttribute("data-id"));
+          const role = window.GaminoStore.getRoleById(btn.getAttribute("data-id"));
           if (!role) return;
           if (role.isSystem) {
-            window.NovaApp.alertSwal({
+            window.GaminoApp.alertSwal({
               icon: "error",
               title: isFa ? "غیرقابل حذف" : "Protected System Role",
               text: isFa ? "نقش‌های سیستمی هسته قابل حذف نیستند. در صورت نیاز می‌توانید از آن کپی بگیرید." : "Core system roles cannot be deleted."
@@ -1333,13 +1333,13 @@
             return;
           }
           const roleTitle = isFa ? role.nameFa : role.nameEn;
-          window.NovaApp.confirmDelete({
+          window.GaminoApp.confirmDelete({
             title: isFa ? "حذف نقش سفارشی" : "Delete Role?",
             text: isFa ? `آیا از حذف نقش <strong>«${roleTitle}»</strong> اطمینان دارید؟` : `Delete role <strong>${roleTitle}</strong>?`,
             onConfirm: () => {
-              const res = window.NovaStore.deleteRole(role.id);
+              const res = window.GaminoStore.deleteRole(role.id);
               if (res.ok) {
-                window.NovaApp.syncCustomizerUI();
+                window.GaminoApp.syncCustomizerUI();
                 flashLoadingBar(tableComponent);
                 render();
                 if (window.Swal) {
@@ -1387,7 +1387,7 @@
       state.status = "all";
       state.page = 1;
       syncRolesFilterUrl();
-      window.NovaComponents?.refreshSelects();
+      window.GaminoComponents?.refreshSelects();
       flashLoadingBar(tableComponent);
       render();
     });
@@ -1423,9 +1423,9 @@
     });
 
     render();
-    window.NovaComponents?.filters?.syncAutoState(filterCard, getActiveFiltersCount() > 0, false);
-    window.addEventListener("nova:dirchange", render);
-    window.addEventListener("nova:datachange", render);
+    window.GaminoComponents?.filters?.syncAutoState(filterCard, getActiveFiltersCount() > 0, false);
+    window.addEventListener("gamino:dirchange", render);
+    window.addEventListener("gamino:datachange", render);
   }
 
   /* ========================================================================
@@ -1438,8 +1438,8 @@
     const params = new URLSearchParams(window.location.search);
     const editId = params.get("id");
     const cloneId = params.get("clone");
-    const editingRole = editId ? window.NovaStore.getRoleById(editId) : null;
-    const cloningRole = !editingRole && cloneId ? window.NovaStore.getRoleById(cloneId) : null;
+    const editingRole = editId ? window.GaminoStore.getRoleById(editId) : null;
+    const cloningRole = !editingRole && cloneId ? window.GaminoStore.getRoleById(cloneId) : null;
 
     const sourceRole = editingRole || cloningRole;
     if (sourceRole) {
@@ -1470,15 +1470,15 @@
         });
       }
 
-      window.NovaApp.applyTranslations();
-      window.NovaComponents?.refreshSelects();
+      window.GaminoApp.applyTranslations();
+      window.GaminoComponents?.refreshSelects();
     }
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
         form.classList.add("was-validated");
-        window.NovaApp.toast(window.NovaApp.isFa() ? "لطفاً فیلدهای الزامی فرم نقش را تکمیل کنید." : "Please fill required role fields.", "danger");
+        window.GaminoApp.toast(window.GaminoApp.isFa() ? "لطفاً فیلدهای الزامی فرم نقش را تکمیل کنید." : "Please fill required role fields.", "danger");
         return;
       }
 
@@ -1491,7 +1491,7 @@
           ? [...cloningRole.permissions]
           : ["dashboard.view"];
 
-      window.NovaStore.saveRole({
+      window.GaminoStore.saveRole({
         id: editingRole ? editingRole.id : undefined,
         nameFa: form.querySelector('[name="name_fa"]').value.trim(),
         nameEn: form.querySelector('[name="name_en"]').value.trim() || form.querySelector('[name="name_fa"]').value.trim(),
@@ -1503,9 +1503,9 @@
         descEn: form.querySelector('[name="description"]').value.trim(),
         permissions: preservedPermissions
       });
-      window.NovaApp.toast(window.NovaApp.isFa() ? "مشخصات نقش با موفقیت ذخیره شد." : "Role saved!");
+      window.GaminoApp.toast(window.GaminoApp.isFa() ? "مشخصات نقش با موفقیت ذخیره شد." : "Role saved!");
       setTimeout(() => {
-        if (window.NovaApp.navigateTo) window.NovaApp.navigateTo("roles.html");
+        if (window.GaminoApp.navigateTo) window.GaminoApp.navigateTo("roles.html");
         else window.location.href = "roles.html";
       }, 450);
     });
@@ -1521,14 +1521,14 @@
     const form = document.getElementById("rolePermissionsForm");
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id") || 1;
-    const role = window.NovaStore.getRoleById(id) || window.NovaStore.getRoles()[0];
+    const role = window.GaminoStore.getRoleById(id) || window.GaminoStore.getRoles()[0];
     if (!role) return;
 
     const selectedPerms = new Set(role.permissions || []);
     let filterQuery = "";
 
     function renderHeader() {
-      const isFa = window.NovaApp.isFa();
+      const isFa = window.GaminoApp.isFa();
       const titleEl = document.getElementById("rolePermsPageTitle");
       if (titleEl) {
         titleEl.setAttribute("data-fa", `مدیریت دسترسی‌ها: ${role.nameFa}`);
@@ -1547,12 +1547,12 @@
       }
       const editInfoLink = document.getElementById("rolePermsEditInfoLink");
       if (editInfoLink) editInfoLink.href = `role-form.html?id=${role.id}`;
-      window.NovaApp.applyTranslations();
+      window.GaminoApp.applyTranslations();
     }
 
     function renderMatrix() {
-      const isFa = window.NovaApp.isFa();
-      const catalog = window.NovaStore.getPermissionsCatalog();
+      const isFa = window.GaminoApp.isFa();
+      const catalog = window.GaminoStore.getPermissionsCatalog();
       const container = document.getElementById("permissionMatrixBody");
       if (!container) return;
 
@@ -1601,11 +1601,11 @@
         })
         .join("");
 
-      const total = window.NovaStore.getAllPermissionKeys().length;
+      const total = window.GaminoStore.getAllPermissionKeys().length;
       const countEl = document.getElementById("selectedPermsCounter");
       if (countEl) {
         countEl.textContent = isFa
-          ? `${window.NovaApp.toLocaleDigits(selectedPerms.size)} از ${window.NovaApp.toLocaleDigits(total)} مجوز`
+          ? `${window.GaminoApp.toLocaleDigits(selectedPerms.size)} از ${window.GaminoApp.toLocaleDigits(total)} مجوز`
           : `${selectedPerms.size} / ${total} permissions`;
       }
       const master = document.getElementById("selectAllPermissionsSwitch");
@@ -1629,7 +1629,7 @@
     }
 
     document.getElementById("selectAllPermissionsSwitch")?.addEventListener("change", (e) => {
-      if (e.target.checked) window.NovaStore.getAllPermissionKeys().forEach((k) => selectedPerms.add(k));
+      if (e.target.checked) window.GaminoStore.getAllPermissionKeys().forEach((k) => selectedPerms.add(k));
       else selectedPerms.clear();
       renderMatrix();
     });
@@ -1641,16 +1641,16 @@
 
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
-      window.NovaStore.saveRole({
+      window.GaminoStore.saveRole({
         id: role.id,
         permissions: [...selectedPerms]
       });
-      window.NovaApp.toast(window.NovaApp.isFa() ? "دسترسی‌های نقش با موفقیت ذخیره شد." : "Role permissions saved!", "success");
+      window.GaminoApp.toast(window.GaminoApp.isFa() ? "دسترسی‌های نقش با موفقیت ذخیره شد." : "Role permissions saved!", "success");
     });
 
     renderHeader();
     renderMatrix();
-    window.addEventListener("nova:dirchange", () => {
+    window.addEventListener("gamino:dirchange", () => {
       renderHeader();
       renderMatrix();
     });
@@ -1665,12 +1665,12 @@
 
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id") || 1;
-    const role = window.NovaStore.getRoleById(id) || window.NovaStore.getRoles()[0];
+    const role = window.GaminoStore.getRoleById(id) || window.GaminoStore.getRoles()[0];
     if (!role) return;
 
     function render() {
-      const isFa = window.NovaApp.isFa();
-      const users = window.NovaStore.getUsersByRole(role.slug);
+      const isFa = window.GaminoApp.isFa();
+      const users = window.GaminoStore.getUsersByRole(role.slug);
 
       const setTxt = (elId, txt) => {
         const el = document.getElementById(elId);
@@ -1681,8 +1681,8 @@
       setTxt("roleDetailSlug", role.slug);
       setTxt("roleDetailDesc", isFa ? role.descFa : role.descEn);
       setTxt("roleDetailCreated", isFa ? role.createdAtFa : role.createdAtEn);
-      setTxt("roleDetailMembersCount", window.NovaApp.toLocaleDigits(users.length));
-      setTxt("roleDetailPermsCount", window.NovaApp.toLocaleDigits(role.permissions.length));
+      setTxt("roleDetailMembersCount", window.GaminoApp.toLocaleDigits(users.length));
+      setTxt("roleDetailPermsCount", window.GaminoApp.toLocaleDigits(role.permissions.length));
 
       const editLink = document.getElementById("roleDetailEditLink");
       if (editLink) editLink.href = `role-form.html?id=${role.id}`;
@@ -1692,7 +1692,7 @@
 
       const permsWrap = document.getElementById("roleDetailPermsGrid");
       if (permsWrap) {
-        permsWrap.innerHTML = window.NovaStore.getPermissionsCatalog()
+        permsWrap.innerHTML = window.GaminoStore.getPermissionsCatalog()
           .map((mod) => {
             const active = mod.actions.filter((a) => role.permissions.includes(a.key));
             return `
@@ -1700,7 +1700,7 @@
                 <div class="p-3 border rounded-3 h-100">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="fw-semibold small">${isFa ? mod.titleFa : mod.titleEn}</span>
-                    <span class="text-muted small">${window.NovaApp.toLocaleDigits(active.length)}/${window.NovaApp.toLocaleDigits(mod.actions.length)}</span>
+                    <span class="text-muted small">${window.GaminoApp.toLocaleDigits(active.length)}/${window.GaminoApp.toLocaleDigits(mod.actions.length)}</span>
                   </div>
                   <div class="d-flex flex-wrap gap-1">
                     ${mod.actions
@@ -1729,7 +1729,7 @@
                   <div class="d-flex align-items-center gap-2">
                     <span class="avatar avatar-sm tone-${u.avatarTone}">${userAvatarInnerHTML(u)}</span>
                     <div>
-                      <a href="user-detail.html?id=${u.id}" class="fw-semibold text-body text-decoration-none d-block">${window.NovaStore.getFullName(u, window.NovaApp.prefs.lang)}</a>
+                      <a href="user-detail.html?id=${u.id}" class="fw-semibold text-body text-decoration-none d-block">${window.GaminoStore.getFullName(u, window.GaminoApp.prefs.lang)}</a>
                       <small class="text-muted ltr-inline">${u.email}</small>
                     </div>
                   </div>
@@ -1744,28 +1744,28 @@
     }
 
     document.getElementById("roleDetailDeleteBtn")?.addEventListener("click", () => {
-      const isFa = window.NovaApp.isFa();
+      const isFa = window.GaminoApp.isFa();
       if (role.isSystem) {
-        window.NovaApp.alertSwal({
+        window.GaminoApp.alertSwal({
           icon: "error",
           title: isFa ? "غیرقابل حذف" : "Protected Role",
           text: isFa ? "نقش‌های سیستمی هسته قابل حذف نیستند." : "System roles cannot be deleted."
         });
         return;
       }
-      window.NovaApp.confirmDelete({
+      window.GaminoApp.confirmDelete({
         title: isFa ? "حذف نقش" : "Delete Role?",
         text: isFa ? `آیا از حذف نقش <strong>«${role.nameFa}»</strong> مطمئن هستید؟` : `Delete <strong>${role.nameEn}</strong>?`,
         onConfirm: () => {
-          window.NovaStore.deleteRole(role.id);
-          if (window.NovaApp.navigateTo) window.NovaApp.navigateTo("roles.html");
+          window.GaminoStore.deleteRole(role.id);
+          if (window.GaminoApp.navigateTo) window.GaminoApp.navigateTo("roles.html");
           else window.location.href = "roles.html";
         }
       });
     });
 
     render();
-    window.addEventListener("nova:dirchange", render);
+    window.addEventListener("gamino:dirchange", render);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

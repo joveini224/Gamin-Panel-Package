@@ -5,8 +5,8 @@
 هر ماژول می‌تواند در متد `boot()` سرویس‌پروایدر خودش، منوهای خود را به `MenuRegistry` اضافه کند — بدون نیاز به ویرایش `sidebar.blade.php`:
 
 ```php
-use Modules\Core\Navigation\MenuItem;
-use Modules\Core\Navigation\MenuRegistry;
+use Gamino\Panel\Modules\Core\Navigation\MenuItem;
+use Gamino\Panel\Modules\Core\Navigation\MenuRegistry;
 
 public function boot(): void
 {
@@ -78,6 +78,10 @@ $this->app->make(MenuRegistry::class)->addChild(
 ### افزودن آیتم به انتهای بردکرامب خودکار (در کنترلر)
 
 ```php
+use App\Models\User;
+use Gamino\Panel\Modules\Core\Navigation\BreadcrumbManager;
+use Illuminate\Contracts\View\View;
+
 public function edit(User $user, BreadcrumbManager $breadcrumbs): View
 {
     $breadcrumbs->push($user->name, route('users.show', $user));
@@ -116,8 +120,8 @@ public function edit(User $user, BreadcrumbManager $breadcrumbs): View
 برای صفحاتی مثل **ویرایش، جزئیات و دسترسی‌های کاربر** (یا تنظیمات چندبخشی) می‌توانید بدون تکرار کد Blade، تب‌های ناوبری عمودی یا افقی را با سرویس `TabNav` بسازید و هر جا نیاز نبود از آن استفاده نکنید (مثلاً در صفحه افزودن کاربر نمایش داده نمی‌شود):
 
 ```php
-use Modules\Core\Navigation\TabItem;
-use Modules\Core\Navigation\TabNav;
+use Gamino\Panel\Modules\Core\Navigation\TabItem;
+use Gamino\Panel\Modules\Core\Navigation\TabNav;
 
 $tabs = TabNav::make([
     TabItem::make('show', 'users::users.tabs.details')
@@ -157,9 +161,9 @@ $tabs = TabNav::make([
 
 > برای تغییر حالت نمایش در یک ویوی خاص، می‌توانید پراپ `orientation` را مستقیم روی کامپوننت بفرستید: `<x-core::ui.tab-layout :tabs="$tabs" orientation="horizontal">`.
 
-### تنظیمات سراسری تب‌باکس (`config/config.php`)
+### تنظیمات سراسری تب‌باکس (`config/panel.php`)
 
-پیش‌فرض نمایش تب‌ها در کل پنل از بخش `tabs` در فایل `Modules/Core/config/config.php` (و متغیرهای `.env`) خوانده می‌شود:
+پیش‌فرض نمایش تب‌ها در کل پنل از بخش `tabs` در فایل `config/panel.php` (و متغیرهای `.env`) خوانده می‌شود:
 
 ```php
 'tabs' => [

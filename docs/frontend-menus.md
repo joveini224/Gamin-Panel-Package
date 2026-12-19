@@ -61,10 +61,10 @@
 
 ## ۳. دریافت درخت منو در PHP، کنترلر یا API (`MenuService`)
 
-اگر می‌خواهید ساختار HTML کاملاً اختصاصی خودتان را در Blade بنویسید یا خروجی JSON به یک فرانت‌اند جداگانه (مثل React / Vue / Next.js) بدهید، مستقیماً از `Modules\Menus\Services\MenuService` استفاده کنید:
+اگر می‌خواهید ساختار HTML کاملاً اختصاصی خودتان را در Blade بنویسید یا خروجی JSON به یک فرانت‌اند جداگانه (مثل React / Vue / Next.js) بدهید، مستقیماً از `Gamino\Panel\Modules\Menus\Services\MenuService` استفاده کنید:
 
 ```php
-use Modules\Menus\Services\MenuService;
+use Gamino\Panel\Modules\Menus\Services\MenuService;
 
 public function home(MenuService $menuService)
 {
@@ -80,7 +80,7 @@ public function home(MenuService $menuService)
 
 ### رندر دستی در Blade
 
-هر آیتم در کالکشن برگشتی از نوع `Modules\Menus\Models\MenuItem` است و رابطه `children` آن از قبل به‌صورت درختی بارگذاری شده است:
+هر آیتم در کالکشن برگشتی از نوع `Gamino\Panel\Modules\Menus\Models\MenuItem` است و رابطه `children` آن از قبل به‌صورت درختی بارگذاری شده است:
 
 ```blade
 <ul class="my-custom-menu">
@@ -126,4 +126,4 @@ return response()->json(['data' => $items]);
 
 - خروجی `getTreeBySlug()` و `getTreeByLocation()` به‌صورت خودکار به مدت `config('menus.cache_ttl')` (پیش‌فرض **۳۶۰۰ ثانیه / ۱ ساعت**) در کش ذخیره می‌شود.
 - هر زمان در پنل مدیریت منویی ویرایش شود یا آیتمی اضافه، ویرایش، حذف یا مرتب‌سازی (Drag & Drop) شود، `MenuService::clearCache()` به‌صورت خودکار کش مربوط به `slug` و `location` آن منو را پاک می‌کند.
-- برای تنظیم زمان کش، جایگاه‌ها یا حداکثر عمق درخت، فایل `Modules/Menus/config/config.php` را ویرایش کنید.
+- برای تنظیم زمان کش، جایگاه‌ها یا حداکثر عمق درخت، می‌توانید مقادیر `menus.*` را در کانفیگ پکیج تنظیم کنید.

@@ -18,9 +18,18 @@
 | `x-core::ui.table` | جدول واکنش‌گرا ساده با وضعیت خالی (`emptyText`) |
 | `x-core::ui.locale-switcher` | منوی انتخاب زبان همراه با پرچم SVG (به‌صورت خودکار از `config/locales.php` خوانده می‌شود) |
 
-### نمونه استفاده از کارت، دکمه و هشدار
+### نمونه استفاده از هدر صفحه، کارت، دکمه و هشدار (آماده کپی)
 
 ```blade
+<x-core::ui.page-header title="مدیریت محصولات" subtitle="لیست و ویرایش محصولات فروشگاه">
+  <x-slot:actions>
+    <a href="{{ route('products.create') }}" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>
+      افزودن محصول
+    </a>
+  </x-slot:actions>
+</x-core::ui.page-header>
+
 @if (session('status'))
   <x-core::ui.alert variant="success" :message="session('status')" :dismissible="true" class="mb-3" />
 @endif
@@ -44,7 +53,7 @@
 | `x-core::form.input` | فیلد ورودی: `name`، `type` (`text`, `email`, `number`, `date`, ...)، `label`، `value`، `placeholder`، `icon`، `hint`، `:ltr`، `:required`، `:autocomplete` (پیش‌فرض `false` برای غیرفعال‌سازی autofill مرورگر؛ مقدار `true` یا رشته مثل `'email'` برای فعال‌سازی)، `errorBag` |
 | `x-core::form.password` | فیلد رمز عبور با دکمه چشم نمایش/مخفی‌سازی: `name`، `label`، `placeholder`، `icon`، `hint`، `:required`، `:autocomplete` (پیش‌فرض `false` ← `new-password`؛ یا `'current-password'`)، `errorBag` |
 | `x-core::form.textarea` | فیلد چندخطی: `name`، `label`، `value`، `rows`، `placeholder`، `hint`، `:required`، `:autocomplete` (پیش‌فرض `false`)، `errorBag` |
-| `x-core::form.select` | لیست کشویی: `name`، `label`، `:options` (`['val' => 'عنوان']`)، `:selected`، `placeholder`، `:multiple` (انتخاب چندتایی)، `:enhanced` (سلکت‌باکس پیشرفته `NovaSelect` با چیپ و جستجو)، `:searchable`، `:clearable`، `:creatable`، `:required`، `:autocomplete` (پیش‌فرض `false`)، `errorBag` |
+| `x-core::form.select` | لیست کشویی: `name`، `label`، `:options` (`['val' => 'عنوان']`)، `:selected`، `placeholder`، `:multiple` (انتخاب چندتایی)، `:enhanced` (سلکت‌باکس پیشرفته `GaminoSelect` با چیپ و جستجو)، `:searchable`، `:clearable`، `:creatable`، `:required`، `:autocomplete` (پیش‌فرض `false`)، `errorBag` |
 | `x-core::form.checkbox` | چک‌باکس یا سوییچ: `name`، `label`، `value`، `:checked`، `:switch` (`true` برای حالت کلید کشویی)، `hint` |
 
 ### نمونه فرم کامل با کامپوننت‌ها
@@ -109,11 +118,11 @@ return back()->with('info', 'لینک موقت ایجاد شد.');
 
 ### فراخوانی مستقیم در جاوااسکریپت
 
-`window.NovaApp.toast(message, variant)` دو پارامتر می‌گیرد: متن پیام (`message`) و رنگ/نوع اعلان (`'success'`، `'danger'`، `'warning'`، `'info'` یا `'primary'`).
+`window.GaminoApp.toast(message, variant)` دو پارامتر می‌گیرد: متن پیام (`message`) و رنگ/نوع اعلان (`'success'`، `'danger'`، `'warning'`، `'info'` یا `'primary'`).
 
 ```js
-window.NovaApp.toast('فایل با موفقیت حذف شد.', 'success');
-window.NovaApp.toast('خطا در برقراری ارتباط با سرور.', 'danger');
-window.NovaApp.toast('حجم فایل بیش از حد مجاز است.', 'warning');
-window.NovaApp.toast('لینک کپی شد.', 'info');
+window.GaminoApp.toast('فایل با موفقیت حذف شد.', 'success');
+window.GaminoApp.toast('خطا در برقراری ارتباط با سرور.', 'danger');
+window.GaminoApp.toast('حجم فایل بیش از حد مجاز است.', 'warning');
+window.GaminoApp.toast('لینک کپی شد.', 'info');
 ```

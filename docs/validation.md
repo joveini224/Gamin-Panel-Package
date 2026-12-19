@@ -19,12 +19,12 @@
 ```php
 <?php
 
-namespace Modules\Users\Http\Requests;
+namespace Modules\Shop\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreUserRequest extends FormRequest
+class StoreProductRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -34,18 +34,17 @@ class StoreUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:3', 'max:120'],
-            'email' => ['required', 'email', Rule::unique('users', 'email')],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'title' => ['required', 'string', 'min:3', 'max:120'],
+            'slug' => ['required', 'alpha_dash', Rule::unique('products', 'slug')],
+            'price' => ['required', 'numeric', 'min:0'],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'name.required' => 'وارد کردن نام الزامی است.',
-            'email.unique' => 'این ایمیل قبلاً ثبت شده است.',
-            'password.confirmed' => 'تکرار رمز عبور مطابقت ندارد.',
+            'title.required' => 'وارد کردن عنوان محصول الزامی است.',
+            'slug.unique' => 'این نامک (Slug) قبلاً ثبت شده است.',
         ];
     }
 }
@@ -56,15 +55,14 @@ class StoreUserRequest extends FormRequest
 ## مرحله ۲: اتصال به فرم در Blade (فقط یک خط!)
 
 ```blade
-<form method="POST" action="{{ route('users.store') }}" @validateRequest(\Modules\Users\Http\Requests\StoreUserRequest::class)>
+<form method="POST" action="{{ route('products.store') }}" @validateRequest(\Modules\Shop\Http\Requests\StoreProductRequest::class)>
   @csrf
 
-  <x-core::form.input name="name" label="نام" />
-  <x-core::form.input name="email" type="email" label="ایمیل" :ltr="true" />
-  <x-core::form.password name="password" label="رمز عبور" />
-  <x-core::form.password name="password_confirmation" label="تکرار رمز عبور" />
+  <x-core::form.input name="title" label="عنوان محصول" />
+  <x-core::form.input name="slug" label="نامک (Slug)" :ltr="true" />
+  <x-core::form.input name="price" type="number" label="قیمت" :ltr="true" />
 
-  <x-core::ui.button type="submit" variant="primary" label="ثبت کاربر" />
+  <x-core::ui.button type="submit" variant="primary" label="ثبت محصول" />
 </form>
 ```
 
@@ -110,7 +108,7 @@ class StoreUserRequest extends FormRequest
 
 1. **پیام سفارشی همان `FormRequest::messages()` یا آرگومان دوم `Filter::rules([...], [...])`** *(مناسب پیام‌های اختصاصی هر ماژول)*
 2. **فایل ترجمه اصلی لاراول:** `lang/{locale}/validation.php` (برای فارسی: `lang/fa/validation.php`)
-3. **Fallback داخلی پنل:** `Modules/Core/lang/{locale}/validation.php`
+3. **Fallback داخلی پنل:** فایل ترجمه `core::validation` *(قابل سفارشی‌سازی پس از `php artisan vendor:publish --tag=panel-lang` در مسیر `lang/vendor/core/{locale}/validation.php`)*
 
 > **نکته:** برای فیلترها یا فیلدهای اختصاصی یک ماژول نیازی به تغییر فایل اصلی `lang/fa/validation.php` نیست؛ کافی است عنوان فیلد را از فایل ترجمه همان ماژول بدهید (تا خودکار جایگزین `:attribute` شود) و در صورت نیاز پیام اختصاصی را در آرگومان دوم `rules()` یا متد `messages()` قرار دهید.
 

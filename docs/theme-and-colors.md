@@ -1,6 +1,6 @@
 # تنظیمات تم و رنگ اصلی پنل (Theme & Accent Color)
 
-تنظیمات **رنگ اصلی برند (Accent Color)** و **حالت نمایش پیش‌فرض (روشن / تاریک)** در پنل به‌صورت متمرکز از طریق `.env` و فایل `Modules/Core/config/config.php` مدیریت می‌شوند.
+تنظیمات **رنگ اصلی برند (Accent Color)** و **حالت نمایش پیش‌فرض (روشن / تاریک)** در پنل به‌صورت متمرکز از طریق `.env` و فایل `config/panel.php` مدیریت می‌شوند.
 
 ---
 
@@ -20,21 +20,21 @@ CORE_THEME_ACCENT=indigo
 
 ---
 
-## ۲. جدول تنظیمات `Modules/Core/config/config.php`
+## ۲. جدول تنظیمات `config/panel.php`
 
-در بخش `'theme'` فایل `Modules/Core/config/config.php` کلیدهای زیر تعریف شده‌اند:
+در بخش `'theme'` فایل `config/panel.php` کلیدهای زیر تعریف شده‌اند:
 
 | کلید | پیش‌فرض | توضیح |
 |---|---|---|
-| `core.theme.default_mode` | `env('CORE_THEME_MODE', 'light')` | حالت نمایش پیش‌فرض پنل (`'light'` یا `'dark'`) هنگام اولین ورود کاربر |
-| `core.theme.default_accent` | `env('CORE_THEME_ACCENT', 'indigo')` | کلید رنگ اصلی برند پنل (از لیست ۲۴ رنگ آماده زیر) |
-| `core.theme.allow_user_accent_switch` | `false` | کنترل اجازه تغییر رنگ توسط کاربر در مرورگر (`localStorage` و پنل شخصی‌سازی) |
+| `panel.theme.default_mode` | `env('CORE_THEME_MODE', 'light')` | حالت نمایش پیش‌فرض پنل (`'light'` یا `'dark'`) هنگام اولین ورود کاربر |
+| `panel.theme.default_accent` | `env('CORE_THEME_ACCENT', 'indigo')` | کلید رنگ اصلی برند پنل (از لیست ۲۴ رنگ آماده زیر) |
+| `panel.theme.allow_user_accent_switch` | `false` | کنترل اجازه تغییر رنگ توسط کاربر در مرورگر (`localStorage` و پنل شخصی‌سازی) |
 
 ### رفتار `allow_user_accent_switch`
 
 - **`false` (پیش‌فرض):**
   - رنگ تنظیم‌شده در `CORE_THEME_ACCENT` به‌صورت سراسری برای تمام کاربران اعمال می‌شود.
-  - هر رنگی که قبلاً در `localStorage` مرورگر (`nova_admin_prefs_v1`) ذخیره شده باشد نادیده گرفته می‌شود.
+  - هر رنگی که قبلاً در `localStorage` مرورگر (`gamino_admin_prefs_v1`) ذخیره شده باشد نادیده گرفته می‌شود.
 - **`true`:**
   - کاربر می‌تواند رنگ دلخواه خود را انتخاب کند و انتخابش در `localStorage` ذخیره می‌شود.
   - مقدار `CORE_THEME_ACCENT` به‌عنوان رنگ پیش‌فرض و رنگ بازنشانی (Reset) استفاده می‌شود.
@@ -43,7 +43,7 @@ CORE_THEME_ACCENT=indigo
 
 ## ۳. لیست ۲۴ رنگ آماده (Accent Presets)
 
-تمام مقادیر زیر به‌صورت آماده در `public/assets/css/admin.css` تعریف شده‌اند و می‌توانید هرکدام را مستقیم در `CORE_THEME_ACCENT` قرار دهید:
+تمام مقادیر زیر به‌صورت آماده در `public/vendor/gamino-panel/css/admin.css` تعریف شده‌اند و می‌توانید هرکدام را مستقیم در `CORE_THEME_ACCENT` قرار دهید:
 
 | کلید (`CORE_THEME_ACCENT`) | نام فارسی | کد رنگ اصلی (`--brand-600`) |
 |---|---|---|
@@ -78,7 +78,7 @@ CORE_THEME_ACCENT=indigo
 
 اگر رنگ سازمانی شما جزو پالت‌های آماده نیست:
 
-1. در فایل `public/assets/css/admin.css` یک بلوک `[data-accent="..."]` جدید تعریف کنید:
+1. در فایل CSS اختصاصی پروژه (یا `public/vendor/gamino-panel/css/admin.css`) یک بلوک `[data-accent="..."]` جدید تعریف کنید:
    ```css
    [data-accent="brand"] {
      --brand-50: #f0f7ff;
@@ -89,20 +89,16 @@ CORE_THEME_ACCENT=indigo
      --brand-rgb: 37, 99, 235;
    }
    ```
-2. در فایل `public/assets/js/app.js` کلید جدید را به آرایه `FALLBACK_ACCENT_PRESETS` اضافه کنید:
+2. در صورت فعال بودن `allow_user_accent_switch`، کلید جدید را به آرایه `FALLBACK_ACCENT_PRESETS` در `public/vendor/gamino-panel/js/app.js` اضافه کنید:
    ```js
    { key: "brand", hex: "#2563eb", fa: "رنگ سازمانی", en: "Brand" }
    ```
-3. در فایل `.env` مقدار `CORE_THEME_ACCENT=brand` را قرار دهید.
+3. در فایل `.env` مقدار `CORE_THEME_ACCENT=brand` را قرار دهید و `php artisan config:clear` بزنید.
 
 ---
 
 ## ۵. فایل‌های مرتبط
 
-- کانفیگ ماژول Core: `Modules/Core/config/config.php`
-- نمونه متغیرهای محیطی: `.env.example`
-- لی‌اوت‌های اصلی پنل (تزریق `window.NOVA_THEME_CONFIG`):
-  - `Modules/Core/resources/views/layouts/admin.blade.php`
-  - `Modules/Core/resources/views/layouts/auth.blade.php`
-- استایل‌ها و متغیرهای CSS: `public/assets/css/admin.css`
-- مدیریت تم در کلاینت: `public/assets/js/app.js`
+- کانفیگ پنل: `config/panel.php` *(قابل انتشار با `php artisan vendor:publish --tag=panel-config`)*
+- استایل‌ها و متغیرهای CSS منتشرشده: `public/vendor/gamino-panel/css/admin.css`
+- مدیریت تم در کلاینت: `public/vendor/gamino-panel/js/app.js`

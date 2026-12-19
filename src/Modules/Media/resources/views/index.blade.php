@@ -13,7 +13,7 @@
     @push('scripts')
       <script>
         document.addEventListener('DOMContentLoaded', () => {
-          window.NovaApp?.toast(@json($errors->first()), 'danger');
+          window.GaminoApp?.toast(@json($errors->first()), 'danger');
         });
       </script>
     @endpush
@@ -89,7 +89,7 @@
               >
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="nova-media-folder-delete-btn" aria-label="{{ __('media::media.delete') }}">
+                <button type="submit" class="gamino-media-folder-delete-btn" aria-label="{{ __('media::media.delete') }}">
                   <i class="bi bi-trash3"></i>
                 </button>
               </form>

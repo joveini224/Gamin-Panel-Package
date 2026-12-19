@@ -2,15 +2,15 @@
 
 ## اتصال فایل‌ها به مدل‌های Eloquent (`HasMedia`)
 
-کافی است Trait `Modules\Media\Traits\HasMedia` را به مدل خود اضافه کنید:
+کافی است Trait `Gamino\Panel\Modules\Media\Traits\HasMedia` را به مدل خود اضافه کنید:
 
 ```php
 <?php
 
-namespace App\Models;
+namespace Modules\Content\Models;
 
+use Gamino\Panel\Modules\Media\Traits\HasMedia;
 use Illuminate\Database\Eloquent\Model;
-use Modules\Media\Traits\HasMedia;
 
 class Post extends Model
 {
@@ -53,12 +53,49 @@ $gallery = $post->getMedia('gallery');
 $post->detachMedia(null, 'gallery');
 ```
 
+### مثال کامل و آماده کپی: فرم + کنترلر برای تصویر شاخص (`cover`)
+
+**۱. در Blade (صفحه ویرایش):**
+```blade
+@php($cover = $post->getFirstMedia('cover'))
+
+<x-media::picker
+  name="cover_media_id"
+  label="تصویر شاخص"
+  type="image"
+  visibility="public"
+  :value="$cover?->id"
+  :preview-url="$cover?->url('thumb')"
+  :file-name="$cover?->original_name"
+  :crop="true"
+  crop-aspect-ratio="16/9"
+/>
+```
+
+**۲. در Controller (ذخیره در `store` یا `update`):**
+```php
+public function update(UpdatePostRequest $request, Post $post)
+{
+    $post->update($request->validated());
+
+    // اتصال تصویر شاخص انتخاب‌شده (یا حذف آن در صورت خالی بودن)
+    $post->syncMedia($request->integer('cover_media_id') ?: null, 'cover');
+
+    return redirect()->route('posts.index')->with('success', 'مقاله با موفقیت ذخیره شد.');
+}
+```
+
+**۳. نمایش در Blade (فرانت‌اند یا صفحه جزئیات):**
+```blade
+<img src="{{ $post->getFirstMediaUrl('cover', 'thumb') }}" alt="{{ $post->title }}">
+```
+
 ---
 
 ## استفاده مستقیم از `MediaService`
 
 ```php
-use Modules\Media\Services\MediaService;
+use Gamino\Panel\Modules\Media\Services\MediaService;
 
 public function store(Request $request, MediaService $mediaService)
 {

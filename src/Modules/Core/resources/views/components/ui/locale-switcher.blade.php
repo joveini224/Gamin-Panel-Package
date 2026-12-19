@@ -26,7 +26,7 @@
             <i class="bi bi-chevron-down" style="font-size: 0.65rem; opacity: 0.7;"></i>
         </button>
 
-        <ul class="dropdown-menu dropdown-menu-{{ $align }} nova-locale-menu">
+        <ul class="dropdown-menu dropdown-menu-{{ $align }} gamino-locale-menu">
             @foreach ($supportedLocales as $localeKey => $localeMeta)
                 @php
                     $isCurrent = $localeKey === $currentLocale;
@@ -35,7 +35,7 @@
                     <a
                         href="{{ route('core.locale.switch', $localeKey) }}"
                         @class([
-                            'dropdown-item nova-locale-item',
+                            'dropdown-item gamino-locale-item',
                             'is-active' => $isCurrent,
                         ])
                     >
@@ -45,9 +45,9 @@
                         </span>
 
                         @if ($isCurrent)
-                            <i class="bi bi-check2 nova-locale-check"></i>
+                            <i class="bi bi-check2 gamino-locale-check"></i>
                         @else
-                            <span class="nova-locale-code ltr-inline">{{ $localeMeta['code'] ?? strtoupper($localeKey) }}</span>
+                            <span class="gamino-locale-code ltr-inline">{{ $localeMeta['code'] ?? strtoupper($localeKey) }}</span>
                         @endif
                     </a>
                 </li>

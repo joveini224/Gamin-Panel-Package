@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'brand_name' => 'نوا ادمین',
+    'brand_name' => 'پنل گامینو',
     'brand_subtitle' => 'پنل مدیریت سازمانی',
     'version' => 'نسخه ۴.۰',
     'default_user_name' => 'کاربر سیستم',

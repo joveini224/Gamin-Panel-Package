@@ -1,7 +1,7 @@
 /* ==========================================================================
-   NovaAdmin v3.0 — Advanced UI Components Engine
-   1. NovaSelect: Searchable, Multi-Select, Rich Avatar/Icon, Grouped & Creatable
-   2. NovaUploader: Live Avatar, Single Cover, Multi-Gallery & File Uploaders + Lightbox
+   Gamino Panel v3.0 — Advanced UI Components Engine
+   1. GaminoSelect: Searchable, Multi-Select, Rich Avatar/Icon, Grouped & Creatable
+   2. GaminoUploader: Live Avatar, Single Cover, Multi-Gallery & File Uploaders + Lightbox
    3. Interactive Inputs: OTP, Currency Formatter, Number Stepper, Tags, Form Wizard
    ========================================================================== */
 
@@ -16,11 +16,11 @@
   }
 
   /* ========================================================================
-     1. NOVASELECT — Custom Select Engine
+     1. GAMINOSELECT — Custom Select Engine
      ======================================================================== */
   const selectInstances = [];
 
-  class NovaSelectInstance {
+  class GaminoSelectInstance {
     constructor(selectEl) {
       this.selectEl = selectEl;
       this.isMultiple = selectEl.multiple;
@@ -34,7 +34,7 @@
     }
 
     getPlaceholder() {
-      const isFa = window.NovaApp ? window.NovaApp.isFa() : true;
+      const isFa = window.GaminoApp ? window.GaminoApp.isFa() : true;
       return (
         (isFa
           ? this.selectEl.getAttribute("data-placeholder-fa")
@@ -45,7 +45,7 @@
     }
 
     getOptionLabel(opt) {
-      const isFa = window.NovaApp ? window.NovaApp.isFa() : true;
+      const isFa = window.GaminoApp ? window.GaminoApp.isFa() : true;
       const fa = opt.getAttribute("data-fa");
       const en = opt.getAttribute("data-en");
       if (fa && en) return isFa ? fa : en;
@@ -56,21 +56,21 @@
       this.selectEl.classList.add("d-none");
 
       this.wrap = document.createElement("div");
-      this.wrap.className = "nova-select";
+      this.wrap.className = "gamino-select";
 
       this.trigger = document.createElement("div");
-      this.trigger.className = "nova-select-trigger";
+      this.trigger.className = "gamino-select-trigger";
       this.trigger.tabIndex = 0;
 
       this.menu = document.createElement("div");
-      this.menu.className = "nova-select-menu";
+      this.menu.className = "gamino-select-menu";
 
       if (this.isSearchable || this.isCreatable) {
         const searchBox = document.createElement("div");
-        searchBox.className = "nova-select-search-box";
+        searchBox.className = "gamino-select-search-box";
         this.searchInput = document.createElement("input");
         this.searchInput.type = "text";
-        this.searchInput.className = "nova-select-search-input";
+        this.searchInput.className = "gamino-select-search-input";
         searchBox.appendChild(this.searchInput);
         this.menu.appendChild(searchBox);
 
@@ -83,12 +83,12 @@
 
       if (this.isMultiple) {
         this.actionsBar = document.createElement("div");
-        this.actionsBar.className = "nova-select-actions-bar";
+        this.actionsBar.className = "gamino-select-actions-bar";
         this.menu.appendChild(this.actionsBar);
       }
 
       this.optionsList = document.createElement("div");
-      this.optionsList.className = "nova-select-options";
+      this.optionsList.className = "gamino-select-options";
       this.menu.appendChild(this.optionsList);
 
       this.wrap.appendChild(this.trigger);
@@ -125,7 +125,7 @@
       this.isOpen = true;
       this.wrap.classList.add("open");
       if (this.searchInput) {
-        const isFa = window.NovaApp ? window.NovaApp.isFa() : true;
+        const isFa = window.GaminoApp ? window.GaminoApp.isFa() : true;
         this.searchInput.placeholder = this.isCreatable
           ? isFa ? "جستجو یا تایپ گزینه جدید..." : "Search or type new..."
           : isFa ? "جستجو در گزینه‌ها..." : "Search options...";
@@ -155,11 +155,11 @@
       let html = "";
 
       if (!selected.length) {
-        html += `<span class="nova-select-placeholder">${this.getPlaceholder()}</span>`;
+        html += `<span class="gamino-select-placeholder">${this.getPlaceholder()}</span>`;
       } else if (this.isMultiple) {
         selected.forEach((opt) => {
           html += `
-            <span class="nova-select-chip">
+            <span class="gamino-select-chip">
               <span>${this.getOptionLabel(opt)}</span>
               <button type="button" data-remove-val="${opt.value}" aria-label="Remove">&times;</button>
             </span>`;
@@ -182,10 +182,10 @@
       }
 
       if (this.isClearable && selected.length > 0) {
-        html += `<button type="button" class="nova-select-clear" data-clear-all="1" title="Clear">&times;</button>`;
+        html += `<button type="button" class="gamino-select-clear" data-clear-all="1" title="Clear">&times;</button>`;
       }
 
-      html += `<i class="bi bi-chevron-down nova-select-chevron"></i>`;
+      html += `<i class="bi bi-chevron-down gamino-select-chevron"></i>`;
       this.trigger.innerHTML = html;
 
       this.trigger.querySelectorAll("[data-remove-val]").forEach((btn) => {
@@ -212,7 +212,7 @@
     }
 
     renderOptions() {
-      const isFa = window.NovaApp ? window.NovaApp.isFa() : true;
+      const isFa = window.GaminoApp ? window.GaminoApp.isFa() : true;
       const q = this.searchQuery.trim().toLowerCase();
 
       if (this.actionsBar) {
@@ -257,7 +257,7 @@
         else if (dot) lead = `<span class="badge-dot" style="background:${dot}"></span>`;
 
         return `
-          <div class="nova-select-option ${opt.selected ? "selected" : ""}" data-opt-val="${opt.value}">
+          <div class="gamino-select-option ${opt.selected ? "selected" : ""}" data-opt-val="${opt.value}">
             <div class="d-flex align-items-center gap-2 overflow-hidden">
               ${lead}
               <div class="overflow-hidden">
@@ -279,7 +279,7 @@
             groupItemsHtml += buildOptionItem(opt);
           });
           if (groupItemsHtml) {
-            html += `<div class="nova-select-group-title">${groupLabel}</div>${groupItemsHtml}`;
+            html += `<div class="gamino-select-group-title">${groupLabel}</div>${groupItemsHtml}`;
           }
         } else if (child.tagName === "OPTION") {
           html += buildOptionItem(child);
@@ -288,14 +288,14 @@
 
       if (this.isCreatable && q && !Array.from(this.selectEl.options).some((o) => this.getOptionLabel(o).toLowerCase() === q)) {
         html += `
-          <div class="nova-select-option text-primary fw-semibold" data-create-val="${this.searchQuery.trim()}">
+          <div class="gamino-select-option text-primary fw-semibold" data-create-val="${this.searchQuery.trim()}">
             <span><i class="bi bi-plus-circle me-1"></i> ${isFa ? `افزودن «${this.searchQuery.trim()}»` : `Create "${this.searchQuery.trim()}"`}</span>
           </div>`;
         visibleCount++;
       }
 
       if (visibleCount === 0) {
-        html = `<div class="nova-select-empty">${isFa ? "نتیجه‌ای یافت نشد" : "No matching options"}</div>`;
+        html = `<div class="gamino-select-empty">${isFa ? "نتیجه‌ای یافت نشد" : "No matching options"}</div>`;
       }
 
       this.optionsList.innerHTML = html;
@@ -345,54 +345,54 @@
     }
   }
 
-  function initAllNovaSelects() {
-    document.querySelectorAll("select[data-nova-select]").forEach((el) => {
-      if (el._novaSelect) {
-        el._novaSelect.render();
+  function initAllGaminoSelects() {
+    document.querySelectorAll("select[data-gamino-select]").forEach((el) => {
+      if (el._gaminoSelect) {
+        el._gaminoSelect.render();
         return;
       }
-      const inst = new NovaSelectInstance(el);
-      el._novaSelect = inst;
+      const inst = new GaminoSelectInstance(el);
+      el._gaminoSelect = inst;
       selectInstances.push(inst);
     });
   }
 
   document.addEventListener("click", (e) => {
-    if (!e.target.closest(".nova-select")) {
+    if (!e.target.closest(".gamino-select")) {
       selectInstances.forEach((inst) => inst.close());
     }
   });
 
-  window.addEventListener("nova:dirchange", () => {
+  window.addEventListener("gamino:dirchange", () => {
     selectInstances.forEach((inst) => inst.render());
   });
 
   /* ========================================================================
-     2. NOVAUPLOADER — Live Image, Avatar, Gallery & Document Uploaders
+     2. GAMINOUPLOADER — Live Image, Avatar, Gallery & Document Uploaders
      ======================================================================== */
   function openLightbox(src, title) {
-    let modalEl = document.getElementById("novaImageLightboxModal");
+    let modalEl = document.getElementById("gaminoImageLightboxModal");
     if (!modalEl) {
       modalEl = document.createElement("div");
-      modalEl.id = "novaImageLightboxModal";
+      modalEl.id = "gaminoImageLightboxModal";
       modalEl.className = "modal fade";
       modalEl.tabIndex = -1;
       modalEl.innerHTML = `
         <div class="modal-dialog modal-dialog-centered modal-lg">
           <div class="modal-content border-0 shadow-lg overflow-hidden">
             <div class="modal-header py-2 px-3">
-              <h6 class="modal-title small fw-bold" id="novaLightboxCaption">پیش‌نمایش تصویر</h6>
+              <h6 class="modal-title small fw-bold" id="gaminoLightboxCaption">پیش‌نمایش تصویر</h6>
               <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-2 bg-dark text-center">
-              <img id="novaLightboxImg" src="" alt="Preview" style="max-width:100%; max-height:76vh; border-radius:6px; object-fit:contain;" />
+              <img id="gaminoLightboxImg" src="" alt="Preview" style="max-width:100%; max-height:76vh; border-radius:6px; object-fit:contain;" />
             </div>
           </div>
         </div>`;
       document.body.appendChild(modalEl);
     }
-    document.getElementById("novaLightboxImg").src = src;
-    document.getElementById("novaLightboxCaption").textContent = title || "Preview";
+    document.getElementById("gaminoLightboxImg").src = src;
+    document.getElementById("gaminoLightboxCaption").textContent = title || "Preview";
     if (window.bootstrap) {
       window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
@@ -430,17 +430,17 @@
       const handleFile = (file) => {
         if (!file) return;
         if (!file.type.startsWith("image/")) {
-          window.NovaApp?.toast(window.NovaApp.isFa() ? "لطفاً یک فایل تصویری معتبر (JPG, PNG, WEBP) انتخاب کنید." : "Please select a valid image file.", "danger");
+          window.GaminoApp?.toast(window.GaminoApp.isFa() ? "لطفاً یک فایل تصویری معتبر (JPG, PNG, WEBP) انتخاب کنید." : "Please select a valid image file.", "danger");
           return;
         }
         if (file.size > 5 * 1024 * 1024) {
-          window.NovaApp?.toast(window.NovaApp.isFa() ? "حجم تصویر نباید بیشتر از ۵ مگابایت باشد." : "Image must be under 5MB.", "warning");
+          window.GaminoApp?.toast(window.GaminoApp.isFa() ? "حجم تصویر نباید بیشتر از ۵ مگابایت باشد." : "Image must be under 5MB.", "warning");
           return;
         }
         const reader = new FileReader();
         reader.onload = (ev) => {
           applyImage(ev.target.result);
-          window.NovaApp?.toast(window.NovaApp.isFa() ? "پیش‌نمایش تصویر بارگذاری شد." : "Avatar preview updated.", "info");
+          window.GaminoApp?.toast(window.GaminoApp.isFa() ? "پیش‌نمایش تصویر بارگذاری شد." : "Avatar preview updated.", "info");
         };
         reader.readAsDataURL(file);
       };
@@ -490,7 +490,7 @@
 
       const handleCover = (file) => {
         if (!file || !file.type.startsWith("image/")) {
-          window.NovaApp?.toast(window.NovaApp.isFa() ? "فقط فایل‌های تصویری مجاز هستند." : "Only image files are allowed.", "danger");
+          window.GaminoApp?.toast(window.GaminoApp.isFa() ? "فقط فایل‌های تصویری مجاز هستند." : "Only image files are allowed.", "danger");
           return;
         }
         const reader = new FileReader();
@@ -744,7 +744,7 @@
         panes.forEach((p, idx) => p.classList.toggle("d-none", idx !== current));
         if (prevBtn) prevBtn.disabled = current === 0;
         if (nextBtn) {
-          const isFa = window.NovaApp ? window.NovaApp.isFa() : true;
+          const isFa = window.GaminoApp ? window.GaminoApp.isFa() : true;
           nextBtn.innerHTML =
             current === panes.length - 1
               ? `<i class="bi bi-check2-circle"></i> <span>${isFa ? "ثبت نهایی" : "Finish"}</span>`
@@ -764,14 +764,14 @@
           current++;
           syncWizard();
         } else {
-          window.NovaApp?.toast(window.NovaApp.isFa() ? "فرم چندمرحله‌ای با موفقیت تکمیل شد!" : "Wizard completed!", "success");
+          window.GaminoApp?.toast(window.GaminoApp.isFa() ? "فرم چندمرحله‌ای با موفقیت تکمیل شد!" : "Wizard completed!", "success");
           current = 0;
           syncWizard();
         }
       });
 
       syncWizard();
-      window.addEventListener("nova:dirchange", syncWizard);
+      window.addEventListener("gamino:dirchange", syncWizard);
     });
 
     /* Reusable Password Show/Hide Component ([data-toggle-password]) */
@@ -802,7 +802,7 @@
       frm.addEventListener("submit", (e) => {
         if (frm.dataset.confirmed === "1") return;
         e.preventDefault();
-        window.NovaApp?.confirmDelete({
+        window.GaminoApp?.confirmDelete({
           text: frm.getAttribute("data-confirm-delete") || undefined,
           onConfirm: () => {
             frm.dataset.confirmed = "1";
@@ -818,36 +818,36 @@
         if (btn.disabled) return;
         const orig = btn.innerHTML;
         btn.disabled = true;
-        const isFa = window.NovaApp ? window.NovaApp.isFa() : true;
+        const isFa = window.GaminoApp ? window.GaminoApp.isFa() : true;
         btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> <span>${isFa ? "در حال پردازش..." : "Processing..."}</span>`;
         setTimeout(() => {
           btn.disabled = false;
           btn.innerHTML = orig;
-          window.NovaApp?.toast(isFa ? "عملیات با موفقیت انجام شد." : "Completed successfully.", "success");
+          window.GaminoApp?.toast(isFa ? "عملیات با موفقیت انجام شد." : "Completed successfully.", "success");
         }, 1200);
       });
     });
   }
 
   /* ========================================================================
-     4. NOVATABS — Standalone Reusable Tabs Engine (Laravel Blade Ready)
+     4. GAMINOTABS — Standalone Reusable Tabs Engine (Laravel Blade Ready)
         - Declarative [data-component="tabs"] with [data-tab-key] & [data-tab-pane]
         - Supports panel switching OR filter/action mode (no panes required)
         - Optional URL query sync via data-tabs-sync-url="tab"
         - RTL/LTR Keyboard Navigation (ArrowLeft / ArrowRight / Home / End)
         - Prev / Next buttons ([data-tab-prev] / [data-tab-next])
-        - Form validation helper: NovaTabs.focusFirstInvalidTab(form)
+        - Form validation helper: GaminoTabs.focusFirstInvalidTab(form)
      ======================================================================== */
   const tabInstances = new Map();
 
-  class NovaTabsInstance {
+  class GaminoTabsInstance {
     constructor(rootEl) {
       this.root = rootEl;
       this.id = rootEl.getAttribute("data-tabs-id") || rootEl.id || "tabs-" + Math.random().toString(36).slice(2, 7);
       this.syncUrlParam = rootEl.getAttribute("data-tabs-sync-url") || "tab";
       this.mode = rootEl.getAttribute("data-tabs-mode") || "client"; // "reload" | "client"
       this.orientation = rootEl.getAttribute("data-tabs-orientation") || "horizontal";
-      this.buttons = Array.from(rootEl.querySelectorAll(":scope .nova-tabs-nav [data-tab-key]")).filter(
+      this.buttons = Array.from(rootEl.querySelectorAll(":scope .gamino-tabs-nav [data-tab-key]")).filter(
         (btn) => btn.closest('[data-component="tabs"]') === rootEl
       );
       this.panes = Array.from(rootEl.querySelectorAll(":scope [data-tab-pane]")).filter(
@@ -890,8 +890,8 @@
             e.preventDefault();
             if (key === this.activeKey) return;
             const targetUrl = (btn.tagName === "A" && btn.getAttribute("href")) ? btn.href : this.buildTabUrl(key);
-            if (window.NovaApp && typeof window.NovaApp.navigateTo === "function") {
-              window.NovaApp.navigateTo(targetUrl);
+            if (window.GaminoApp && typeof window.GaminoApp.navigateTo === "function") {
+              window.GaminoApp.navigateTo(targetUrl);
             } else {
               window.location.href = targetUrl;
             }
@@ -1002,7 +1002,7 @@
 
       if (opts.emit) {
         this.root.dispatchEvent(
-          new CustomEvent("nova:tabchange", {
+          new CustomEvent("gamino:tabchange", {
             bubbles: true,
             detail: { tabsId: this.id, key, index: idx, button: targetBtn, pane: activePane }
           })
@@ -1022,21 +1022,21 @@
     }
   }
 
-  function initAllNovaTabs() {
+  function initAllGaminoTabs() {
     document.querySelectorAll('[data-component="tabs"]').forEach((el) => {
-      if (el._novaTabs) return;
-      const inst = new NovaTabsInstance(el);
-      el._novaTabs = inst;
+      if (el._gaminoTabs) return;
+      const inst = new GaminoTabsInstance(el);
+      el._gaminoTabs = inst;
       tabInstances.set(inst.id, inst);
     });
   }
 
-  const NovaTabs = {
-    init: initAllNovaTabs,
+  const GaminoTabs = {
+    init: initAllGaminoTabs,
 
     getInstance(idOrEl) {
       if (typeof idOrEl === "string") return tabInstances.get(idOrEl) || null;
-      return idOrEl && idOrEl._novaTabs ? idOrEl._novaTabs : null;
+      return idOrEl && idOrEl._gaminoTabs ? idOrEl._gaminoTabs : null;
     },
 
     activate(idOrEl, key, opts) {
@@ -1047,8 +1047,8 @@
     focusFirstInvalidTab(formEl) {
       if (!formEl) return false;
       const tabsEl = formEl.querySelector('[data-component="tabs"]');
-      if (!tabsEl || !tabsEl._novaTabs) return false;
-      const inst = tabsEl._novaTabs;
+      if (!tabsEl || !tabsEl._gaminoTabs) return false;
+      const inst = tabsEl._gaminoTabs;
       let firstInvalidKey = null;
       let firstInvalidField = null;
 
@@ -1075,8 +1075,8 @@
     syncFormTabErrors(formEl) {
       if (!formEl) return;
       const tabsEl = formEl.querySelector('[data-component="tabs"]');
-      if (!tabsEl || !tabsEl._novaTabs) return;
-      const inst = tabsEl._novaTabs;
+      if (!tabsEl || !tabsEl._gaminoTabs) return;
+      const inst = tabsEl._gaminoTabs;
       inst.panes.forEach((pane) => {
         const key = pane.getAttribute("data-tab-pane");
         inst.setTabError(key, Boolean(pane.querySelector(":invalid")));
@@ -1084,21 +1084,21 @@
     }
   };
 
-  window.NovaTabs = NovaTabs;
+  window.GaminoTabs = GaminoTabs;
 
   /* ========================================================================
-     5. NOVAFILTERS — Collapsible Filter Card Controller (Laravel Blade Ready)
+     5. GAMINOFILTERS — Collapsible Filter Card Controller (Laravel Blade Ready)
         - Declarative [data-component="filter-card"] with Bootstrap .collapse
         - Control initial state via:
             data-filter-open="true"  -> always open on load
             data-filter-open="false" -> always closed on load
             data-filter-open="auto"  -> open if any filter is active, else closed
         - Server-side Blade override: adding class="collapse show" also works
-        - Programmatic API: NovaComponents.filters.open / close / toggle / syncAutoState
+        - Programmatic API: GaminoComponents.filters.open / close / toggle / syncAutoState
      ======================================================================== */
   const filterCardInstances = [];
 
-  class NovaFilterCardInstance {
+  class GaminoFilterCardInstance {
     constructor(cardEl) {
       this.card = cardEl;
       this.toggleBtn = cardEl.querySelector('[data-bs-toggle="collapse"]');
@@ -1145,7 +1145,7 @@
         this.toggleBtn.classList.toggle("collapsed", !expanded);
       }
       if (this.stateLabelEl) {
-        const isFa = window.NovaApp ? window.NovaApp.isFa() : true;
+        const isFa = window.GaminoApp ? window.GaminoApp.isFa() : true;
         this.stateLabelEl.textContent = expanded
           ? isFa ? "بستن فیلترها" : "Hide filters"
           : isFa ? "نمایش فیلترها" : "Show filters";
@@ -1207,25 +1207,25 @@
 
   function initAllFilterCards() {
     document.querySelectorAll('[data-component="filter-card"]').forEach((el) => {
-      if (el._novaFilterCard) {
-        el._novaFilterCard.syncStateLabel();
+      if (el._gaminoFilterCard) {
+        el._gaminoFilterCard.syncStateLabel();
         return;
       }
-      const inst = new NovaFilterCardInstance(el);
-      el._novaFilterCard = inst;
+      const inst = new GaminoFilterCardInstance(el);
+      el._gaminoFilterCard = inst;
       filterCardInstances.push(inst);
     });
   }
 
-  window.addEventListener("nova:dirchange", () => {
+  window.addEventListener("gamino:dirchange", () => {
     filterCardInstances.forEach((inst) => inst.syncStateLabel());
   });
 
-  const NovaFilterCards = {
+  const GaminoFilterCards = {
     init: initAllFilterCards,
     getInstance(el) {
       const card = typeof el === "string" ? document.querySelector(el) : el;
-      return card && card._novaFilterCard ? card._novaFilterCard : null;
+      return card && card._gaminoFilterCard ? card._gaminoFilterCard : null;
     },
     open(el, animate = true) {
       this.getInstance(el)?.setOpen(true, animate);
@@ -1245,26 +1245,26 @@
     }
   };
 
-  const NovaComponents = {
+  const GaminoComponents = {
     openLightbox,
-    refreshSelects: initAllNovaSelects,
-    tabs: NovaTabs,
-    filters: NovaFilterCards,
+    refreshSelects: initAllGaminoSelects,
+    tabs: GaminoTabs,
+    filters: GaminoFilterCards,
     init() {
-      initAllNovaSelects();
+      initAllGaminoSelects();
       initAvatarUploaders();
       initCoverUploaders();
       initGalleryUploaders();
       initDocumentUploaders();
       initExtraControls();
-      initAllNovaTabs();
+      initAllGaminoTabs();
       initAllFilterCards();
     }
   };
 
-  window.NovaComponents = NovaComponents;
+  window.GaminoComponents = GaminoComponents;
 
   document.addEventListener("DOMContentLoaded", () => {
-    NovaComponents.init();
+    GaminoComponents.init();
   });
 })(window, document);

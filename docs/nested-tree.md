@@ -70,6 +70,35 @@
 }
 ```
 
+### نمونه کامل کنترلر ذخیره چیدمان (آماده کپی)
+
+```php
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+public function reorder(Request $request): JsonResponse
+{
+    $validated = $request->validate([
+        'items' => ['required', 'array'],
+        'items.*.id' => ['required', 'integer', 'exists:categories,id'],
+        'items.*.parent_id' => ['nullable', 'integer', 'exists:categories,id'],
+        'items.*.sort_order' => ['required', 'integer', 'min:0'],
+    ]);
+
+    DB::transaction(function () use ($validated): void {
+        foreach ($validated['items'] as $row) {
+            Category::whereKey($row['id'])->update([
+                'parent_id' => $row['parent_id'],
+                'sort_order' => $row['sort_order'],
+            ]);
+        }
+    });
+
+    return response()->json(['message' => 'چیدمان با موفقیت ذخیره شد.']);
+}
+```
+
 ---
 
 ## ۴. رویدادها و API جاوااسکریپت (`window.NestedTree`)

@@ -37,11 +37,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
   <script>
-    window.NOVA_THEME_CONFIG = @json($themeConfig);
+    window.GAMINO_THEME_CONFIG = @json($themeConfig);
     (function () {
       try {
-        var cfg = window.NOVA_THEME_CONFIG || {};
-        var p = JSON.parse(localStorage.getItem("nova_admin_prefs_v1") || "{}");
+        var cfg = window.GAMINO_THEME_CONFIG || {};
+        var p = JSON.parse(localStorage.getItem("gamino_admin_prefs_v1") || "{}");
         var theme = (p.theme === "dark" || p.theme === "light") ? p.theme : (cfg.defaultTheme || "light");
         var allowedKeys = Array.isArray(cfg.accents) ? cfg.accents.map(function (a) { return a.key; }) : [];
         var accent = (cfg.allowAccentSwitch !== false && p.accent && (allowedKeys.length === 0 || allowedKeys.indexOf(p.accent) !== -1))

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NovaAdmin - Mock Data Store & Permission Catalog (Persisted in localStorage)
+   Gamino Panel - Mock Data Store & Permission Catalog (Persisted in localStorage)
    Provides realistic CRUD persistence out-of-the-box for Users & Roles
    ========================================================================== */
 
@@ -7,8 +7,8 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    USERS: "nova_admin_users_v1",
-    ROLES: "nova_admin_roles_v1"
+    USERS: "gamino_admin_users_v1",
+    ROLES: "gamino_admin_roles_v1"
   };
 
   const PERMISSIONS_CATALOG = [
@@ -241,7 +241,7 @@
       firstNameEn: "Sara",
       lastNameEn: "Mousavi",
       username: "s.mousavi",
-      email: "sara.mousavi@nova-panel.ir",
+      email: "sara.mousavi@gamino-panel.ir",
       phone: "09129876543",
       nationalId: "0021948372",
       roleSlug: "user_manager",
@@ -267,7 +267,7 @@
       firstNameEn: "Kian",
       lastNameEn: "Farahmand",
       username: "k.farahmand",
-      email: "kian.f@nova-panel.ir",
+      email: "kian.f@gamino-panel.ir",
       phone: "09354418822",
       nationalId: "0491827364",
       roleSlug: "finance_specialist",
@@ -292,7 +292,7 @@
       firstNameEn: "Negar",
       lastNameEn: "Sharifi",
       username: "n.sharifi",
-      email: "negar.sharifi@nova-panel.ir",
+      email: "negar.sharifi@gamino-panel.ir",
       phone: "09192233445",
       nationalId: "0073829104",
       roleSlug: "content_editor",
@@ -318,7 +318,7 @@
       firstNameEn: "Pouya",
       lastNameEn: "Kazemi",
       username: "p.kazemi",
-      email: "pouya.kazemi@nova-panel.ir",
+      email: "pouya.kazemi@gamino-panel.ir",
       phone: "09137766554",
       nationalId: "1284930211",
       roleSlug: "support_agent",
@@ -343,7 +343,7 @@
       firstNameEn: "Mahsa",
       lastNameEn: "Nikzad",
       username: "m.nikzad",
-      email: "mahsa.nikzad@nova-panel.ir",
+      email: "mahsa.nikzad@gamino-panel.ir",
       phone: "09115544332",
       nationalId: "2093847561",
       roleSlug: "member",
@@ -368,7 +368,7 @@
       firstNameEn: "Arash",
       lastNameEn: "Bahrami",
       username: "a.bahrami",
-      email: "arash.b@nova-panel.ir",
+      email: "arash.b@gamino-panel.ir",
       phone: "09126600112",
       nationalId: "0065432189",
       roleSlug: "content_editor",
@@ -393,7 +393,7 @@
       firstNameEn: "Helia",
       lastNameEn: "Rastegar",
       username: "h.rastegar",
-      email: "helia.r@nova-panel.ir",
+      email: "helia.r@gamino-panel.ir",
       phone: "09361199887",
       nationalId: "0381920495",
       roleSlug: "support_agent",
@@ -434,7 +434,7 @@
     }
   }
 
-  const NovaStore = {
+  const GaminoStore = {
     getPermissionsCatalog() {
       return PERMISSIONS_CATALOG;
     },
@@ -579,7 +579,7 @@
         firstNameEn: userInput.firstNameEn || userInput.firstNameFa || "New",
         lastNameEn: userInput.lastNameEn || userInput.lastNameFa || "User",
         username: userInput.username || "user_" + nextId,
-        email: userInput.email || `user${nextId}@nova-panel.ir`,
+        email: userInput.email || `user${nextId}@gamino-panel.ir`,
         phone: userInput.phone || "09120000000",
         nationalId: userInput.nationalId || "0010000000",
         roleSlug: finalRoles.roleSlug,
@@ -652,5 +652,5 @@
     }
   };
 
-  window.NovaStore = NovaStore;
+  window.GaminoStore = GaminoStore;
 })(window);

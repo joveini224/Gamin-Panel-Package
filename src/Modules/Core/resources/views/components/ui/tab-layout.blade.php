@@ -19,7 +19,7 @@
     {{ $slot }}
 @elseif ($resolvedOrientation === 'horizontal')
     <div {{ $attributes->class(['d-flex flex-column gap-3']) }}>
-        <div class="nova-htabs-bar">
+        <div class="gamino-htabs-bar">
             @foreach ($items as $item)
                 @php
                     $isActive = $item->isActive();
@@ -29,7 +29,7 @@
                     href="{{ $item->resolvedUrl() }}"
                     @if ($item->target && ! $item->isDisabled) target="{{ $item->target }}" @endif
                     @class([
-                        'nova-htabs-item',
+                        'gamino-htabs-item',
                         'is-active' => $isActive,
                         'is-disabled' => $item->isDisabled,
                     ])
@@ -40,7 +40,7 @@
                     @endif
                     <span>{{ $item->resolvedLabel() }}</span>
                     @if ($badgeVal !== null)
-                        <span class="nova-tabs-badge nova-tabs-badge-{{ $item->badgeVariant }}">{{ $badgeVal }}</span>
+                        <span class="gamino-tabs-badge gamino-tabs-badge-{{ $item->badgeVariant }}">{{ $badgeVal }}</span>
                     @endif
                 </a>
             @endforeach
@@ -53,9 +53,9 @@
 @else
     <div {{ $attributes->class(['row g-3 align-items-start']) }}>
         <div class="{{ $nav->sidebarCols }}">
-            <div @class(['nova-vtabs-card', 'nova-vtabs-sticky' => $nav->sticky])>
+            <div @class(['gamino-vtabs-card', 'gamino-vtabs-sticky' => $nav->sticky])>
                 @if ($nav->title || $nav->subtitle)
-                    <div class="nova-vtabs-header">
+                    <div class="gamino-vtabs-header">
                         @if ($nav->title)
                             <div class="d-flex align-items-center gap-2 fw-semibold small text-body">
                                 @if ($nav->icon)
@@ -70,7 +70,7 @@
                     </div>
                 @endif
 
-                <nav class="nova-vtabs-list" aria-label="Section tabs">
+                <nav class="gamino-vtabs-list" aria-label="Section tabs">
                     @foreach ($items as $item)
                         @php
                             $isActive = $item->isActive();
@@ -81,25 +81,25 @@
                             href="{{ $item->resolvedUrl() }}"
                             @if ($item->target && ! $item->isDisabled) target="{{ $item->target }}" @endif
                             @class([
-                                'nova-vtabs-item',
+                                'gamino-vtabs-item',
                                 'is-active' => $isActive,
                                 'is-disabled' => $item->isDisabled,
                             ])
                             @if ($item->isDisabled) aria-disabled="true" tabindex="-1" @endif
                         >
                             @if ($item->icon)
-                                <i class="bi {{ $item->icon }} nova-vtabs-icon"></i>
+                                <i class="bi {{ $item->icon }} gamino-vtabs-icon"></i>
                             @endif
 
                             <span class="flex-grow-1 overflow-hidden">
-                                <span class="d-block text-truncate nova-vtabs-label">{{ $item->resolvedLabel() }}</span>
+                                <span class="d-block text-truncate gamino-vtabs-label">{{ $item->resolvedLabel() }}</span>
                                 @if ($desc)
-                                    <span class="d-block text-truncate nova-vtabs-desc">{{ $desc }}</span>
+                                    <span class="d-block text-truncate gamino-vtabs-desc">{{ $desc }}</span>
                                 @endif
                             </span>
 
                             @if ($badgeVal !== null)
-                                <span class="nova-tabs-badge nova-tabs-badge-{{ $item->badgeVariant }}">{{ $badgeVal }}</span>
+                                <span class="gamino-tabs-badge gamino-tabs-badge-{{ $item->badgeVariant }}">{{ $badgeVal }}</span>
                             @endif
                         </a>
                     @endforeach

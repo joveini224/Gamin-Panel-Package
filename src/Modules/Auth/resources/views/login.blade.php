@@ -19,10 +19,10 @@
         <script>
           document.addEventListener('DOMContentLoaded', () => {
             @if (request('logged_out'))
-              window.NovaApp?.toast(@json(__('auth::login.logged_out')), 'info');
+              window.GaminoApp?.toast(@json(__('auth::login.logged_out')), 'info');
             @endif
             @if ($errors->any())
-              window.NovaApp?.toast(@json($errors->first()), 'danger');
+              window.GaminoApp?.toast(@json($errors->first()), 'danger');
             @endif
           });
         </script>

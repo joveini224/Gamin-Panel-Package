@@ -1,0 +1,27 @@
+<?php
+
+namespace Modules\{{MODULE}}\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class {{ENTITY}} extends Model
+{
+    protected $table = '{{TABLE}}';
+
+    /**
+     * @var array<int, string>
+     */
+    protected $fillable = [
+{{FILLABLE}}
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+{{CASTS}}
+        ];
+    }
+}

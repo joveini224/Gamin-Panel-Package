@@ -1,0 +1,97 @@
+<?php
+
+namespace Modules\{{MODULE}}\Http\Controllers;
+
+use Illuminate\Routing\Controller;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Gamino\Panel\Modules\Core\Navigation\BreadcrumbManager;
+use Modules\{{MODULE}}\DataTables\{{ENTITY_PLURAL}}Table;
+use Modules\{{MODULE}}\Http\Requests\Store{{ENTITY}}Request;
+use Modules\{{MODULE}}\Http\Requests\Update{{ENTITY}}Request;
+use Modules\{{MODULE}}\Models\{{ENTITY}};
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+class {{ENTITY_PLURAL}}Controller extends Controller
+{
+    public function index(Request $request, {{ENTITY_PLURAL}}Table $table): View|StreamedResponse|Response
+    {
+        if ($export = $table->handleExportIfRequested($request)) {
+            return $export;
+        }
+
+        return view('{{VIEW_PREFIX}}.index', [
+            'table' => $table,
+        ]);
+    }
+
+    public function create(BreadcrumbManager $breadcrumbs): View
+    {
+        $breadcrumbs->push(__('{{LANG_PREFIX}}.create_title'));
+
+        return view('{{VIEW_PREFIX}}.create');
+    }
+
+    public function store(Store{{ENTITY}}Request $request): RedirectResponse
+    {
+        {{ENTITY}}::query()->create($request->validated());
+
+        return redirect()
+            ->route('{{ROUTE_PREFIX}}.index')
+            ->with('success', __('{{LANG_PREFIX}}.messages.created'));
+    }
+
+    public function show({{ENTITY}} ${{ENTITY_VAR}}, BreadcrumbManager $breadcrumbs): View
+    {
+        $breadcrumbs->push('#'.${{ENTITY_VAR}}->getKey());
+
+        return view('{{VIEW_PREFIX}}.show', [
+            '{{ENTITY_VAR}}' => ${{ENTITY_VAR}},
+        ]);
+    }
+
+    public function edit({{ENTITY}} ${{ENTITY_VAR}}, BreadcrumbManager $breadcrumbs): View
+    {
+        $breadcrumbs->push('#'.${{ENTITY_VAR}}->getKey(), route('{{ROUTE_PREFIX}}.show', ${{ENTITY_VAR}}));
+        $breadcrumbs->push(__('{{LANG_PREFIX}}.edit_title'));
+
+        return view('{{VIEW_PREFIX}}.edit', [
+            '{{ENTITY_VAR}}' => ${{ENTITY_VAR}},
+        ]);
+    }
+
+    public function update(Update{{ENTITY}}Request $request, {{ENTITY}} ${{ENTITY_VAR}}): RedirectResponse
+    {
+        ${{ENTITY_VAR}}->update($request->validated());
+
+        return redirect()
+            ->route('{{ROUTE_PREFIX}}.index')
+            ->with('success', __('{{LANG_PREFIX}}.messages.updated'));
+    }
+
+    public function destroy({{ENTITY}} ${{ENTITY_VAR}}): RedirectResponse
+    {
+        ${{ENTITY_VAR}}->delete();
+
+        return redirect()
+            ->route('{{ROUTE_PREFIX}}.index')
+            ->with('success', __('{{LANG_PREFIX}}.messages.deleted'));
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        $ids = collect((array) $request->input('ids', []))
+            ->map(static fn (mixed $id): int => (int) $id)
+            ->filter(static fn (int $id): bool => $id > 0)
+            ->values()
+            ->all();
+
+        $deleted = $ids !== [] ? {{ENTITY}}::query()->whereIn('id', $ids)->delete() : 0;
+
+        return redirect()
+            ->route('{{ROUTE_PREFIX}}.index')
+            ->with('success', __('{{LANG_PREFIX}}.messages.bulk_deleted', ['count' => $deleted]));
+    }
+}

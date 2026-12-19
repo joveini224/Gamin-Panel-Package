@@ -1,0 +1,33 @@
+<?php
+
+namespace Modules\{{MODULE}}\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class {{REQUEST_CLASS}} extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user() !== null;
+    }
+
+    /**
+     * @return array<string, array<int, mixed>>
+     */
+    public function rules(): array
+    {
+        return [
+{{RULES}}
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+{{ATTRIBUTES}}
+        ];
+    }
+}

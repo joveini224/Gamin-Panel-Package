@@ -1,0 +1,45 @@
+<?php
+
+return [
+    'required' => 'وارد کردن :attribute الزامی است.',
+    'accepted' => 'پذیرفتن :attribute الزامی است.',
+    'boolean' => 'مقدار :attribute باید صحیح یا غلط باشد.',
+    'string' => ':attribute باید یک رشته متنی باشد.',
+    'numeric' => ':attribute باید یک مقدار عددی باشد.',
+    'integer' => ':attribute باید یک عدد صحیح باشد.',
+    'email' => 'فرمت :attribute معتبر نیست.',
+    'url' => 'آدرس :attribute معتبر نیست.',
+    'alpha' => ':attribute فقط می‌تواند شامل حروف باشد.',
+    'alpha_num' => ':attribute فقط می‌تواند شامل حروف و اعداد باشد.',
+    'alpha_dash' => ':attribute فقط می‌تواند شامل حروف، اعداد، خط تیره و زیرخط باشد.',
+    'regex' => 'فرمت :attribute معتبر نیست.',
+    'confirmed' => 'تکرار :attribute مطابقت ندارد.',
+    'same' => ':attribute و :other باید یکسان باشند.',
+    'different' => ':attribute و :other باید متفاوت باشند.',
+    'in' => 'مقدار انتخاب‌شده برای :attribute معتبر نیست.',
+    'not_in' => 'مقدار انتخاب‌شده برای :attribute مجاز نیست.',
+    'digits' => ':attribute باید دقیقاً :digits رقم باشد.',
+    'digits_between' => ':attribute باید بین :min تا :max رقم باشد.',
+    'image' => ':attribute باید یک فایل تصویری معتبر باشد.',
+    'mimes' => 'فرمت :attribute باید یکی از :values باشد.',
+    'min' => [
+        'numeric' => ':attribute نباید کمتر از :min باشد.',
+        'string' => ':attribute باید حداقل :min کاراکتر باشد.',
+        'file' => 'حجم :attribute نباید کمتر از :min کیلوبایت باشد.',
+    ],
+    'max' => [
+        'numeric' => ':attribute نباید بیشتر از :max باشد.',
+        'string' => ':attribute نباید بیشتر از :max کاراکتر باشد.',
+        'file' => 'حجم :attribute نباید بیشتر از :max کیلوبایت باشد.',
+    ],
+    'between' => [
+        'numeric' => ':attribute باید بین :min تا :max باشد.',
+        'string' => ':attribute باید بین :min تا :max کاراکتر باشد.',
+        'file' => 'حجم :attribute باید بین :min تا :max کیلوبایت باشد.',
+    ],
+    'size' => [
+        'numeric' => ':attribute باید برابر با :size باشد.',
+        'string' => ':attribute باید دقیقاً :size کاراکتر باشد.',
+        'file' => 'حجم :attribute باید برابر با :size کیلوبایت باشد.',
+    ],
+];

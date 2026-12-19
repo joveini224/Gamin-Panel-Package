@@ -1,0 +1,38 @@
+@extends('core::layouts.admin')
+
+@section('title', __('{{LANG_PREFIX}}.show_title'))
+@section('page_id', '{{ROUTE_PREFIX}}ShowPage')
+
+@section('content')
+  <x-core::ui.page-header
+    :title="__('{{LANG_PREFIX}}.show_title')"
+    :subtitle="__('{{LANG_PREFIX}}.show_subtitle')"
+  >
+    <x-slot:actions>
+      <x-core::ui.button
+        :href="route('{{ROUTE_PREFIX}}.edit', ${{ENTITY_VAR}})"
+        variant="primary"
+        size="sm"
+        icon="bi-pencil-square"
+        :label="__('core::datatable.edit')"
+      />
+      <x-core::ui.button
+        :href="route('{{ROUTE_PREFIX}}.index')"
+        variant="light-subtle-border"
+        size="sm"
+        icon="bi-arrow-right"
+        :icon-flip="true"
+        :label="__('{{LANG_PREFIX}}.back_to_list')"
+      />
+    </x-slot:actions>
+  </x-core::ui.page-header>
+
+  <x-core::detail.section :title="__('{{LANG_PREFIX}}.show_title')" icon="bi-card-text">
+{{DETAIL_FIELDS}}
+    <x-core::detail.field
+      :label="__('{{LANG_PREFIX}}.fields.created_at')"
+      type="date"
+      :value="${{ENTITY_VAR}}->created_at"
+    />
+  </x-core::detail.section>
+@endsection

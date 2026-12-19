@@ -1,0 +1,31 @@
+<?php
+
+namespace Modules\{{MODULE}}\Support;
+
+use Gamino\Panel\Modules\Core\Navigation\TabItem;
+use Gamino\Panel\Modules\Core\Navigation\TabNav;
+use Modules\{{MODULE}}\Models\{{ENTITY}};
+
+class {{ENTITY}}Tabs
+{
+    public static function for({{ENTITY}} ${{ENTITY_VAR}}): TabNav
+    {
+        return TabNav::make([
+            TabItem::make('show', '{{LANG_PREFIX}}.show_title')
+                ->icon('bi-eye')
+                ->route('{{ROUTE_PREFIX}}.show', ['{{ENTITY_VAR}}' => ${{ENTITY_VAR}}])
+                ->active('{{ROUTE_PREFIX}}.show')
+                ->permission('{{ROUTE_PREFIX}}.view')
+                ->order(10),
+
+            TabItem::make('edit', '{{LANG_PREFIX}}.edit_title')
+                ->icon('bi-pencil-square')
+                ->route('{{ROUTE_PREFIX}}.edit', ['{{ENTITY_VAR}}' => ${{ENTITY_VAR}}])
+                ->active('{{ROUTE_PREFIX}}.edit')
+                ->permission('{{ROUTE_PREFIX}}.update')
+                ->order(20),
+        ])
+            ->title((string) (${{ENTITY_VAR}}->name ?? ${{ENTITY_VAR}}->title ?? '#'.${{ENTITY_VAR}}->getKey()))
+            ->icon('{{ICON}}');
+    }
+}

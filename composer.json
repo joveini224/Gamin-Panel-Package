@@ -1,0 +1,50 @@
+{
+    "name": "gamino/panel",
+    "description": "Modular Laravel Admin Panel package with DataTable, TabNav, Media Manager, Menus, Users/Roles, Value Encoding, and CRUD/Module scaffolding.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "admin-panel",
+        "modular",
+        "datatable",
+        "media-manager",
+        "gamino"
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "nwidart/laravel-modules": "^11.0|^12.0|^13.0",
+        "spatie/laravel-permission": "^6.0|^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Gamino\\Panel\\": "src/",
+            "Gamino\\Panel\\Modules\\Core\\": "src/Modules/Core/app/",
+            "Gamino\\Panel\\Modules\\Core\\Database\\Seeders\\": "src/Modules/Core/database/seeders/",
+            "Gamino\\Panel\\Modules\\Auth\\": "src/Modules/Auth/app/",
+            "Gamino\\Panel\\Modules\\Auth\\Database\\Seeders\\": "src/Modules/Auth/database/seeders/",
+            "Gamino\\Panel\\Modules\\Dashboard\\": "src/Modules/Dashboard/app/",
+            "Gamino\\Panel\\Modules\\Dashboard\\Database\\Seeders\\": "src/Modules/Dashboard/database/seeders/",
+            "Gamino\\Panel\\Modules\\Media\\": "src/Modules/Media/app/",
+            "Gamino\\Panel\\Modules\\Media\\Database\\Seeders\\": "src/Modules/Media/database/seeders/",
+            "Gamino\\Panel\\Modules\\Users\\": "src/Modules/Users/app/",
+            "Gamino\\Panel\\Modules\\Users\\Database\\Seeders\\": "src/Modules/Users/database/seeders/",
+            "Gamino\\Panel\\Modules\\Menus\\": "src/Modules/Menus/app/",
+            "Gamino\\Panel\\Modules\\Menus\\Database\\Seeders\\": "src/Modules/Menus/database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Gamino\\Panel\\PanelServiceProvider"
+            ],
+            "aliases": {
+                "Panel": "Gamino\\Panel\\Facades\\Panel",
+                "ValueCodec": "Gamino\\Panel\\Modules\\Core\\Facades\\ValueCodec"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

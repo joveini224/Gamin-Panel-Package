@@ -1,0 +1,38 @@
+<?php
+
+namespace Modules\{{MODULE}}\Providers;
+
+use Gamino\Panel\Modules\Core\Navigation\MenuItem;
+use Gamino\Panel\Modules\Core\Navigation\MenuRegistry;
+use Nwidart\Modules\Support\ModuleServiceProvider;
+
+class {{MODULE}}ServiceProvider extends ModuleServiceProvider
+{
+    protected string $name = '{{MODULE}}';
+
+    protected string $nameLower = '{{MODULE_LOWER}}';
+
+    /**
+     * @var array<int, class-string>
+     */
+    protected array $providers = [
+        EventServiceProvider::class,
+        RouteServiceProvider::class,
+    ];
+
+    public function boot(): void
+    {
+        parent::boot();
+
+        $this->registerPanelNavigation();
+    }
+
+    protected function registerPanelNavigation(): void
+    {
+        $this->app->make(MenuRegistry::class)->add(
+            MenuItem::make('{{MODULE_LOWER}}', '{{MODULE_LOWER}}::common.menu_title')
+                ->icon('{{ICON}}')
+                ->order(40)
+        );
+    }
+}

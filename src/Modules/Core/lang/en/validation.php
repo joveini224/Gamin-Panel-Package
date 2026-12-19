@@ -1,0 +1,45 @@
+<?php
+
+return [
+    'required' => 'The :attribute field is required.',
+    'accepted' => 'The :attribute field must be accepted.',
+    'boolean' => 'The :attribute field must be true or false.',
+    'string' => 'The :attribute field must be a string.',
+    'numeric' => 'The :attribute field must be a number.',
+    'integer' => 'The :attribute field must be an integer.',
+    'email' => 'The :attribute field must be a valid email address.',
+    'url' => 'The :attribute field must be a valid URL.',
+    'alpha' => 'The :attribute field must only contain letters.',
+    'alpha_num' => 'The :attribute field must only contain letters and numbers.',
+    'alpha_dash' => 'The :attribute field must only contain letters, numbers, dashes, and underscores.',
+    'regex' => 'The :attribute field format is invalid.',
+    'confirmed' => 'The :attribute field confirmation does not match.',
+    'same' => 'The :attribute field must match :other.',
+    'different' => 'The :attribute field and :other must be different.',
+    'in' => 'The selected :attribute is invalid.',
+    'not_in' => 'The selected :attribute is invalid.',
+    'digits' => 'The :attribute field must be :digits digits.',
+    'digits_between' => 'The :attribute field must be between :min and :max digits.',
+    'image' => 'The :attribute field must be an image.',
+    'mimes' => 'The :attribute field must be a file of type: :values.',
+    'min' => [
+        'numeric' => 'The :attribute field must be at least :min.',
+        'string' => 'The :attribute field must be at least :min characters.',
+        'file' => 'The :attribute field must be at least :min kilobytes.',
+    ],
+    'max' => [
+        'numeric' => 'The :attribute field must not be greater than :max.',
+        'string' => 'The :attribute field must not be greater than :max characters.',
+        'file' => 'The :attribute field must not be greater than :max kilobytes.',
+    ],
+    'between' => [
+        'numeric' => 'The :attribute field must be between :min and :max.',
+        'string' => 'The :attribute field must be between :min and :max characters.',
+        'file' => 'The :attribute field must be between :min and :max kilobytes.',
+    ],
+    'size' => [
+        'numeric' => 'The :attribute field must be :size.',
+        'string' => 'The :attribute field must be :size characters.',
+        'file' => 'The :attribute field must be :size kilobytes.',
+    ],
+];

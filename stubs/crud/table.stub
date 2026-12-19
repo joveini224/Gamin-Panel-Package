@@ -1,0 +1,63 @@
+<?php
+
+namespace Modules\{{MODULE}}\DataTables;
+
+use Illuminate\Database\Eloquent\Builder;
+use Gamino\Panel\Modules\Core\DataTable\Action;
+use Gamino\Panel\Modules\Core\DataTable\BulkAction;
+use Gamino\Panel\Modules\Core\DataTable\Column;
+use Gamino\Panel\Modules\Core\DataTable\DataTable;
+use Modules\{{MODULE}}\Models\{{ENTITY}};
+
+class {{ENTITY_PLURAL}}Table extends DataTable
+{
+    protected ?string $exportTitle = '{{ROUTE_PREFIX}}-list';
+
+    public function query(): Builder
+    {
+        return {{ENTITY}}::query();
+    }
+
+    public function columns(): array
+    {
+        return [
+            Column::make('id', '#')
+                ->sortable()
+                ->ltr()
+                ->align('center'),
+{{TABLE_COLUMNS}}
+            Column::date('created_at', __('{{LANG_PREFIX}}.fields.created_at'))
+                ->sortable(),
+        ];
+    }
+
+    public function headerActions(): array
+    {
+        return [
+            Action::create(route('{{ROUTE_PREFIX}}.create'), __('{{LANG_PREFIX}}.actions.create'))
+                ->permission('{{ROUTE_PREFIX}}.create'),
+        ];
+    }
+
+    public function rowActions(): array
+    {
+        return [
+            Action::view(fn ({{ENTITY}} ${{ENTITY_VAR}}): string => route('{{ROUTE_PREFIX}}.show', ${{ENTITY_VAR}}))
+                ->permission('{{ROUTE_PREFIX}}.view'),
+
+            Action::edit(fn ({{ENTITY}} ${{ENTITY_VAR}}): string => route('{{ROUTE_PREFIX}}.edit', ${{ENTITY_VAR}}))
+                ->permission('{{ROUTE_PREFIX}}.update'),
+
+            Action::delete(fn ({{ENTITY}} ${{ENTITY_VAR}}): string => route('{{ROUTE_PREFIX}}.destroy', ${{ENTITY_VAR}}))
+                ->permission('{{ROUTE_PREFIX}}.delete'),
+        ];
+    }
+
+    public function bulkActions(): array
+    {
+        return [
+            BulkAction::delete(route('{{ROUTE_PREFIX}}.bulk-destroy'))
+                ->permission('{{ROUTE_PREFIX}}.delete'),
+        ];
+    }
+}

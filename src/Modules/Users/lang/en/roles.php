@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'page_title' => 'Roles & Permissions',
+    'heading' => 'Roles & Permissions',
+    'subtitle' => 'Manage user roles and granular permissions powered by Spatie Permission.',
+    'create_title' => 'Create New Role',
+    'create_subtitle' => 'Define a role name and select allowed permissions.',
+    'edit_title' => 'Edit Role',
+    'edit_subtitle' => 'Update role name and assigned permissions.',
+    'show_title' => 'Role Details',
+    'show_subtitle' => 'Overview of role metadata and attached permissions.',
+    'permissions_title' => 'Role Permissions',
+    'permissions_subtitle' => 'Configure and manage permissions assigned to this role.',
+    'tabs' => [
+        'details' => 'Details',
+        'details_desc' => 'Overview & permissions',
+        'edit' => 'Edit Role',
+        'edit_desc' => 'Update role name & settings',
+        'permissions' => 'Permissions',
+        'permissions_desc' => 'Manage role permissions',
+    ],
+    'back_to_list' => 'Back to Roles List',
+    'fields' => [
+        'name' => 'Role Name',
+        'guard_name' => 'Guard',
+        'permissions' => 'Permissions',
+        'permissions_count' => 'Permissions',
+        'users_count' => 'Users',
+        'created_at' => 'Created At',
+    ],
+    'actions' => [
+        'create' => 'Add Role',
+        'save' => 'Create Role',
+        'update' => 'Save Changes',
+        'save_permissions' => 'Save Permissions',
+    ],
+    'confirm_delete' => 'Are you sure you want to delete role ":name"?',
+    'messages' => [
+        'created' => 'Role created successfully.',
+        'updated' => 'Role updated successfully.',
+        'permissions_updated' => 'Role permissions updated successfully.',
+        'deleted' => 'Role deleted successfully.',
+        'bulk_deleted' => ':count roles deleted successfully.',
+        'cannot_delete_protected' => 'The protected super-admin role cannot be deleted.',
+    ],
+];

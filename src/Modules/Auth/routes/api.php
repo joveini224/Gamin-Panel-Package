@@ -1,0 +1,3 @@
+<?php
+
+// Auth API routes

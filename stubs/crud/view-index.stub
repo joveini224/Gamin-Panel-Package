@@ -1,0 +1,13 @@
+@extends('core::layouts.admin')
+
+@section('title', __('{{LANG_PREFIX}}.page_title'))
+@section('page_id', '{{ROUTE_PREFIX}}IndexPage')
+
+@section('content')
+  <x-core::ui.page-header
+    :title="__('{{LANG_PREFIX}}.heading')"
+    :subtitle="__('{{LANG_PREFIX}}.subtitle')"
+  />
+
+  <x-core::datatable.view :table="$table" />
+@endsection

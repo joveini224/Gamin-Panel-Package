@@ -1,0 +1,8 @@
+<?php
+
+use Gamino\Panel\Support\Panel;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware([...Panel::middleware(), 'auth'])->prefix(Panel::prefix())->group(function (): void {
+    // Module routes are appended here by `php artisan panel:make-crud {{MODULE}} <Entity>`
+});

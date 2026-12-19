@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'page_title' => 'نقش‌ها و دسترسی‌ها',
+    'heading' => 'نقش‌ها و دسترسی‌ها',
+    'subtitle' => 'مدیریت نقش‌های کاربری و تعیین سطوح دسترسی با Spatie Permission.',
+    'create_title' => 'ایجاد نقش جدید',
+    'create_subtitle' => 'نام نقش را وارد کنید و دسترسی‌های مجاز را انتخاب نمایید.',
+    'edit_title' => 'ویرایش نقش',
+    'edit_subtitle' => 'تغییر نام و دسترسی‌های نقش انتخاب‌شده.',
+    'show_title' => 'جزئیات نقش',
+    'show_subtitle' => 'مشاهده اطلاعات نقش و لیست دسترسی‌های متصل به آن.',
+    'permissions_title' => 'دسترسی‌های نقش',
+    'permissions_subtitle' => 'تعیین و ویرایش دسترسی‌های مجاز برای این نقش.',
+    'tabs' => [
+        'details' => 'جزئیات',
+        'details_desc' => 'مشاهده اطلاعات و دسترسی‌ها',
+        'edit' => 'ویرایش نقش',
+        'edit_desc' => 'تغییر نام و مشخصات نقش',
+        'permissions' => 'دسترسی‌ها',
+        'permissions_desc' => 'مدیریت دسترسی‌های نقش',
+    ],
+    'back_to_list' => 'بازگشت به لیست نقش‌ها',
+    'fields' => [
+        'name' => 'نام نقش',
+        'guard_name' => 'گارد (Guard)',
+        'permissions' => 'دسترسی‌ها',
+        'permissions_count' => 'تعداد دسترسی‌ها',
+        'users_count' => 'تعداد کاربران',
+        'created_at' => 'تاریخ ایجاد',
+    ],
+    'actions' => [
+        'create' => 'افزودن نقش',
+        'save' => 'ثبت نقش',
+        'update' => 'ذخیره تغییرات',
+        'save_permissions' => 'ذخیره دسترسی‌ها',
+    ],
+    'confirm_delete' => 'آیا از حذف نقش «:name» مطمئن هستید؟',
+    'messages' => [
+        'created' => 'نقش جدید با موفقیت ایجاد شد.',
+        'updated' => 'نقش با موفقیت بروزرسانی شد.',
+        'permissions_updated' => 'دسترسی‌های نقش با موفقیت ذخیره شد.',
+        'deleted' => 'نقش با موفقیت حذف شد.',
+        'bulk_deleted' => ':count نقش با موفقیت حذف شد.',
+        'cannot_delete_protected' => 'امکان حذف نقش سیستمی super-admin وجود ندارد.',
+    ],
+];

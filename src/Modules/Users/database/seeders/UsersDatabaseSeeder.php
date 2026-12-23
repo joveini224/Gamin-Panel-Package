@@ -32,6 +32,9 @@ class UsersDatabaseSeeder extends Seeder
         'menus.create',
         'menus.update',
         'menus.delete',
+        'settings.manage',
+        'activity_logs.view',
+        'activity_logs.delete',
     ];
 
     public function run(): void

@@ -151,6 +151,10 @@ class Media extends BaseModel
             return rtrim($cdnUrl, '/').'/'.$relativePath;
         }
 
+        if ($this->disk === 'public') {
+            return asset('storage/'.$relativePath);
+        }
+
         $disk = Storage::disk($this->disk);
 
         if (method_exists($disk, 'url')) {

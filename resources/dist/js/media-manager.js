@@ -156,8 +156,9 @@
     const byId = new Map();
 
     folders.forEach((f) => {
-      byId.set(Number(f.id), f);
-      const pid = f.parent_id ? Number(f.parent_id) : 0;
+      const id = String(f.id);
+      byId.set(id, f);
+      const pid = f.parent_id ? String(f.parent_id) : "";
       if (!byParent.has(pid)) byParent.set(pid, []);
       byParent.get(pid).push(f);
     });
@@ -166,7 +167,7 @@
     function walk(parentId, depth, visited = new Set()) {
       const children = byParent.get(parentId) || [];
       children.forEach((folder) => {
-        const id = Number(folder.id);
+        const id = String(folder.id);
         if (visited.has(id)) return;
         visited.add(id);
         flattened.push({ ...folder, depth });
@@ -174,11 +175,11 @@
       });
     }
 
-    walk(0, 0);
+    walk("", 0);
 
     // Include any orphaned folders whose parent wasn't in the set
     folders.forEach((f) => {
-      if (!flattened.some((item) => Number(item.id) === Number(f.id))) {
+      if (!flattened.some((item) => String(item.id) === String(f.id))) {
         flattened.push({ ...f, depth: 0 });
       }
     });
@@ -262,12 +263,12 @@
         breadcrumbEl.innerHTML = "";
       } else {
         const trail = [];
-        let cursor = byId.get(Number(currentVal));
+        let cursor = byId.get(String(currentVal));
         const guard = new Set();
-        while (cursor && !guard.has(cursor.id)) {
-          guard.add(cursor.id);
+        while (cursor && !guard.has(String(cursor.id))) {
+          guard.add(String(cursor.id));
           trail.unshift(cursor);
-          cursor = cursor.parent_id ? byId.get(Number(cursor.parent_id)) : null;
+          cursor = cursor.parent_id ? byId.get(String(cursor.parent_id)) : null;
         }
 
         const crumbs = [
@@ -373,7 +374,8 @@
 
     grid.innerHTML = currentItems
       .map((item) => {
-        const isSelected = selectedMap.has(item.id);
+        const itemId = String(item.id);
+        const isSelected = selectedMap.has(itemId);
         const safeName = escapeHtml(item.original_name);
         const safeAlt = escapeHtml(item.alt || item.original_name || "");
         const preview = item.is_image
@@ -408,8 +410,8 @@
 
     grid.querySelectorAll("[data-media-card-id]").forEach((card) => {
       card.addEventListener("click", () => {
-        const id = Number(card.getAttribute("data-media-card-id"));
-        const item = currentItems.find((i) => i.id === id);
+        const id = String(card.getAttribute("data-media-card-id") || "");
+        const item = currentItems.find((i) => String(i.id) === id);
         if (!item) return;
 
         if (!currentOptions.multiple) {
@@ -429,7 +431,7 @@
     grid.querySelectorAll("[data-media-delete-id]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const id = Number(btn.getAttribute("data-media-delete-id"));
+        const id = String(btn.getAttribute("data-media-delete-id") || "");
         const name = btn.getAttribute("data-media-delete-name") || "";
         if (id) {
           deleteMediaFromModal(id, name);
@@ -477,7 +479,7 @@
       // ignore
     }
 
-    selectedMap.delete(Number(mediaId));
+    selectedMap.delete(String(mediaId));
     updateConfirmButton();
 
     const nextPage = currentItems.length <= 1 && currentState.page > 1 ? currentState.page - 1 : currentState.page;
@@ -492,7 +494,7 @@
     clearAlert();
     const payload = {
       name: name.trim(),
-      parent_id: currentState.folderId ? Number(currentState.folderId) : null,
+      parent_id: currentState.folderId ? currentState.folderId : null,
     };
 
     const response = await fetch(endpoint, {
@@ -570,16 +572,16 @@
     if (String(folderId) === String(currentState.folderId)) {
       nextFolderId = "";
     } else if (currentState.folderId) {
-      const byId = new Map(currentFolders.map((f) => [Number(f.id), f]));
-      let cursor = byId.get(Number(currentState.folderId));
+      const byId = new Map(currentFolders.map((f) => [String(f.id), f]));
+      let cursor = byId.get(String(currentState.folderId));
       const guard = new Set();
-      while (cursor && !guard.has(cursor.id)) {
-        guard.add(cursor.id);
+      while (cursor && !guard.has(String(cursor.id))) {
+        guard.add(String(cursor.id));
         if (String(cursor.parent_id) === String(folderId)) {
           nextFolderId = "";
           break;
         }
-        cursor = cursor.parent_id ? byId.get(Number(cursor.parent_id)) : null;
+        cursor = cursor.parent_id ? byId.get(String(cursor.parent_id)) : null;
       }
     }
 
@@ -1036,23 +1038,100 @@
 
     // Picker bindings
     document.querySelectorAll("[data-media-picker]").forEach((picker) => {
+      const isMultiple = picker.dataset.multiple === "true";
       const input = picker.querySelector("[data-media-picker-input]");
       const thumbBox = picker.querySelector("[data-media-picker-thumb]");
       const labelEl = picker.querySelector("[data-media-picker-label]");
+      const galleryEl = picker.querySelector("[data-media-picker-gallery]");
+      const emptyEl = picker.querySelector("[data-media-picker-empty]");
+      const countEl = picker.querySelector("[data-media-picker-count]");
       const openBtn = picker.querySelector("[data-media-picker-open]");
       const clearBtn = picker.querySelector("[data-media-picker-clear]");
+
+      let galleryItems = [];
+      if (isMultiple && picker.dataset.initialItems) {
+        try {
+          const parsed = JSON.parse(picker.dataset.initialItems);
+          if (Array.isArray(parsed)) galleryItems = parsed;
+        } catch {
+          galleryItems = [];
+        }
+      }
+
+      function renderGallery() {
+        if (!isMultiple || !galleryEl) return;
+
+        input.value = galleryItems.map((f) => String(f.id)).join(",");
+        const hasItems = galleryItems.length > 0;
+
+        galleryEl.classList.toggle("d-none", !hasItems);
+        emptyEl?.classList.toggle("d-none", hasItems);
+        clearBtn?.classList.toggle("d-none", !hasItems);
+
+        if (countEl) {
+          countEl.textContent = String(galleryItems.length);
+          countEl.classList.toggle("d-none", !hasItems);
+        }
+
+        galleryEl.innerHTML = galleryItems
+          .map((item) => {
+            const safeId = escapeHtml(String(item.id));
+            const safeName = escapeHtml(item.original_name || "");
+            const thumb = item.is_image
+              ? `<img src="${escapeHtml(item.thumb_url || item.url)}" alt="${safeName}" class="w-100 h-100 object-fit-cover" />`
+              : `<div class="w-100 h-100 d-flex align-items-center justify-content-center text-secondary"><i class="bi bi-file-earmark fs-4"></i></div>`;
+
+            return `
+              <div class="col-4" data-gallery-tile="${safeId}">
+                <div class="position-relative border rounded-2 bg-body overflow-hidden" style="aspect-ratio: 1 / 1;" title="${safeName}">
+                  ${thumb}
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1 p-0 d-inline-flex align-items-center justify-content-center rounded-circle shadow-sm"
+                    style="width: 22px; height: 22px; font-size: 0.7rem;"
+                    data-gallery-remove="${safeId}"
+                  >
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      if (isMultiple && galleryEl) {
+        galleryEl.addEventListener("click", (e) => {
+          const removeBtn = e.target.closest("[data-gallery-remove]");
+          if (!removeBtn) return;
+          const targetId = String(removeBtn.getAttribute("data-gallery-remove") || "");
+          galleryItems = galleryItems.filter((item) => String(item.id) !== targetId);
+          renderGallery();
+        });
+      }
 
       openBtn?.addEventListener("click", () => {
         const cropAttr = picker.dataset.crop;
         const openOpts = {
-          multiple: picker.dataset.multiple === "true",
+          multiple: isMultiple,
           type: picker.dataset.type || "",
           visibility: picker.dataset.visibility || "public",
           accept: picker.dataset.accept || "",
           cropAspectRatio: picker.dataset.cropAspectRatio || "",
           onSelect(files) {
             if (!files.length) return;
-            input.value = picker.dataset.multiple === "true" ? files.map((f) => f.id).join(",") : String(files[0].id);
+
+            if (isMultiple) {
+              files.forEach((f) => {
+                const fid = String(f.id);
+                if (!galleryItems.some((existing) => String(existing.id) === fid)) {
+                  galleryItems.push(f);
+                }
+              });
+              renderGallery();
+              return;
+            }
+
+            input.value = String(files[0].id);
             const first = files[0];
 
             if (thumbBox) {
@@ -1063,7 +1142,7 @@
 
             if (labelEl) {
               labelEl.classList.remove("text-muted");
-              labelEl.textContent = files.length > 1 ? `${first.original_name} (+${files.length - 1})` : first.original_name;
+              labelEl.textContent = first.original_name;
             }
 
             clearBtn?.classList.remove("d-none");
@@ -1080,6 +1159,12 @@
       });
 
       clearBtn?.addEventListener("click", () => {
+        if (isMultiple) {
+          galleryItems = [];
+          renderGallery();
+          return;
+        }
+
         input.value = "";
         if (thumbBox) {
           thumbBox.innerHTML = `<i class="bi bi-image fs-4 text-secondary"></i>`;

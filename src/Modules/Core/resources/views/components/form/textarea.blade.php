@@ -8,6 +8,7 @@
     'placeholderEn' => null,
     'rows' => 3,
     'ltr' => false,
+    'dir' => null,
     'required' => false,
     'showRequiredIndicator' => false,
     'hint' => null,
@@ -28,6 +29,7 @@
     $hasError = $bag?->has($errorKey) ?? false;
     $errorMessage = $bag?->first($errorKey);
     $resolvedValue = $preserveOld ? old($errorKey, $value) : $value;
+    $resolvedDir = $dir ?? ($ltr ? 'ltr' : (string) config('locales.supported.'.app()->getLocale().'.dir', 'rtl'));
     $resolvedAutocomplete = match (true) {
         $autocomplete === true => 'on',
         is_string($autocomplete) && $autocomplete !== '' && $autocomplete !== 'off' => $autocomplete,
@@ -60,6 +62,7 @@
         id="{{ $fieldId }}"
         name="{{ $name }}"
         rows="{{ $rows }}"
+        dir="{{ $resolvedDir }}"
         autocomplete="{{ $resolvedAutocomplete }}"
         @if ($placeholder) placeholder="{{ $placeholder }}" @endif
         @if ($placeholder && $placeholderEn) data-placeholder-fa="{{ $placeholder }}" data-placeholder-en="{{ $placeholderEn }}" @endif

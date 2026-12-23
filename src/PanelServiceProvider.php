@@ -6,18 +6,29 @@ use Gamino\Panel\Console\Commands\InstallPanelCommand;
 use Gamino\Panel\Console\Commands\MakeAdminCommand;
 use Gamino\Panel\Console\Commands\MakeCrudCommand;
 use Gamino\Panel\Console\Commands\MakeModuleCommand;
+use Gamino\Panel\Modules\Core\Http\Middleware\CheckMaintenanceMode;
 use Gamino\Panel\Modules\Core\Http\Middleware\DecodeEncodedInputs;
+use Gamino\Panel\Modules\Core\Http\Middleware\ProtectWithHoneypot;
 use Gamino\Panel\Modules\Core\Http\Middleware\SetLocale;
 use Gamino\Panel\Modules\Core\Navigation\BreadcrumbManager;
 use Gamino\Panel\Modules\Core\Navigation\MenuItem;
 use Gamino\Panel\Modules\Core\Navigation\MenuRegistry;
+use Gamino\Panel\Modules\Core\Services\NotificationService;
 use Gamino\Panel\Modules\Core\Services\ValueCodec;
+use Gamino\Panel\Modules\Core\Support\SitemapRegistry;
+use Gamino\Panel\Modules\Core\Themes\ThemeManager;
 use Gamino\Panel\Modules\Core\Validation\CoreValidator;
 use Gamino\Panel\Modules\Core\Validation\RequestValidationSchema;
+use Gamino\Panel\Modules\Dashboard\Support\DashboardRegistry;
+use Gamino\Panel\Modules\Dashboard\Support\DashboardStat;
 use Gamino\Panel\Modules\Media\Services\ImageResizer;
 use Gamino\Panel\Modules\Media\Services\MediaService;
 use Gamino\Panel\Modules\Menus\Services\MenuService;
+use Gamino\Panel\Modules\Settings\Services\SettingsService;
+use Gamino\Panel\Modules\Settings\Support\DefaultSettingsRegistrar;
+use Gamino\Panel\Modules\Settings\Support\SettingsRegistry;
 use Gamino\Panel\Support\Panel;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
@@ -41,6 +52,7 @@ class PanelServiceProvider extends ServiceProvider
         'Media' => 'media',
         'Users' => 'users',
         'Menus' => 'menus',
+        'Settings' => 'settings',
     ];
 
     public function register(): void
@@ -48,11 +60,16 @@ class PanelServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(Panel::packagePath('config/panel.php'), 'panel');
         $this->mergeConfigFrom(Panel::packagePath('config/media.php'), 'media');
         $this->mergeConfigFrom(Panel::packagePath('config/locales.php'), 'locales');
+        $this->mergeConfigFrom(Panel::packagePath('config/themes.php'), 'themes');
 
         $this->app->singleton(Panel::class);
         $this->app->singleton(ValueCodec::class);
         $this->app->singleton(RequestValidationSchema::class);
         $this->app->singleton(MenuRegistry::class);
+        $this->app->singleton(ThemeManager::class);
+        $this->app->singleton(DashboardRegistry::class);
+        $this->app->singleton(NotificationService::class);
+        $this->app->singleton(SitemapRegistry::class);
         $this->app->scoped(BreadcrumbManager::class);
 
         if (Panel::moduleEnabled('media')) {
@@ -62,6 +79,11 @@ class PanelServiceProvider extends ServiceProvider
 
         if (Panel::moduleEnabled('menus')) {
             $this->app->singleton(MenuService::class);
+        }
+
+        if (Panel::moduleEnabled('settings')) {
+            $this->app->singleton(SettingsRegistry::class);
+            $this->app->singleton(SettingsService::class);
         }
     }
 
@@ -73,6 +95,9 @@ class PanelServiceProvider extends ServiceProvider
         $this->registerBuiltInModules();
         $this->registerBladeComponents();
         $this->registerSuperAdminGate();
+        $this->registerDefaultSettings();
+        $this->registerThemeViews();
+        $this->registerDashboardDefaults();
         $this->registerNavigation();
         $this->registerPublishing();
         $this->registerCommands();
@@ -86,7 +111,22 @@ class PanelServiceProvider extends ServiceProvider
         $router->prependMiddlewareToGroup('web', DecodeEncodedInputs::class);
         $router->prependMiddlewareToGroup('api', DecodeEncodedInputs::class);
         $router->pushMiddlewareToGroup('web', SetLocale::class);
+        $router->pushMiddlewareToGroup('api', SetLocale::class);
         $router->pushMiddlewareToGroup('web', HandlePrecognitiveRequests::class);
+        $router->pushMiddlewareToGroup('web', CheckMaintenanceMode::class);
+        $router->aliasMiddleware('honeypot', ProtectWithHoneypot::class);
+
+        $kernel = $this->app->make(Kernel::class);
+        if (method_exists($kernel, 'prependMiddlewareToGroup')) {
+            $kernel->prependMiddlewareToGroup('web', DecodeEncodedInputs::class);
+            $kernel->prependMiddlewareToGroup('api', DecodeEncodedInputs::class);
+        }
+        if (method_exists($kernel, 'appendMiddlewareToGroup')) {
+            $kernel->appendMiddlewareToGroup('web', SetLocale::class);
+            $kernel->appendMiddlewareToGroup('api', SetLocale::class);
+            $kernel->appendMiddlewareToGroup('web', HandlePrecognitiveRequests::class);
+            $kernel->appendMiddlewareToGroup('web', CheckMaintenanceMode::class);
+        }
     }
 
     protected function registerValidationAndMacros(): void
@@ -264,8 +304,21 @@ class PanelServiceProvider extends ServiceProvider
         $registry->add(
             MenuItem::make('settings', 'core::common.nav_settings')
                 ->icon('bi-gear')
+                ->active(['settings.*', 'media.*', 'menus.*', 'core.activity-logs.*'])
                 ->order(80)
         );
+
+        if (Panel::moduleEnabled('settings')) {
+            $registry->addChild(
+                'settings',
+                MenuItem::make('general_settings', 'core::common.nav_general_settings')
+                    ->icon('bi-sliders')
+                    ->route('settings.general')
+                    ->active('settings.general*')
+                    ->permission('settings.manage')
+                    ->order(5)
+            );
+        }
 
         if (Panel::moduleEnabled('media')) {
             $registry->addChild(
@@ -291,6 +344,28 @@ class PanelServiceProvider extends ServiceProvider
             );
         }
 
+        if (Panel::moduleEnabled('settings')) {
+            $registry->addChild(
+                'settings',
+                MenuItem::make('themes', 'core::common.nav_themes')
+                    ->icon('bi-palette2')
+                    ->route('settings.themes')
+                    ->active('settings.themes*')
+                    ->permission('settings.manage')
+                    ->order(30)
+            );
+        }
+
+        $registry->addChild(
+            'settings',
+            MenuItem::make('activity_logs', 'core::common.nav_activity_logs')
+                ->icon('bi-clock-history')
+                ->route('core.activity-logs.index')
+                ->active('core.activity-logs.*')
+                ->permission('activity_logs.view')
+                ->order(40)
+        );
+
         if ((bool) config('panel.docs.enabled', true)) {
             $registry->add(
                 MenuItem::make('docs', 'core::common.nav_docs')
@@ -313,6 +388,7 @@ class PanelServiceProvider extends ServiceProvider
             Panel::packagePath('config/panel.php') => config_path('panel.php'),
             Panel::packagePath('config/media.php') => config_path('media.php'),
             Panel::packagePath('config/locales.php') => config_path('locales.php'),
+            Panel::packagePath('config/themes.php') => config_path('themes.php'),
         ], 'panel-config');
 
         $this->publishes([
@@ -348,6 +424,63 @@ class PanelServiceProvider extends ServiceProvider
         $this->publishes([
             Panel::packagePath('stubs') => base_path('stubs/gamino-panel'),
         ], 'panel-stubs');
+    }
+
+    protected function registerDefaultSettings(): void
+    {
+        if (! Panel::moduleEnabled('settings')) {
+            return;
+        }
+
+        DefaultSettingsRegistrar::register($this->app->make(SettingsRegistry::class));
+    }
+
+    protected function registerThemeViews(): void
+    {
+        $this->app->make(ThemeManager::class)->registerViewNamespace();
+    }
+
+    protected function registerDashboardDefaults(): void
+    {
+        if (! Panel::moduleEnabled('dashboard')) {
+            return;
+        }
+
+        $dashboard = $this->app->make(DashboardRegistry::class);
+
+        $dashboard->addStat(
+            DashboardStat::make('total_users', 'dashboard::dashboard.stats.total_users')
+                ->value(static function (): int {
+                    $userModel = Panel::userModel();
+
+                    return (int) $userModel::query()->count();
+                })
+                ->badge('dashboard::dashboard.stats.total_users_badge', 'success')
+                ->icon('bi-people-fill')
+                ->variant('primary')
+                ->route('users.index')
+                ->permission('users.view')
+                ->order(10)
+        );
+
+        $dashboard->addStat(
+            DashboardStat::make('active_modules', 'dashboard::dashboard.stats.active_modules')
+                ->value(static function (): int {
+                    $statusFile = base_path('modules_statuses.json');
+                    if (is_file($statusFile)) {
+                        $decoded = json_decode((string) file_get_contents($statusFile), true);
+                        if (is_array($decoded)) {
+                            return count(array_filter($decoded));
+                        }
+                    }
+
+                    return 0;
+                })
+                ->badge('dashboard::dashboard.stats.active_modules_badge', 'info')
+                ->icon('bi-boxes')
+                ->variant('info')
+                ->order(90)
+        );
     }
 
     protected function registerCommands(): void

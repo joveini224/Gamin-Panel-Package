@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="100%">
+  <rect width="880" height="240" rx="16" fill="#f8fafc" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="700" fill="#1e293b">نقشه کامپوننت‌های آماده Blade در ماژول Core</text>
+
+  <rect x="26" y="56" width="260" height="160" rx="12" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="156" y="84" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700" fill="#4f46e5">UI (x-core::ui.*)</text>
+  <text x="156" y="110" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">page-header · card · table</text>
+  <text x="156" y="132" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">button · badge · alert</text>
+  <text x="156" y="154" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">avatar · stat-card</text>
+  <text x="156" y="176" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">tab-layout · locale-switcher</text>
+  <text x="156" y="198" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">nested-tree</text>
+
+  <rect x="310" y="56" width="260" height="160" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <text x="440" y="84" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700" fill="#047857">Form (x-core::form.*)</text>
+  <text x="440" y="110" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">input · password · textarea</text>
+  <text x="440" y="132" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">select · checkbox · switch · radio</text>
+  <text x="440" y="154" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">rich-text · slug · tags</text>
+  <text x="440" y="176" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">date-picker · icon-picker</text>
+  <text x="440" y="198" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">repeater · seo-fields · honeypot</text>
+
+  <rect x="594" y="56" width="260" height="160" rx="12" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="724" y="84" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700" fill="#0369a1">Detail / SEO / Media</text>
+  <text x="724" y="112" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">x-core::detail.section</text>
+  <text x="724" y="134" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">x-core::detail.field</text>
+  <text x="724" y="156" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">x-core::seo.meta-tags</text>
+  <text x="724" y="178" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">x-media::picker (single/gallery)</text>
+  <text x="724" y="200" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#334155">x-menus::render</text>
+</svg>

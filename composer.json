@@ -31,7 +31,9 @@
             "Gamino\\Panel\\Modules\\Users\\": "src/Modules/Users/app/",
             "Gamino\\Panel\\Modules\\Users\\Database\\Seeders\\": "src/Modules/Users/database/seeders/",
             "Gamino\\Panel\\Modules\\Menus\\": "src/Modules/Menus/app/",
-            "Gamino\\Panel\\Modules\\Menus\\Database\\Seeders\\": "src/Modules/Menus/database/seeders/"
+            "Gamino\\Panel\\Modules\\Menus\\Database\\Seeders\\": "src/Modules/Menus/database/seeders/",
+            "Gamino\\Panel\\Modules\\Settings\\": "src/Modules/Settings/app/",
+            "Gamino\\Panel\\Modules\\Settings\\Database\\Seeders\\": "src/Modules/Settings/database/seeders/"
         }
     },
     "extra": {
@@ -41,7 +43,9 @@
             ],
             "aliases": {
                 "Panel": "Gamino\\Panel\\Facades\\Panel",
-                "ValueCodec": "Gamino\\Panel\\Modules\\Core\\Facades\\ValueCodec"
+                "ValueCodec": "Gamino\\Panel\\Modules\\Core\\Facades\\ValueCodec",
+                "Settings": "Gamino\\Panel\\Modules\\Settings\\Facades\\Settings",
+                "Theme": "Gamino\\Panel\\Modules\\Core\\Facades\\Theme"
             }
         }
     },

@@ -34,6 +34,7 @@ return [
         'users' => true,
         'media' => true,
         'menus' => true,
+        'settings' => true,
     ],
 
     /*

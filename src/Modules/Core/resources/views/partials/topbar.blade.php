@@ -2,6 +2,17 @@
   $authUser = auth()->user();
   $userName = $authUser?->name ?? __('core::common.default_user_name');
   $userAvatarUrl = $authUser?->avatarUrl('thumb');
+  $notifUnread = 0;
+  $recentNotifications = collect();
+  if ($authUser !== null && app()->bound(\Gamino\Panel\Modules\Core\Services\NotificationService::class)) {
+      try {
+          $notifService = app(\Gamino\Panel\Modules\Core\Services\NotificationService::class);
+          $notifUnread = $notifService->unreadCountForUser($authUser);
+          $recentNotifications = $notifService->recentForUser($authUser, 6);
+      } catch (\Throwable) {
+          // Table not migrated yet
+      }
+  }
 @endphp
 
 <header class="admin-topbar">
@@ -16,6 +27,45 @@
   <div class="d-flex align-items-center gap-1">
     <button type="button" class="topbar-icon-btn d-md-none" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="bi bi-search"></i></button>
     <x-core::ui.locale-switcher class="me-1" />
+    <div class="dropdown">
+      <button class="topbar-icon-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ __('core::common.notifications') }}">
+        <i class="bi bi-bell"></i>
+        @if ($notifUnread > 0)
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">
+            {{ $notifUnread > 99 ? '99+' : $notifUnread }}
+          </span>
+        @endif
+      </button>
+      <div class="dropdown-menu dropdown-menu-end p-0 shadow-sm" style="width: 320px; max-width: 90vw;">
+        <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+          <span class="fw-semibold small">{{ __('core::common.notifications') }}</span>
+          @if ($notifUnread > 0)
+            <form method="POST" action="{{ route('core.notifications.read-all') }}">
+              @csrf
+              <button type="submit" class="btn btn-link btn-sm p-0 text-decoration-none small">{{ __('core::common.mark_all_read') }}</button>
+            </form>
+          @endif
+        </div>
+        <div class="list-group list-group-flush" style="max-height: 300px; overflow-y: auto;">
+          @forelse ($recentNotifications as $notif)
+            <a href="{{ route('core.notifications.read', $notif) }}" class="list-group-item list-group-item-action py-2 px-3 {{ $notif->isRead() ? 'opacity-75' : 'bg-body-tertiary' }}">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi {{ $notif->icon ?: 'bi-bell' }} text-{{ $notif->type ?: 'primary' }} mt-1"></i>
+                <div class="flex-grow-1 min-w-0">
+                  <div class="small fw-semibold text-truncate">{{ $notif->title }}</div>
+                  @if ($notif->body)
+                    <div class="text-muted text-truncate" style="font-size: 0.78rem;">{{ $notif->body }}</div>
+                  @endif
+                  <div class="text-muted" style="font-size: 0.7rem;">{{ $notif->created_at?->diffForHumans() }}</div>
+                </div>
+              </div>
+            </a>
+          @empty
+            <div class="p-3 text-center text-muted small">{{ __('core::common.no_notifications') }}</div>
+          @endforelse
+        </div>
+      </div>
+    </div>
     <button type="button" class="topbar-icon-btn" id="topbarThemeToggle" aria-label="{{ __('core::common.toggle_theme') }}"><i class="bi bi-moon-stars" id="topbarThemeIcon"></i></button>
     <div class="dropdown ms-1">
       <button class="topbar-user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">

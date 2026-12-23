@@ -12,48 +12,43 @@
 
   <!-- KPI Stat Cards -->
   <div class="row g-3 mb-4">
-    <div class="col-12 col-sm-6 col-xl-3">
-      <x-core::ui.stat-card
-        :title="__('dashboard::dashboard.stats.total_users')"
-        :value="$totalUsers"
-        :badge="__('dashboard::dashboard.stats.total_users_badge')"
-        badge-variant="success"
-        icon="bi-people-fill"
-        variant="primary"
-      />
-    </div>
-
-    <div class="col-12 col-sm-6 col-xl-3">
-      <x-core::ui.stat-card
-        :title="__('dashboard::dashboard.stats.active_users')"
-        :value="$totalUsers"
-        :badge="__('dashboard::dashboard.stats.active_users_badge')"
-        :badge-ltr="true"
-        icon="bi-person-check-fill"
-        variant="success"
-      />
-    </div>
-
-    <div class="col-12 col-sm-6 col-xl-3">
-      <x-core::ui.stat-card
-        :title="__('dashboard::dashboard.stats.active_modules')"
-        value="3"
-        :badge="__('dashboard::dashboard.stats.active_modules_badge')"
-        icon="bi-boxes"
-        variant="info"
-      />
-    </div>
-
-    <div class="col-12 col-sm-6 col-xl-3">
-      <x-core::ui.stat-card
-        :title="__('dashboard::dashboard.stats.system_status')"
-        :value="__('dashboard::dashboard.stats.system_status_value')"
-        :badge="__('dashboard::dashboard.stats.system_status_badge')"
-        icon="bi-shield-check"
-        variant="warning"
-      />
-    </div>
+    @forelse ($stats as $stat)
+      <div class="col-12 col-sm-6 col-xl-3">
+        <x-core::ui.stat-card
+          :title="$stat['title']"
+          :value="$stat['value']"
+          :badge="$stat['badge']"
+          :badge-variant="$stat['badgeVariant']"
+          :badge-ltr="(bool) ($stat['badgeLtr'] ?? false)"
+          :icon="$stat['icon']"
+          :variant="$stat['variant']"
+          :href="$stat['href']"
+        />
+      </div>
+    @empty
+      <div class="col-12 col-sm-6 col-xl-3">
+        <x-core::ui.stat-card
+          :title="__('dashboard::dashboard.stats.total_users')"
+          :value="$totalUsers"
+          :badge="__('dashboard::dashboard.stats.total_users_badge')"
+          badge-variant="success"
+          icon="bi-people-fill"
+          variant="primary"
+        />
+      </div>
+    @endforelse
   </div>
+
+  <!-- Registered Module Widgets -->
+  @if (! empty($widgets))
+    <div class="row g-3 mb-4">
+      @foreach ($widgets as $widget)
+        <div class="{{ $widget['col'] }}">
+          @include($widget['view'], array_merge($widget['data'], ['widgetTitle' => $widget['title'], 'widgetIcon' => $widget['icon']]))
+        </div>
+      @endforeach
+    </div>
+  @endif
 
   <!-- Recent Users -->
   <div class="row g-3">

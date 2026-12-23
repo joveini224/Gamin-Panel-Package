@@ -2,11 +2,12 @@
 
 namespace Gamino\Panel\Support;
 
+use Gamino\Panel\Modules\Settings\Services\SettingsService;
 use Illuminate\Database\Eloquent\Model;
 
 class Panel
 {
-    public const string VERSION = '1.0.0';
+    public const string VERSION = '1.2.0';
 
     public static function version(): string
     {
@@ -67,6 +68,86 @@ class Panel
         }
 
         return (bool) config("panel.modules.{$key}", true);
+    }
+
+    /**
+     * Whether multi-language content editing is currently enabled.
+     */
+    public static function isMultilingual(): bool
+    {
+        $supported = (array) config('locales.supported', []);
+        if (count($supported) <= 1) {
+            return false;
+        }
+
+        $default = (bool) config('locales.multilingual', false);
+
+        if (self::moduleEnabled('settings') && app()->bound(SettingsService::class)) {
+            try {
+                $stored = app(SettingsService::class)->get('system.multilingual');
+                if ($stored !== null) {
+                    return (bool) $stored;
+                }
+            } catch (\Throwable) {
+                // Ignore if settings table is not migrated yet
+            }
+        }
+
+        return $default;
+    }
+
+    /**
+     * Active locales for content forms (returns only default locale when single-language mode is active).
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function contentLocales(): array
+    {
+        $supported = (array) config('locales.supported', [
+            'fa' => ['name' => 'Persian', 'native' => 'فارسی', 'code' => 'FA', 'dir' => 'rtl', 'flag' => 'ir'],
+        ]);
+
+        if (self::isMultilingual()) {
+            return $supported;
+        }
+
+        $activeKey = app()->getLocale();
+        if (isset($supported[$activeKey])) {
+            return [$activeKey => $supported[$activeKey]];
+        }
+
+        $defaultKey = (string) config('locales.default', array_key_first($supported));
+        if (isset($supported[$defaultKey])) {
+            return [$defaultKey => $supported[$defaultKey]];
+        }
+
+        $firstKey = (string) array_key_first($supported);
+
+        return [$firstKey => $supported[$firstKey]];
+    }
+
+    /**
+     * Resolve the active calendar system ('jalali' | 'gregorian') for a locale.
+     */
+    public static function calendarForLocale(?string $locale = null): string
+    {
+        $locale = $locale ?: app()->getLocale();
+        $settingKey = "system.calendar_{$locale}";
+
+        if (self::moduleEnabled('settings') && app()->bound(SettingsService::class)) {
+            try {
+                $stored = app(SettingsService::class)->get($settingKey);
+                if (in_array($stored, ['jalali', 'gregorian'], true)) {
+                    return $stored;
+                }
+            } catch (\Throwable) {
+                // Ignore if settings table is not migrated yet
+            }
+        }
+
+        $configured = (string) config("locales.supported.{$locale}.calendar", $locale === 'fa' ? 'jalali' : 'gregorian');
+
+        return $configured === 'jalali' ? 'jalali' : 'gregorian';
     }
 
     /**

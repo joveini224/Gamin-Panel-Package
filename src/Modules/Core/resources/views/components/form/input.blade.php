@@ -10,6 +10,7 @@
     'icon' => null,
     'endIcon' => null,
     'ltr' => false,
+    'dir' => null,
     'size' => null,
     'required' => false,
     'showRequiredIndicator' => false,
@@ -38,6 +39,7 @@
         'lg' => 'form-control-lg',
         default => null,
     };
+    $resolvedDir = $dir ?? ($ltr ? 'ltr' : (string) config('locales.supported.'.app()->getLocale().'.dir', 'rtl'));
     $resolvedAutocomplete = match (true) {
         $autocomplete === true => 'on',
         is_string($autocomplete) && $autocomplete !== '' && $autocomplete !== 'off' => $autocomplete,
@@ -77,6 +79,7 @@
                 type="{{ $type }}"
                 id="{{ $fieldId }}"
                 name="{{ $name }}"
+                dir="{{ $resolvedDir }}"
                 autocomplete="{{ $resolvedAutocomplete }}"
                 @if ($type !== 'password' && $resolvedValue !== null) value="{{ $resolvedValue }}" @endif
                 @if ($placeholder) placeholder="{{ $placeholder }}" @endif
@@ -113,6 +116,7 @@
             type="{{ $type }}"
             id="{{ $fieldId }}"
             name="{{ $name }}"
+            dir="{{ $resolvedDir }}"
             autocomplete="{{ $resolvedAutocomplete }}"
             @if ($type !== 'password' && $resolvedValue !== null) value="{{ $resolvedValue }}" @endif
             @if ($placeholder) placeholder="{{ $placeholder }}" @endif

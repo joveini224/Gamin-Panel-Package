@@ -37,7 +37,6 @@ class DocsController extends Controller
                         ['slug' => 'getting-started', 'title' => 'شروع سریع و نصب پکیج', 'file' => 'docs/getting-started.md'],
                         ['slug' => 'package-and-publishing', 'title' => 'انتشار فایل‌ها (Publish) و Artisan', 'file' => 'docs/package-and-publishing.md'],
                         ['slug' => 'theme-and-colors', 'title' => 'تنظیمات تم و رنگ‌بندی', 'file' => 'docs/theme-and-colors.md'],
-                        ['slug' => 'changelog', 'title' => 'تاریخچه تغییرات (Changelog)', 'file' => 'docs/changelog.md', 'badge' => 'v'.Panel::VERSION],
                     ],
                 ],
                 [
@@ -48,6 +47,8 @@ class DocsController extends Controller
                         ['slug' => 'datatable-and-crud', 'title' => 'جدول (DataTable) و مولد CRUD', 'file' => 'docs/datatable-and-crud.md'],
                         ['slug' => 'navigation-and-breadcrumbs', 'title' => 'منوساز، تب‌باکس و بردکرامب', 'file' => 'docs/navigation-and-breadcrumbs.md'],
                         ['slug' => 'nested-tree', 'title' => 'کامپوننت درختی (Nested Tree)', 'file' => 'docs/nested-tree.md'],
+                        ['slug' => 'dashboard-and-notifications', 'title' => 'داشبورد قابل توسعه و اعلان‌ها', 'file' => 'docs/dashboard-and-notifications.md'],
+                        ['slug' => 'settings-and-models', 'title' => 'تنظیمات (Settings) و Traitهای مدل', 'file' => 'docs/settings-and-models.md'],
                     ],
                 ],
                 [
@@ -60,11 +61,23 @@ class DocsController extends Controller
                     ],
                 ],
                 [
-                    'group' => 'امنیت و اعتبارسنجی',
+                    'group' => 'امنیت، لاگ و اعتبارسنجی',
                     'icon' => 'bi-shield-check',
                     'items' => [
                         ['slug' => 'validation', 'title' => 'اعتبارسنجی یکپارچه (@validateRequest)', 'file' => 'docs/validation.md'],
                         ['slug' => 'value-encoding', 'title' => 'انکد شناسه‌ها و مقادیر (ValueCodec)', 'file' => 'docs/value-encoding.md'],
+                        ['slug' => 'activity-logs', 'title' => 'گزارش فعالیت‌ها (Activity Log)', 'file' => 'docs/activity-logs.md'],
+                        ['slug' => 'maintenance-and-honeypot', 'title' => 'حالت تعمیرات و ضداسپم (Honeypot)', 'file' => 'docs/maintenance-and-honeypot.md'],
+                    ],
+                ],
+                [
+                    'group' => 'نسخه‌ها (Versions)',
+                    'icon' => 'bi-tag',
+                    'items' => [
+                        ['slug' => 'changelog', 'title' => 'فهرست همه نسخه‌ها', 'file' => 'docs/changelog.md'],
+                        ['slug' => 'changelog-v1-2-0', 'title' => 'v1.2.0', 'file' => 'docs/releases/v1.2.0.md', 'badge' => 'جدید'],
+                        ['slug' => 'changelog-v1-1-0', 'title' => 'v1.1.0', 'file' => 'docs/releases/v1.1.0.md'],
+                        ['slug' => 'changelog-v1-0-0', 'title' => 'v1.0.0', 'file' => 'docs/releases/v1.0.0.md'],
                     ],
                 ],
             ],
@@ -75,10 +88,11 @@ class DocsController extends Controller
             'icon' => 'bi-globe2',
             'groups' => [
                 [
-                    'group' => 'منوها و ناوبری',
+                    'group' => 'منوها، سئو و ناوبری',
                     'icon' => 'bi-list-nested',
                     'items' => [
                         ['slug' => 'frontend-menus', 'title' => 'نمایش و استفاده از منوها', 'file' => 'docs/frontend-menus.md'],
+                        ['slug' => 'seo-and-sitemap', 'title' => 'سئو، Sitemap، Robots و Schema', 'file' => 'docs/seo-and-sitemap.md'],
                     ],
                 ],
             ],

@@ -2,6 +2,7 @@
 
 namespace Gamino\Panel\Modules\Media\Http\Controllers;
 
+use Gamino\Panel\Modules\Core\Services\ValueCodec;
 use Gamino\Panel\Modules\Media\Http\Requests\StoreFolderRequest;
 use Gamino\Panel\Modules\Media\Models\MediaFolder;
 use Gamino\Panel\Modules\Media\Services\MediaService;
@@ -27,9 +28,16 @@ class MediaFolderController extends Controller
         );
 
         if ($request->expectsJson()) {
+            $encodingEnabled = app(ValueCodec::class)->isEnabled();
+
             return response()->json([
                 'message' => __('media::media.messages.folder_created'),
-                'data' => $folder,
+                'data' => [
+                    'id' => $encodingEnabled ? $folder->encodedId() : $folder->id,
+                    'parent_id' => $encodingEnabled ? MediaFolder::encodeId($folder->parent_id) : $folder->parent_id,
+                    'name' => $folder->name,
+                    'slug' => $folder->slug,
+                ],
             ], 201);
         }
 

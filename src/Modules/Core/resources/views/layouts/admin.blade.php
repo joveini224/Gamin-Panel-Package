@@ -36,6 +36,8 @@
   <link id="bs-css-ltr" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" @if ($currentDir !== 'ltr') disabled @endif />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@majidh1/jalalidatepicker@0.9.6/dist/jalalidatepicker.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/suneditor@2.47.6/dist/css/suneditor.min.css" />
 
   <script>
     window.GAMINO_THEME_CONFIG = @json($themeConfig);
@@ -79,9 +81,95 @@
     <x-media::modal />
   @endif
 
+  <div class="modal fade" id="gaminoEditorImageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fs-6 fw-semibold d-flex align-items-center gap-2">
+            <i class="bi bi-image text-primary"></i>
+            <span>{{ $currentLocale === 'fa' ? 'درج تصویر در متن' : 'Insert Image' }}</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('core::common.close') }}"></button>
+        </div>
+        <div class="modal-body">
+          @if (\Gamino\Panel\Support\Panel::moduleEnabled('media'))
+            <div class="d-grid mb-3">
+              <button type="button" class="btn btn-outline-primary d-inline-flex align-items-center justify-content-center gap-2" data-ed-img-browse>
+                <i class="bi bi-folder2-open"></i>
+                <span>{{ $currentLocale === 'fa' ? 'انتخاب یا آپلود از فایل منیجر' : 'Choose or Upload from File Manager' }}</span>
+              </button>
+            </div>
+            <div class="text-center text-muted small mb-3">{{ $currentLocale === 'fa' ? '— یا وارد کردن لینک مستقیم تصویر —' : '— or paste direct image URL —' }}</div>
+          @endif
+          <div class="mb-3">
+            <label class="form-label small fw-medium">{{ $currentLocale === 'fa' ? 'آدرس تصویر (URL)' : 'Image URL' }}</label>
+            <input type="url" class="form-control ltr-inline" dir="ltr" placeholder="https://example.com/image.jpg" data-ed-img-url />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-medium">{{ $currentLocale === 'fa' ? 'متن جایگزین (Alt)' : 'Alternative Text (Alt)' }}</label>
+            <input type="text" class="form-control" data-ed-img-alt />
+          </div>
+          <div class="border rounded-3 p-2 bg-body-tertiary text-center d-none" data-ed-img-preview-box>
+            <img src="" alt="" class="img-fluid rounded" style="max-height: 160px;" data-ed-img-preview />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{{ __('core::common.close') }}</button>
+          <button type="button" class="btn btn-sm btn-primary" data-ed-img-insert>
+            <i class="bi bi-check2-circle me-1"></i>{{ $currentLocale === 'fa' ? 'درج تصویر' : 'Insert Image' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="gaminoEditorMediaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fs-6 fw-semibold d-flex align-items-center gap-2">
+            <i class="bi bi-camera-video text-primary"></i>
+            <span>{{ $currentLocale === 'fa' ? 'درج رسانه (ویدیو، صوت یا فایل)' : 'Insert Media (Video, Audio, or File)' }}</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('core::common.close') }}"></button>
+        </div>
+        <div class="modal-body">
+          @if (\Gamino\Panel\Support\Panel::moduleEnabled('media'))
+            <div class="d-grid mb-3">
+              <button type="button" class="btn btn-outline-primary d-inline-flex align-items-center justify-content-center gap-2" data-ed-media-browse>
+                <i class="bi bi-folder2-open"></i>
+                <span>{{ $currentLocale === 'fa' ? 'انتخاب یا آپلود از فایل منیجر' : 'Choose or Upload from File Manager' }}</span>
+              </button>
+            </div>
+            <div class="text-center text-muted small mb-3">{{ $currentLocale === 'fa' ? '— یا وارد کردن لینک مستقیم (MP4، MP3، آپارات، یوتیوب، فایل) —' : '— or paste direct URL (MP4, MP3, YouTube, Vimeo, file) —' }}</div>
+          @endif
+          <div class="mb-3">
+            <label class="form-label small fw-medium">{{ $currentLocale === 'fa' ? 'آدرس رسانه (URL)' : 'Media URL' }}</label>
+            <input type="url" class="form-control ltr-inline" dir="ltr" placeholder="https://example.com/video.mp4" data-ed-media-url />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-medium">{{ $currentLocale === 'fa' ? 'عنوان / برچسب (اختیاری)' : 'Title / Label (Optional)' }}</label>
+            <input type="text" class="form-control" data-ed-media-title />
+          </div>
+          <input type="hidden" data-ed-media-mime value="" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{{ __('core::common.close') }}</button>
+          <button type="button" class="btn btn-sm btn-primary" data-ed-media-insert>
+            <i class="bi bi-check2-circle me-1"></i>{{ $currentLocale === 'fa' ? 'درج رسانه' : 'Insert Media' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@majidh1/jalalidatepicker@0.9.6/dist/jalalidatepicker.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.6/dist/suneditor.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.6/dist/lang/fa.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.6/dist/lang/en.js"></script>
   <script src="{{ \Gamino\Panel\Support\Panel::asset('js/app.js') }}"></script>
   <script src="{{ \Gamino\Panel\Support\Panel::asset('js/components.js') }}"></script>
   <script src="{{ \Gamino\Panel\Support\Panel::asset('js/media-manager.js') }}"></script>
@@ -89,6 +177,7 @@
   <script src="{{ \Gamino\Panel\Support\Panel::asset('js/datatable.js') }}"></script>
   <script src="{{ \Gamino\Panel\Support\Panel::asset('js/nested-tree.js') }}"></script>
   <script src="{{ \Gamino\Panel\Support\Panel::asset('js/icon-picker.js') }}"></script>
+  <script src="{{ \Gamino\Panel\Support\Panel::asset('js/form-widgets.js') }}"></script>
   @include('core::partials.toasts')
   @stack('scripts')
 </body>

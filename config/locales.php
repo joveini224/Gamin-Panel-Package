@@ -10,6 +10,15 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Multi-language Content Mode
+    |--------------------------------------------------------------------------
+    | Set to false for single-language sites (hides language switchers in forms).
+    | Can also be toggled dynamically from Settings -> System.
+    */
+    'multilingual' => (bool) env('CONTENT_MULTILINGUAL', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Supported Panel Locales
     |--------------------------------------------------------------------------
     | Add any new language here (e.g. 'ar', 'tr', 'de') along with its
@@ -23,6 +32,7 @@ return [
             'code' => 'FA',
             'dir' => 'rtl',
             'flag' => 'ir',
+            'calendar' => 'jalali',
         ],
         'en' => [
             'name' => 'English',
@@ -30,6 +40,7 @@ return [
             'code' => 'EN',
             'dir' => 'ltr',
             'flag' => 'gb',
+            'calendar' => 'gregorian',
         ],
     ],
 ];

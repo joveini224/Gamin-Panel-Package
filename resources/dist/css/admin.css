@@ -3781,3 +3781,176 @@ html[dir="rtl"] .nested-tree-item.is-collapsed > .nested-tree-card .nested-tree-
 .gamino-icon-picker-cell.is-selected span {
   color: var(--brand-600);
 }
+
+
+/* ==========================================================================
+   Form Widgets (Locale Tabs, Rich Text, Tags, Repeater)
+   ========================================================================== */
+.gamino-richtext-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--bs-secondary-color);
+  pointer-events: none;
+}
+.gamino-richtext-editor img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
+}
+.gamino-tags-box {
+  min-height: 2.375rem;
+  cursor: text;
+}
+.gamino-locale-nav .nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Fix Bootstrap 5 RTL border-radius when an input-group explicitly forces dir="ltr" */
+html[dir="rtl"] .input-group[dir="ltr"] > :first-child {
+  border-top-left-radius: var(--bs-border-radius) !important;
+  border-bottom-left-radius: var(--bs-border-radius) !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+html[dir="rtl"] .input-group[dir="ltr"] > :not(:first-child):not(:last-child) {
+  border-radius: 0 !important;
+  margin-left: calc(var(--bs-border-width) * -1);
+  margin-right: 0;
+}
+html[dir="rtl"] .input-group[dir="ltr"] > :last-child {
+  border-top-right-radius: var(--bs-border-radius) !important;
+  border-bottom-right-radius: var(--bs-border-radius) !important;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  margin-left: calc(var(--bs-border-width) * -1);
+  margin-right: 0;
+}
+html[dir="rtl"] .input-group[dir="ltr"] > :only-child {
+  border-radius: var(--bs-border-radius) !important;
+  margin-left: 0;
+}
+
+/* SunEditor Native Gamino Panel Theme (Light + Dark + Strict RTL/LTR) */
+.sun-editor {
+  border: 1px solid var(--bs-border-color) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  font-family: "Vazirmatn", "Inter", system-ui, sans-serif !important;
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+}
+.sun-editor .se-toolbar {
+  position: relative !important;
+  z-index: 30 !important;
+  background-color: var(--bs-tertiary-bg) !important;
+  outline: 0 !important;
+  border-bottom: 1px solid var(--bs-border-color) !important;
+  border-top-left-radius: 0.72rem;
+  border-top-right-radius: 0.72rem;
+  padding: 4px 6px !important;
+}
+.sun-editor .se-wrapper {
+  position: relative !important;
+  z-index: 1;
+}
+.sun-editor .se-resizing-container {
+  z-index: 10 !important;
+}
+.sun-editor .se-controller {
+  z-index: 40 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.14) !important;
+}
+.sun-editor .se-resizing-bar {
+  position: relative !important;
+  z-index: 30 !important;
+  border-bottom-left-radius: 0.72rem;
+  border-bottom-right-radius: 0.72rem;
+}
+.sun-editor .se-btn-module-border {
+  border-color: var(--bs-border-color) !important;
+  border-radius: 0.45rem !important;
+  background-color: var(--bs-body-bg) !important;
+}
+.sun-editor .se-btn {
+  color: var(--bs-body-color) !important;
+  border-radius: 0.35rem !important;
+}
+.sun-editor .se-btn:hover,
+.sun-editor .se-btn.active {
+  background-color: rgba(var(--bs-primary-rgb), 0.12) !important;
+  color: var(--bs-primary) !important;
+}
+.sun-editor .se-tooltip .se-tooltip-inner {
+  display: none !important;
+}
+.sun-editor .se-wrapper .se-wrapper-inner {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+  font-family: "Vazirmatn", "Inter", system-ui, sans-serif !important;
+}
+.sun-editor .sun-editor-editable[dir="rtl"],
+.sun-editor .sun-editor-editable[dir="rtl"] p,
+.sun-editor .sun-editor-editable[dir="rtl"] li,
+.sun-editor .sun-editor-editable[dir="rtl"] h1,
+.sun-editor .sun-editor-editable[dir="rtl"] h2,
+.sun-editor .sun-editor-editable[dir="rtl"] h3,
+.sun-editor .sun-editor-editable[dir="rtl"] h4 {
+  direction: rtl !important;
+  text-align: right !important;
+}
+.sun-editor .sun-editor-editable[dir="rtl"] ~ .se-placeholder {
+  direction: rtl !important;
+  text-align: right !important;
+  right: 16px !important;
+  left: auto !important;
+}
+.sun-editor .sun-editor-editable[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+.sun-editor .se-resizing-bar {
+  background-color: var(--bs-tertiary-bg) !important;
+  border-top: 1px solid var(--bs-border-color) !important;
+}
+[data-bs-theme="dark"] .sun-editor .se-list-layer,
+[data-bs-theme="dark"] .sun-editor .se-dialog-inner .se-dialog-content {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+  border-color: var(--bs-border-color) !important;
+}
+[data-bs-theme="dark"] .sun-editor .se-btn-list {
+  color: var(--bs-body-color) !important;
+}
+[data-bs-theme="dark"] .sun-editor .se-btn-list:hover {
+  background-color: rgba(var(--bs-primary-rgb), 0.14) !important;
+}
+#gaminoEditorImageModal,
+#gaminoEditorMediaModal {
+  z-index: 1350 !important;
+}
+#gaminoMediaModal {
+  z-index: 1400 !important;
+}
+#gaminoMediaModal + .modal-backdrop,
+.modal-backdrop.gamino-media-backdrop {
+  z-index: 1390 !important;
+}
+jdp-container {
+  z-index: 1450 !important;
+}
+.swal2-container {
+  z-index: 2100 !important;
+}
+
+/* Explicit RTL / LTR direction enforcement for form inputs */
+.form-control[dir="rtl"],
+.gamino-tags-entry[dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+.form-control[dir="ltr"],
+.gamino-tags-entry[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+}

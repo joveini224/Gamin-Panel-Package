@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" width="100%">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <rect width="880" height="210" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="700" fill="#0f172a">چرخه ثبت خودکار گزارش فعالیت‌ها (LogsActivity)</text>
+
+  <rect x="28" y="68" width="180" height="96" rx="12" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="118" y="102" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700" fill="#4338ca">رویداد مدل Eloquent</text>
+  <text x="118" y="128" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#475569">created / updated</text>
+  <text x="118" y="146" text-anchor="middle" font-family="Inter, monospace" font-size="11" fill="#475569">deleted</text>
+
+  <rect x="252" y="68" width="180" height="96" rx="12" fill="#4f46e5"/>
+  <text x="342" y="102" text-anchor="middle" font-family="Inter, Tahoma, sans-serif" font-size="13" font-weight="700" fill="#ffffff">LogsActivity Trait</text>
+  <text x="342" y="126" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#e0e7ff">حذف فیلدهای حساس</text>
+  <text x="342" y="146" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#e0e7ff">محاسبه مقادیر old / new</text>
+
+  <rect x="476" y="68" width="170" height="96" rx="12" fill="#0f172a"/>
+  <text x="561" y="102" text-anchor="middle" font-family="Inter, monospace" font-size="13" font-weight="700" fill="#38bdf8">activity_logs</text>
+  <text x="561" y="126" text-anchor="middle" font-family="Inter, monospace" font-size="10.5" fill="#cbd5e1">user_id, action, IP</text>
+  <text x="561" y="146" text-anchor="middle" font-family="Inter, monospace" font-size="10.5" fill="#cbd5e1">properties (JSON)</text>
+
+  <rect x="690" y="68" width="162" height="96" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+  <text x="771" y="102" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700" fill="#047857">پنل گزارش فعالیت</text>
+  <text x="771" y="126" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#475569">فیلتر DataTable</text>
+  <text x="771" y="146" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#475569">نمایش JSON تغییرات</text>
+
+  <line x1="208" y1="116" x2="246" y2="116" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr2)"/>
+  <line x1="432" y1="116" x2="470" y2="116" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr2)"/>
+  <line x1="646" y1="116" x2="684" y2="116" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr2)"/>
+</svg>
